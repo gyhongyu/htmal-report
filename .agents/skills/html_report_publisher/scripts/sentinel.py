@@ -84,26 +84,34 @@ def check_diff():
 
 def check_incidents():
     print(f"\n📋 查詢外部代理人提報之【{SKILL_NAME}】翻車工單...")
-    incident_dir = GLOBAL_SKILL_DIR / "docs" / "incident_reports"
-    if not incident_dir.exists():
+    if INCIDENT_SCRIPT.exists():
+        res = subprocess.run([sys.executable, str(INCIDENT_SCRIPT), "check", "--skill", SKILL_NAME])
+        if res.returncode == 0:
+            open_dir = GLOBAL_SKILL_DIR / "docs" / "incident_reports" / "open"
+            open_files = [
+                f for f in open_dir.glob("*.md")
+                if f.is_file() and f.name.lower() != "readme.md"
+            ] if open_dir.exists() else []
+            if not open_files:
+                print(f"🎉 乾淨！目前零未結案工單。")
+        return
+
+    open_dir = GLOBAL_SKILL_DIR / "docs" / "incident_reports" / "open"
+    if not open_dir.exists():
         print(f"ℹ️ 尚無工單目錄或工單記錄（目錄正常）。")
         return
 
-    incidents = list(incident_dir.glob("*.json"))
+    incidents = sorted([
+        f for f in open_dir.glob("*.md")
+        if f.is_file() and f.name.lower() != "readme.md"
+    ])
     if not incidents:
         print(f"🎉 乾淨！目前零未結案工單。")
         return
 
-    print(f"🚨 發現 {len(incidents)} 筆工單：")
+    print(f"🚨 發現 {len(incidents)} 筆未結案工單：")
     for inc in incidents:
-        try:
-            with open(inc, "r", encoding="utf-8") as f:
-                d = json.load(f)
-            status = d.get("status", "OPEN")
-            title = d.get("title", inc.name)
-            print(f"   [{status}] {inc.stem}: {title}")
-        except Exception:
-            print(f"   - {inc.name}")
+        print(f"   [OPEN] {inc.name}")
 
 def deploy_global():
     print(f"\n🚀 開始將 {SKILL_NAME} 發布至全域技能庫...")
@@ -119,7 +127,8 @@ def deploy_global():
     GLOBAL_SKILL_DIR.mkdir(parents=True, exist_ok=True)
     global_scripts_dir = GLOBAL_SKILL_DIR / "scripts"
     global_scripts_dir.mkdir(parents=True, exist_ok=True)
-    (GLOBAL_SKILL_DIR / "docs" / "incident_reports").mkdir(parents=True, exist_ok=True)
+    (GLOBAL_SKILL_DIR / "docs" / "incident_reports" / "open").mkdir(parents=True, exist_ok=True)
+    (GLOBAL_SKILL_DIR / "docs" / "incident_reports" / "resolved").mkdir(parents=True, exist_ok=True)
 
     # 2. 複製核心管理腳本 gas_publisher.py
     src_publisher = local_scripts_dir / "gas_publisher.py"
@@ -202,7 +211,7 @@ gateway_source: true
 > 1. 本技能為**全域投影網關**，其母港開發基地為：`{BASE_DIR.as_posix()}`。
 > 2. **外部專案代理人 100% 嚴禁手動修改本全域技能之代碼**！
 > 3. 若調用遇阻、發生報錯或需擴充功能，請執行翻車工單提報：
->    `py %USERPROFILE%\\.gemini\\config\\skills\\agent_skill_manager\\scripts\\incident.py inject --skill {SKILL_NAME} --summary "問題描述"`
+>    `py %USERPROFILE%\\.gemini\\config\\skills\\agent_skill_manager\\scripts\\incident.py report --skill {SKILL_NAME} --summary "問題描述"`
 
 ---
 

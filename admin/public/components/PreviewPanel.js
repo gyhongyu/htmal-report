@@ -29,7 +29,8 @@ function PreviewPanel({ htmlCode }) {
             ref={iframeRef}
             className="preview-frame"
             title="HTML預覽"
-            sandbox="allow-scripts allow-same-origin"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-downloads allow-modals"
+            allow="clipboard-write"
           />
         </div>
         

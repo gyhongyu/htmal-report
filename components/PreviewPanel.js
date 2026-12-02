@@ -30,7 +30,8 @@ function PreviewPanel({ htmlCode }) {
             className="w-full flex-1 border border-slate-200 rounded-lg bg-white shadow-inner"
             style={{ minHeight: '520px', width: '100%', height: '100%' }}
             title="HTML預覽"
-            sandbox="allow-scripts allow-same-origin"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-downloads allow-modals"
+            allow="clipboard-write"
           />
         </div>
         
