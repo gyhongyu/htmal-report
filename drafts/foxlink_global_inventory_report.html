@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-active-lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="zh">FOXLINK（正崴集團）全球生產基地、設備產能與專案盤點報告</title>
+    <title data-lang="en">FOXLINK Global Manufacturing Sites, Capacity &amp; Projects Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           Foxlink 官方雙模式色彩系統 (承襲 vzwhtdn 暗色系 + 新增企業亮模式)
+           ===================================================================== */
+        :root, html[data-theme="dark"] {
+            --fx-bg-body: #111827;
+            --fx-bg-card: #1f2937;
+            --fx-bg-header: rgba(31, 41, 55, 0.95);
+            --fx-bg-elevated: #273549;
+            --fx-border: #374151;
+            --fx-text: #f3f4f6;
+            --fx-text-strong: #ffffff;
+            --fx-text-body: #d1d5db;
+            --fx-text-muted: #9ca3af;
+            --fx-h1: #f8fafc;
+            --fx-h2: #93c5fd;
+            --fx-h3: #60a5fa;
+            --fx-accent: #3b82f6;
+            --fx-accent-soft: rgba(59, 130, 246, 0.16);
+            --fx-th-bg: #273549;
+            --fx-row-odd: #1a2332;
+            --fx-row-even: #1f2937;
+            --fx-row-hover: #2e3d54;
+            --fx-code-bg: #111827;
+            --fx-btn-bg: #374151;
+            --fx-btn-hover: #4b5563;
+            --fx-btn-text: #f9fafb;
+            --fx-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        html[data-theme="light"] {
+            --fx-bg-body: #f1f5f9;
+            --fx-bg-card: #ffffff;
+            --fx-bg-header: rgba(255, 255, 255, 0.96);
+            --fx-bg-elevated: #f8fafc;
+            --fx-border: #e2e8f0;
+            --fx-text: #0f172a;
+            --fx-text-strong: #0f172a;
+            --fx-text-body: #334155;
+            --fx-text-muted: #64748b;
+            --fx-h1: #0f172a;
+            --fx-h2: #1e40af;
+            --fx-h3: #1d4ed8;
+            --fx-accent: #2563eb;
+            --fx-accent-soft: rgba(37, 99, 235, 0.10);
+            --fx-th-bg: #e2e8f0;
+            --fx-row-odd: #ffffff;
+            --fx-row-even: #f8fafc;
+            --fx-row-hover: #eff6ff;
+            --fx-code-bg: #f1f5f9;
+            --fx-btn-bg: #f1f5f9;
+            --fx-btn-hover: #e2e8f0;
+            --fx-btn-text: #0f172a;
+            --fx-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--fx-bg-body);
+            color: var(--fx-text);
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        html[data-active-lang="zh"] [data-lang="en"] { display: none !important; }
+        html[data-active-lang="en"] [data-lang="zh"] { display: none !important; }
+
+        .fx-shell {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--fx-bg-body);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fx-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--fx-bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--fx-border);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .fx-btn {
+            background-color: var(--fx-btn-bg);
+            color: var(--fx-btn-text);
+            border: 1px solid var(--fx-border);
+            padding: 0.42rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .fx-btn:hover { background-color: var(--fx-btn-hover); }
+        .fx-btn-accent {
+            background-color: var(--fx-accent-soft);
+            color: var(--fx-h3);
+            border-color: var(--fx-accent);
+        }
+        .fx-btn-accent:hover { background-color: var(--fx-accent); color: #fff; }
+
+        .content-area {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 5rem;
+            animation: fadeIn 0.35s ease-out;
+        }
+        @media (min-width: 768px) {
+            .content-area { padding: 2.25rem 2rem 5.5rem; }
+        }
+        /* KYC 標準報告版型元件 (對齊 vy8ktTP) */
+        .fx-hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .fx-badge {
+            display: inline-block;
+            background: var(--fx-accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.65rem;
+        }
+        .fx-hero-title {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            color: var(--fx-h1);
+            margin: 0 0 0.45rem;
+            line-height: 1.25;
+        }
+        .fx-hero-meta {
+            font-size: 0.88rem;
+            color: var(--fx-text-muted);
+        }
+        .fx-hero-stat {
+            text-align: right;
+            min-width: 180px;
+        }
+        .fx-hero-stat-val {
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            color: var(--fx-h3);
+            line-height: 1.15;
+        }
+        .fx-hero-stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--fx-text-muted);
+            margin-top: 0.2rem;
+        }
+        .fx-section-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2.25rem 0 1.25rem;
+            color: var(--fx-h2);
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .fx-section-divider::before,
+        .fx-section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--fx-border);
+        }
+        .fx-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-kpi-card {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+        }
+        .fx-kpi-label { font-size: 0.78rem; color: var(--fx-text-muted); margin-bottom: 0.45rem; }
+        .fx-kpi-value { font-size: 1.4rem; font-weight: 800; color: var(--fx-h1); line-height: 1.2; }
+        .fx-kpi-value.is-green { color: #10b981; }
+        .fx-kpi-value.is-blue { color: var(--fx-h3); }
+        .fx-kpi-sub { font-size: 0.78rem; color: var(--fx-text-muted); margin-top: 0.4rem; line-height: 1.45; }
+        .fx-callout {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-left: 4px solid var(--fx-accent);
+            border-radius: 10px;
+            padding: 1.2rem 1.35rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-callout-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--fx-h2);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .fx-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-card {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+        }
+        .fx-card h4 { margin: 0 0 0.5rem; font-size: 0.96rem; font-weight: 700; color: var(--fx-h3); }
+        .fx-card p, .fx-card li { font-size: 0.87rem; color: var(--fx-text-body); line-height: 1.65; }
+        .fx-card ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Markdown 內容樣式 */
+        .markdown-content h1 { font-size: 1.75rem; font-weight: 800; color: var(--fx-h1); margin: 0.25rem 0 0.6rem; line-height: 1.3; }
+        .markdown-content h2 { font-size: 1.25rem; font-weight: 700; color: var(--fx-h2); margin: 0.5rem 0 1rem; }
+        .markdown-content h3 { font-size: 1.12rem; font-weight: 700; color: var(--fx-h3); margin: 1.75rem 0 0.75rem; border-left: 3px solid var(--fx-accent); padding-left: 0.6rem; }
+        .markdown-content h4 { font-size: 1rem; font-weight: 600; color: var(--fx-text-strong); margin: 1.25rem 0 0.5rem; }
+        .markdown-content p { color: var(--fx-text-body); line-height: 1.75; margin: 0.5rem 0 0.85rem; }
+        .markdown-content ul, .markdown-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .markdown-content li { margin-bottom: 0.38rem; color: var(--fx-text-body); line-height: 1.65; }
+        .markdown-content strong { color: var(--fx-text-strong); }
+        .markdown-content hr { border: 0; border-top: 1px solid var(--fx-border); margin: 1.5rem 0; }
+        .markdown-content code { background: var(--fx-code-bg); color: var(--fx-h3); padding: 0.12rem 0.38rem; border-radius: 4px; font-size: 0.88em; border: 1px solid var(--fx-border); }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+        }
+        .markdown-content table { width: 100%; border-collapse: collapse; min-width: 560px; margin: 0; }
+        .markdown-content th, .markdown-content td {
+            border-bottom: 1px solid var(--fx-border);
+            border-right: 1px solid var(--fx-border);
+            padding: 0.65rem 0.75rem;
+            text-align: left;
+            vertical-align: top;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+        .markdown-content th:last-child, .markdown-content td:last-child { border-right: none; }
+        .markdown-content th { background-color: var(--fx-th-bg); font-weight: 700; color: var(--fx-text-strong); }
+        .markdown-content tbody tr:nth-child(odd) { background-color: var(--fx-row-odd); }
+        .markdown-content tbody tr:nth-child(even) { background-color: var(--fx-row-even); }
+        .markdown-content tbody tr:hover { background-color: var(--fx-row-hover); }
+
+        details.fx-details {
+            background: var(--fx-bg-elevated);
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+            margin: 0.75rem 0;
+            padding: 0.25rem 0.9rem;
+        }
+        details.fx-details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--fx-h3);
+            padding: 0.55rem 0;
+            list-style: none;
+        }
+        details.fx-details[open] summary { border-bottom: 1px solid var(--fx-border); margin-bottom: 0.65rem; }
+
+        /* =====================================================================
+           浮動 AI 問答助手 (Teaforia LLM qwen3.5-9b + SenseVoice / Whisper-1)
+           ===================================================================== */
+        .fx-ai-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 60;
+            background: linear-gradient(135deg, #1d4ed8, #0284c7);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 0.72rem 1.15rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .fx-ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.5); }
+
+        .fx-ai-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 76px;
+            width: 390px;
+            max-width: calc(100vw - 24px);
+            height: 540px;
+            max-height: calc(100vh - 104px);
+            z-index: 60;
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .fx-ai-panel.open { display: flex; }
+        .fx-ai-panel.expanded {
+            width: min(760px, calc(100vw - 32px));
+            height: min(780px, calc(100vh - 48px));
+            bottom: 24px;
+            right: 16px;
+        }
+        .fx-ai-head {
+            background: linear-gradient(135deg, #1e3a8a, #0369a1);
+            color: #fff;
+            padding: 0.75rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .fx-ai-title { font-weight: 700; font-size: 0.92rem; }
+        .fx-ai-subtitle { font-size: 0.72rem; opacity: 0.85; }
+        .fx-ai-icon-btn {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .fx-ai-icon-btn:hover { background: rgba(255,255,255,0.28); }
+        .fx-ai-status {
+            font-size: 0.74rem;
+            padding: 0.35rem 0.85rem;
+            border-bottom: 1px solid var(--fx-border);
+            color: var(--fx-text-muted);
+            background: var(--fx-bg-elevated);
+        }
+        .fx-ai-status.online { color: #10b981; }
+        .fx-ai-status.offline { color: #f87171; }
+        .fx-ai-quick {
+            padding: 0.45rem 0.7rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            border-bottom: 1px solid var(--fx-border);
+            background: var(--fx-bg-card);
+        }
+        .fx-ai-chip {
+            font-size: 0.72rem;
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+            background: var(--fx-accent-soft);
+            color: var(--fx-h3);
+            border: 1px solid var(--fx-accent);
+            cursor: pointer;
+        }
+        .fx-ai-chip:hover:not(:disabled) { background: var(--fx-accent); color: #fff; }
+        .fx-ai-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+        .fx-ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.86rem;
+        }
+        .fx-ai-msg {
+            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            line-height: 1.55;
+            max-width: 92%;
+            word-break: break-word;
+        }
+        .fx-ai-msg.user {
+            align-self: flex-end;
+            background: var(--fx-accent);
+            color: #fff;
+        }
+        .fx-ai-msg.bot {
+            align-self: flex-start;
+            background: var(--fx-bg-elevated);
+            color: var(--fx-text);
+            border: 1px solid var(--fx-border);
+        }
+        .fx-ai-msg.bot p { margin: 0 0 0.4rem; color: var(--fx-text); }
+        .fx-ai-msg.bot p:last-child { margin-bottom: 0; }
+        .fx-ai-msg.bot ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+        .fx-ai-msg.system-warn {
+            align-self: center;
+            background: rgba(248, 113, 113, 0.14);
+            color: #f87171;
+            font-size: 0.78rem;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+        }
+        .fx-ai-input-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.7rem;
+            border-top: 1px solid var(--fx-border);
+            background: var(--fx-bg-elevated);
+        }
+        .fx-ai-input {
+            flex: 1;
+            resize: none;
+            overflow-y: hidden;
+            line-height: 1.4;
+            background: var(--fx-bg-card);
+            color: var(--fx-text);
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .fx-ai-mic-btn, .fx-ai-send-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 0.48rem 0.68rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .fx-ai-mic-btn { background: var(--fx-btn-bg); color: var(--fx-btn-text); border: 1px solid var(--fx-border); }
+        .fx-ai-mic-btn.recording { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .fx-ai-send-btn { background: var(--fx-accent); color: #fff; }
+        .fx-ai-mic-btn:disabled, .fx-ai-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        @media print {
+            @page { margin: 16mm 14mm; }
+            .no-print, .fx-ai-fab, .fx-ai-panel { display: none !important; }
+            body, .fx-shell { background: #fff !important; color: #000 !important; box-shadow: none !important; border: none !important; margin: 0 !important; }
+            .content-area { padding: 0 !important; max-width: 100% !important; }
+            .markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4, .markdown-content strong { color: #000 !important; }
+            .markdown-content p, .markdown-content li, .markdown-content td { color: #222 !important; }
+            .markdown-content th { background: #e5e7eb !important; color: #000 !important; }
+            .table-wrapper { overflow: visible !important; border-color: #ccc !important; }
+            table, tr { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fx-shell">
+        <header class="fx-header no-print">
+            <div class="flex items-center space-x-3">
+                <img src="https://www.foxlink.com/web/wp-content/uploads/2017/02/wlogo_foxlink_b.png" alt="Foxlink Logo" class="h-8 w-auto">
+                <div>
+                    <span class="block text-base md:text-lg font-bold leading-tight" data-lang="zh">正崴精密工業股份有限公司</span>
+                    <span class="block text-base md:text-lg font-bold leading-tight" data-lang="en">Foxlink India Electric Pvt Ltd</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="theme-toggle" class="fx-btn" title="切換亮/暗模式">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400"></i>
+                    <span id="theme-label">亮模式</span>
+                </button>
+                <button type="button" id="export-pdf-btn" class="fx-btn">
+                    <i class="fas fa-file-pdf text-rose-400"></i>
+                    <span data-lang="zh">導出 PDF</span>
+                    <span data-lang="en">Export PDF</span>
+                </button>
+                <button type="button" id="export-md-btn" class="fx-btn">
+                    <i class="fa-brands fa-markdown text-sky-400"></i>
+                    <span data-lang="zh">導出 MD</span>
+                    <span data-lang="en">Export MD</span>
+                </button>
+                <button type="button" id="lang-toggle" class="fx-btn fx-btn-accent">
+                    <span data-lang="zh">Switch to English</span>
+                    <span data-lang="en">切換繁體中文</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            <div class="content-area" id="report-root">
+                <div data-lang="zh" class="markdown-content">
+
+<div class="fx-hero">
+    <div>
+        <span class="fx-badge">GLOBAL MANUFACTURING INTEL</span>
+        <h1 class="fx-hero-title">FOXLINK（正崴集團）全球生產基地與產能盤點報告</h1>
+        <div class="fx-hero-meta">數據基準：2025–2026｜涵蓋：台灣・中國大陸・越南・印度・美國・緬甸</div>
+    </div>
+    <div class="fx-hero-stat">
+        <div class="fx-hero-stat-val">25,320–27,633</div>
+        <div class="fx-hero-stat-label">GLOBAL EMPLOYEES</div>
+    </div>
+</div>
+
+<div class="fx-section-divider">1. 全球製造版圖與營運基本面</div>
+
+<div class="fx-kpi-grid">
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">集團市值與成長</div>
+        <div class="fx-kpi-value is-green">USD 2.3–2.6B</div>
+        <div class="fx-kpi-sub">歷年營收 CAGR 14.7%｜1986 創立・1999 上市</div>
+    </div>
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">CEBG 2026 → 2029 營收預估</div>
+        <div class="fx-kpi-value is-blue">NT$284 億 → 745 億</div>
+        <div class="fx-kpi-sub">2027 年 340 億 (+19.5%)｜2028 年 701 億 (+106.2%)</div>
+    </div>
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">全球人力結構</div>
+        <div class="fx-kpi-value">56.2% 製造</div>
+        <div class="fx-kpi-sub">銷售 17.2%｜行政 15.9%｜研發與技術 10.7%</div>
+    </div>
+</div>
+
+<div class="fx-callout">
+    <div class="fx-callout-title"><i class="fas fa-globe-asia"></i> 跨國製造分工戰略</div>
+    <div class="fx-card-grid" style="margin-bottom:0;">
+        <div><strong>台灣 &amp; 中國大陸</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">研發、NPI 新產品導入、高階模具與精密零組件母廠</span></div>
+        <div><strong>越南 &amp; 印度</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">Non-China 大規模製造、高速線材/FATP、SSD/DRAM 與 BIS 落地</span></div>
+        <div><strong>美國德州達拉斯</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">Made in USA 在地 SMT/PCBA 與 PSU 支援（COO USA）</span></div>
+    </div>
+</div>
+
+<details class="fx-details" open>
+    <summary><i class="fas fa-table mr-1.5"></i> 全球 11 大主力園區總表與基本面明細（點擊折疊／展開）</summary>
+    <p>創立於 1986 年並於 1999 年在台灣證券交易所掛牌上市的 FOXLINK（正崴集團），總部設於台北，經過 39 年的營運累積，已發展為跨足台灣、中國大陸、越南、印度、美國與緬甸的跨國電子零組件與系統製造企業。根據《越南峴港廠簡介》與《FPC 事業處簡介》揭露之最新集團數據，正崴全球員工人數達 25,320 至 27,633 人（分別統計於 2025 年 1 月與 2025 年 7 月），其中製造人力佔 56.2%、銷售佔 17.2%、行政管理佔 15.9%、研發與技術人員佔 10.7%；集團市值約 23 億至 26 億美元，歷年營收複合成長率（CAGR）達 14.7%。</p>
+<p>在集團組織架構下，消費電子產品事業群（CEBG）與蘋果業務（Apple Business）整合於同一領導體系，由董事長郭台強（T.C. Gou）、執行長 Freddy Kuo 與營運長 Eric Huang 統籌，並下轄行銷業務（Thomas Lin）、系統研發（Gordon Lin）、系統事業（System BU）、零組件事業（Component BU / CBU）、連接器事業（Connector BU）、線材組裝事業（Cable Assembly BU）、軟板事業（FPC BU）、微電源事業（Micro Power BU）以及擁有超過 341 名工程師的自動化事業（Automation BU）。依據《CEBG 年度行銷會議報告（2027H1 FCST）》之財務展望，CEBG 預估營收將從 2026 年的新台幣 284 億元（含 1–10 月實績與 11–12 月滾動預估），大幅攀升至 2027 年的 340 億元（年增 19.52%）、2028 年的 701 億元（年增 106.18%）與 2029 年的 745 億元（年增 6.28%）。</p>
+<p>為支撐此高成長目標並應對地緣政治、關稅避險與各國原產地規定（COO），正崴建立了明確的跨國分工網：以 <strong>台灣與中國大陸</strong> 作為研發、新產品導入（NPI）、高階模具與精密零組件的技術母廠；以 <strong>越南</strong> 作為大規模非中製造（Non-China）、高速線材與終端系統組裝（FATP）的出海口；以 <strong>印度</strong> 承接南亞本地化製造、SSD/DRAM 與線材量產；並以 <strong>美國德州</strong> 落實「Made in USA」的在地 SMT 支援。下表彙整集團核心製造園區的地理分佈與規模輪廓，後續各節再依國家與地點深入拆解設備規格、產品線與在手專案。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>國家 / 地區</th><th>廠區 / 據點</th><th>廠房面積</th><th>員工人數</th><th>核心定位與主力製造能力</th></tr></thead>
+<tbody>
+<tr><td>台灣</td><td>台北總部 / 土城</td><td>未單獨揭露</td><td>集團總部</td><td>集團運籌與研發核心；連接器組裝、模具/注塑、沖壓/電鍍/MIM（3C/醫療/車載/資料中心）</td></tr>
+<tr><td>台灣</td><td>台中廠（Taichung）</td><td>5,800 m²</td><td>280 人</td><td>NPI 新產品導入與精密生產據點</td></tr>
+<tr><td>中國大陸</td><td>東莞富強廠（FuQiang）</td><td>303,620 m²</td><td>10,000–20,000 人</td><td>Pencil、耳機、SMT &amp; FATP、連接器、模具/注塑、沖壓/電鍍、線材組裝</td></tr>
+<tr><td>中國大陸</td><td>東莞富東廠（FuDong）</td><td>102,300 m²</td><td>1,000–4,000 人</td><td>電源供應器（Power PSU）與電源適配器（Adapter）</td></tr>
+<tr><td>中國大陸</td><td>昆山科技園（Kunshan）</td><td>212,700 m²</td><td>1,000–2,500 人</td><td>連接器、FPC（前後段）、SMT/SMA、Power Supply FATP、模具/沖壓/電鍍/注塑與二次加工</td></tr>
+<tr><td>中國大陸</td><td>徐州廠（Xuzhou）</td><td>85,800 m²</td><td>500–1,000 人</td><td>模具設計與加工、連接器沖壓、電鍍與組裝</td></tr>
+<tr><td>越南</td><td>峴港園區（Da Nang）</td><td>639,645 m²（CBU 使用 370,000 m²）</td><td>1,000–2,200 人</td><td>DN1（SMT+FATP）、DN2（SMA/SMT+FATP+Level 5 機構）、DN3（E-bike/零件/連接器）、FPC 後段、PVD 電鍍</td></tr>
+<tr><td>越南</td><td>胡志明廠（Ho Chi Minh）</td><td>7,900 m²</td><td>500 人</td><td>Power Adapter、SMT 與 FATP 組裝</td></tr>
+<tr><td>印度</td><td>蒂魯帕蒂廠（Tirupati）</td><td>20,000 m²（B5 11,804 m² + B4/C 9,692 m²）</td><td>2,000–3,000 人</td><td>消費性與車載前置 SMT（SSD/DRAM）、USB 線材組裝、塑膠射出與預留擴產空間</td></tr>
+<tr><td>印度</td><td>清奈廠（Chennai）</td><td>22,000 m²</td><td>未揭露</td><td>CEBG-CBU 海外生產廠區；鄰近清奈海港與主要客戶聚落</td></tr>
+<tr><td>美國</td><td>達拉斯 / 沃斯堡（Dallas / Fort Worth, TX）</td><td>15,000 m²</td><td>500 人</td><td>SMA（PCBA）與 PSU 本地支援，滿足「Made in USA」與 COO USA 需求</td></tr>
+</tbody></table></div>
+</details>
+
+<div class="fx-section-divider">2. 區域生產基地・設備產能與在手專案（點擊各區展開明細）</div>
+
+<div class="fx-card-grid">
+    <div class="fx-card">
+        <h4>🇹🇼 台灣｜台北總部 &amp; 台中廠</h4>
+        <ul>
+            <li>台北/土城：集團運籌、研發、連接器/模具/注塑/沖壓/電鍍/MIM</li>
+            <li>台中廠：5,800 m²・280 人，NPI 與量產據點</li>
+        </ul>
+    </div>
+    <div class="fx-card">
+        <h4>🇨🇳 中國｜昆山・東莞・徐州</h4>
+        <ul>
+            <li>昆山：212,700 m²，Conn + FPC 50,000 m²/月</li>
+            <li>東莞富強 303,620 m² / 富東 102,300 m²</li>
+            <li>徐州：85,800 m²，模具/沖壓/電鍍支援</li>
+        </ul>
+    </div>
+    <div class="fx-card">
+        <h4>🇻🇳 越南｜峴港 DN1–DN3 &amp; 胡志明</h4>
+        <ul>
+            <li>峴港 639,645 m²：9 條高速 SMT（16.8M 點/24H）</li>
+            <li>6 條 FATP（150K 套/月，稼動率 30%）・106 台射出機</li>
+            <li>主力：Apple B825、Credo AEC/ALC、SpaceX Mini2</li>
+        </ul>
+    </div>
+    <div class="fx-card">
+        <h4>🇮🇳 印度｜Tirupati &amp; Chennai</h4>
+        <ul>
+            <li>Tirupati 20,000 m²・2,000–3,000 人</li>
+            <li>2 條 SMT（230K/月 SSD/DRAM）+ 2 條 USB 線材線</li>
+            <li>清奈廠 22,000 m²；推進 IATF 16949 &amp; ZW8 BIS</li>
+        </ul>
+    </div>
+    <div class="fx-card">
+        <h4>🇺🇸 美國｜德州達拉斯 / 沃斯堡</h4>
+        <ul>
+            <li>15,000 m²・500 人，SMA (PCBA) &amp; PSU 本地製造</li>
+            <li>專案：Apple (B515d/B798)、Beats (B518/B610)、ZW8</li>
+        </ul>
+    </div>
+</div>
+
+<details class="fx-details">
+    <summary>🇹🇼 2. 台灣據點：集團運籌、研發與精密製造核心（展開完整明細）</summary>
+    <p>台灣作為 FOXLINK 的發源地與全球營運大腦，在各事業群簡報中扮演集團技術策源地、高階產品工程驗證與客戶業務總部的角色，同時保有精密製造與 NPI 試產能量。</p>
+<h4>2.1 台北總部與土城廠區（Taipei HQ / Tucheng）</h4>
+<p>台北總部及土城據點匯聚集團管理中心、業務行銷與核心研發團隊。依據《越南峴港廠簡介》與《印度廠簡介》之全球據點總表，台北據點具備完整的零組件研發與工程支援能力，涵蓋連接器組裝（Connector Assembly）、精密模具設計與注塑成型（Tooling / Injection Molding）、高速沖壓（Stamping）、電鍍（Plating）與金屬射出成型（MIM）。其產業應用焦點橫跨消費性電子（3C）、醫療電子、車載電子（Automotive）以及資料中心（Data Center）高速互連領域。</p>
+<h4>2.2 台中廠區（Taichung）</h4>
+<p>依據《CEBG-CBU 核心能力介紹》，台中廠區定位為集團重要的「NPI 與量產據點（NPI &amp; Production Site）」，廠房面積達 5,800 m²，配置員工約 280 人，協助集團在產品早期開發階段進行技術導入與小批量試產驗證，再視客戶需求將量產轉移至中國大陸或東南亞廠區。</p>
+</details>
+<details class="fx-details">
+    <summary>🇨🇳 3. 中國大陸與香港據點：垂直整合與 NPI 量產大本營（展開設備台數・噸位・FPC 與認證明細）</summary>
+    <p>中國大陸是 FOXLINK 規模最龐大、垂直整合度最高的核心製造基地。除了東莞、昆山與徐州四大主力生產園區外，集團亦在威海、鹽城、馬鞍山與香港設有全球服務與支援據點。在產能分工上，中國廠區負責全製程 NPI 開發、高精密模具製造、表面電鍍與複雜度極高的系統組裝。</p>
+<h4>3.1 昆山科技園（Kunshan，含富港電子與富士能電子）</h4>
+<p>昆山廠區佔地 212,700 m²，員工人數依部門統計介於 1,000 至 2,500 人（其中 FPC 事業處獨立配置 220 名工程人員與 500 名作業人員），廠內劃分為 Building A（L3 連接器車間、L2 連接器＋FPC 車間與 L1 FPC 車間）與 Building K（一樓沖壓與成型車間、二三樓組裝車間、三樓電鍍車間），實現「連接器＋軟板（Conn + FPC）」與機構件的 100% 廠內無縫垂直整合。該整合架構預計於  <strong>2027 年 1 月</strong> 量產 Type-C + FPC 一體化產品（且連接器塑膠支援配色），同時連接器與線材事業部亦共同開發高速連接器  <strong>MCIO（Mini Cool Edge IO）</strong> ，由連接器端統籌六個零部件的累積公差匹配以確保訊號完整性。</p>
+<p>在 <strong>設備與產能規格</strong> 方面，昆山廠具備極為詳盡的硬體配置：</p>
+<ul>
+<li><strong>模具與加工能力</strong> ：CEBG-CBU 擁有超過 130 台模具加工設備（模具尺寸涵蓋 100–9,000 mm，加工精度達 0.001–0.01 mm），中國區模具車間月產能超過 100 套，同時負責新產品模具設計與 NPI 試製。</li>
+<li><strong>沖壓設備（Stamping）</strong> ：昆山連接器部門配置共  <strong>21 台</strong> 高速精密沖床（採用 Dobby、Kyori、Seyi 等品牌），噸位分佈為 30T（1 台）、40T（9 台）、60T（5 台）、80T（2 台）、110T（3 台）與 250T（1 台）。沖壓最高速度可達 1,350 SPM（C5240-SH 料帶精度 ±0.01 mm），並能支援最薄 0.04 mm 料厚與 ±0.007 mm 的極致公差控制。</li>
+<li><strong>塑膠與 MIM 射出成型（Molding）</strong> ：連接器車間共配備  <strong>61 台</strong> 射出成型機（NISSEI、Sodick、Sumitomo 等品牌），包含  <strong>26 台立式成型機</strong> （20T 至 220T，其中 50T 佔 11 台）與  <strong>35 台臥式成型機</strong> （18T 至 80T，其中 50T 佔 17 台），支援單層/雙層自動插入成型（精度 0.03 mm）、雙射成型、塑膠件（精度 0.05 mm）與 MIM 金屬射出成型。CBU 體系另有超過 139 台 30T–280T 射出機支援單射、雙射與自動化嵌件成型（零件尺寸 0.5–550 mm）。</li>
+<li><strong>電鍍產線（Plating）</strong> ：昆山擁有  <strong>8 條</strong> 電鍍線（4 條刷鍍、2 條點鍍、2 條浸鍍）以及一條全長  <strong>39 公尺的離心電鍍線</strong> （配置鍍銅 3 槽、鍍鎳 1 槽、鍍金 1 槽、鍍鈀 1 槽、鍍鉑 1 槽、鍍鉑釕 1 槽）。除一般鎳/錫/鈀鎳/金電鍍外，更掌握鍍鎳鎢（NiW）、珍珠鎳、黑鎳、鉑（Pt）、鉑釕（PtRu）、電著塗裝（ED Coating）與鍍銦（In）等特殊抗腐蝕工藝。</li>
+<li><strong>組裝與二次加工（Assembly &amp; Secondary Process）</strong> ：昆山連接器配備  <strong>109 台</strong> 組裝設備（81 台全自動自研機台、28 台人工線），具備自動插 Pin、鐳射點焊、在線 AOI 檢測與自動包裝換料盤能力。中國區 CBU 二次加工則配置 3 條水性/油性共用噴塗線（1C1B，月產能 150 萬套）、17 台移印機（月產 320 萬件）、4 台網印機（50 萬件/月）、4 台填墨機（240 萬件/月）與 4 台雷雕機（100 萬件/月）。</li>
+<li><strong>FPC 軟板製程</strong> ：昆山廠負責 FPC 完整前後段製程（包含 DES 顯影蝕刻剝膜、乾膜壓合、AOI 光學檢測、O/S 與高壓測試、ICT 與 ALT 信賴性測試），FPC 事業處總月產能為 50,000 m²（含單面板 2%、雙面板 8%、多層板 35%、軟硬結合板 Rigid-Flex 55%），整體產能利用率約 60%，2024–2025 年營收約 6,500 萬至 6,800 萬美元。</li>
+<li><strong>實驗室與國際認證</strong> ：昆山連接器測試實驗室通過  <strong>CNAL（ISO 17025）</strong>  認證，配備白光干涉儀、壓力鍋測試儀、切片研磨機、4 台高清顯微鏡（含 VHX7000）、SEM/EDX 掃描電子顯微鏡與模擬回流焊設備。廠區已取得  <strong>IATF 16949</strong> （車載）、ISO 9001、ISO 14001、ISO 45001、IECQ QC080000、ISO 14064、ISO 50001、ESD 20.20 與 RBA 等完整認證。同時，《連接器產品總覽》中的 SWOT 內部盤點也客觀指出，昆山廠部分設備較為老舊且數量有限、尚未取得 VDA 6.3 車廠稽核認證，且面對高階產品時設備精準度仍有提升空間。</li>
+</ul>
+<h4>3.2 東莞廠區：富強廠（FuQiang）與富東廠（FuDong）</h4>
+<p>東莞園區是正崴集團人數最密集的系統組裝與電源製造心臟，分為兩大主力廠區：</p>
+<ul>
+<li><strong>富強廠（FuQiang）</strong> ：佔地 303,620 m²，員工規模達 10,000 至 20,000 人。該廠區為高度垂直整合的系統與機構組裝基地，主要負責觸控筆（Pencil）、耳機（Headphone / TWS Earbuds）、穿戴裝置、遊戲控制器等產品的  <strong>SMT 與 FATP 組裝</strong> ，同時涵蓋連接器、線材組裝、模具加工、射出成型與沖壓電鍍等製程。</li>
+<li><strong>富東廠（FuDong）</strong> ：佔地 102,300 m²，員工規模約 1,000 至 4,000 人。該廠區專注於  <strong>電源供應器（Power PSU）與電源適配器（Power Adapter）</strong>  的研發製造與量產，支援全球消費電子品牌（如 20W 至 140W 乃至未來 240W 電源產品）的大規模出貨。</li>
+</ul>
+<h4>3.3 徐州廠區（Xuzhou）</h4>
+<p>徐州廠佔地 85,800 m²，員工人數約 500 至 1,000 人，定位為集團重要的精密零組件與模具支援基地。主要業務為模具設計與加工製造、高速沖壓、金屬表面電鍍以及連接器組裝，與昆山廠區形成華東地區的製造縱深。</p>
+<h4>3.4 中國區在手專案與營運角色</h4>
+<p>根據《CEBG 年度行銷會議報告》，中國廠區當前在  <strong>ZW8（Whoop 等穿戴產品）</strong>  專案中持續承擔  <strong>NPI、SMT、FATP、包裝（Packout）與自動化改善</strong>  的主力任務（Gen 5 FATP 預計於 2027 年第 2 季在印度與中國雙軌推進）。此外，中國區亦持續承接 Apple 既有 iPhone 連接器、各類電源適配器（B901、Cheetah 等）以及集團多項車載與工業連接器量產訂單。</p>
+</details>
+<details class="fx-details">
+    <summary>🇻🇳 4. 越南據點：高彈性非中製造與高速線材／FATP 重鎮（展開 DN1–DN3 設備規格與專案明細）</summary>
+    <p>為滿足全球品牌客戶「China+1」供應鏈分散與原產地證明（COO）需求，越南已成為 FOXLINK 成長最快、設備最新穎的海外核心基地，涵蓋峴港（Da Nang）三大廠區與胡志明市（Ho Chi Minh）廠區。</p>
+<h4>4.1 峴港園區（Da Nang：DN1、DN2、DN3）</h4>
+<p>峴港園區總規劃面積高達 639,645 m²（其中 CEBG-CBU 當前啟用空間約 370,000 m²），現有員工約 1,000 至 2,200 人（含 FPC 後段製程工程師 10 人與作業員 35 人）。園區內三座主力廠房彼此車程僅 3 至 5 分鐘（DN1 距 DN2 為 2.4 公里、距 DN3 為 1.7 公里），分工如下：</p>
+<ul>
+<li><strong>DN1 廠（7,048 m²）</strong> ：專注於 SMT 表面貼裝與 FATP 終端系統組裝。</li>
+<li><strong>DN2 廠（37,000 m²）</strong> ：定位為全能型製造廠，整合 SMA/SMT、FATP 以及 Level 5 機構件製程（射出成型、二次加工與模具維護）。</li>
+<li><strong>DN3 廠（35,360 m²）</strong> ：負責電動自行車（E-bike）、零組件與連接器生產。</li>
+</ul>
+<p>在 <strong>設備配置與製造產能</strong> 上，峴港園區展現出極高的自動化與先進製程水準：</p>
+<ul>
+<li><strong>高速 SMT 產能（DN2）</strong> ：DN2 廠區共配置  <strong>9 條高速 SMT 產線</strong> ，24 小時總貼片產能高達  <strong>16,808,160 點（Chips/24H）</strong> 。單線代表性配置採用  <strong>DEK Horizon 8</strong>  錫膏印刷機（0.35 mm Fine Pitch、精度 ±0.015 mm）、 <strong>TRI TR7007DF</strong>  3D SPI 錫膏檢測（支援 01005 零件、2,400 萬畫素相機）、 <strong>FUJI NXTIII M3×8 + NXTII M6×2</strong>  高速貼片機（支援 01005、精度 ±0.30 mm）、 <strong>JUTZE LI-5000</strong>  爐前/爐後 AOI（解析度 ≤12 μm）、 <strong>FOLUNGWIN Hotflow VP1260N</strong>  氮氣回焊爐（溫控精度 ±1°C）以及  <strong>SCIENSCOPE Xspection X2000</strong>  X-Ray 檢測設備（解析度 2 μm）。</li>
+<li><strong>FATP 終端組裝與自動化產線</strong> ：園區配置  <strong>6 條 FATP 產線</strong> （含  <strong>3 條全自動生產線</strong> ），擁有 600 名熟練生產人員，月產能達  <strong>150K 套</strong> ，目前整體稼動率約  <strong>30%</strong> ，具備極充裕的擴產餘裕。廠內採用萬用主載盤搭配可互換子載具（Quick Changeover Design）以支援多樣化產品快速換線，並導入全自動雷射裁線與剝線機（單機每日可節省 30 名人力）。</li>
+<li><strong>模具、射出成型與二次加工</strong> ：越南園區配置  <strong>106 台</strong>  30T–280T 射出成型機（其中 CBU 專用區配置 31 台 50T–280T 機台，支援單射、雙射與包覆成型 Over-molding），並設有模具加工中心（配備 CNC、放電加工 EDM、線切割 WE、銑床與鋸床）。模具車間規劃於  <strong>2026 年上半年實現廠內模具自主維修，2026 年下半年進一步具備模具自主製造與 NPI 能力</strong> 。二次加工方面，配置  <strong>3 條</strong> 水性/油性共用 2C2B 噴塗線（30 分鐘內快速換線，月產能高達  <strong>300 萬套</strong> ）、 <strong>8 台</strong> 移印機（月產 150 萬件）與  <strong>1 台</strong> 雷雕機（月產 25 萬件），並具備 PVD 真空電鍍能力。</li>
+<li><strong>FPC 後段與品保追溯系統</strong> ：峴港負責 FPC 軟板的後段組裝與測試製程，全廠導入  <strong>MES 完整生產追溯系統（Perfect Traceability System）</strong>  與自主研發的 ATE 自動測試系統，並建置機械實驗室（插拔力、耐久度、震動、包裝跌落、滾筒衝擊測試）、材料實驗室（百格測試、鉛筆硬度計）與環境實驗室（冷熱衝擊、鹽霧試驗、氙燈老化測試）。</li>
+</ul>
+<h4>4.2 胡志明廠區（Ho Chi Minh City）</h4>
+<p>胡志明廠區佔地 7,900 m²，員工約 500 人，定位為南越的電源與系統組裝據點，核心產能聚焦於  <strong>電源適配器（Power Adapter）、SMT 與 FATP 組裝</strong> 。</p>
+<h4>4.3 越南區在手專案與戰略角色</h4>
+<p>越南目前是正崴執行「非中製造原產地（COO）」最關鍵的基地，主要在手與推進專案包括：</p>
+<ul>
+<li><strong>Apple (A2) B825 有線 USB-C 耳機（Combox）</strong> ：為滿足客戶原產地要求，正崴已於越南量產 B825 Combox，並利用全集團垂直整合優勢提供其餘關鍵零組件，爭取 Q3 2027 擴大至多條 FATP 產線（預估年需求 1,200 萬件、年營收 9,700 萬美元）。</li>
+<li><strong>Credo (YC9) AI 資料中心高速線材（AEC / ALC）</strong> ：越南廠是承接 Credo 主動式電纜（AEC）與主動式光纜（ALC）的核心基地。目前已推進  <strong>Vermont AEC 100G</strong> （2025 年 12 月量產，2026 年預估出貨 90.7 萬條、營收 6,500 萬美元）、 <strong>400G–800G</strong> （供應 Oracle / Meta / xAI，2026 年 Q3–Q4 量產，其中 800G 2026 年預估 30 萬條、營收 4,000 萬美元），並正開發  <strong>AEC 1.6T</strong> （預計 2027 Q2 量產）與  <strong>ALC 1.6T</strong> （預計 2027 Q4 量產，潛在月需求達 10 萬條）。</li>
+<li><strong>SpaceX (ZSN) Starlink Mini2 系列連接器</strong> ：承接 Mini2 USB-C 2.0/3.0、電池連接器與天線（Dish）連接器，預計於  <strong>2026 年第 4 季量產</strong> 。報告同時點出，強化越南廠在中國以外的 NPI 試產與非 OEM 專案快速反應能力，是提升 ZSN 與 YC9 獲利的關鍵課題。</li>
+</ul>
+</details>
+<details class="fx-details">
+    <summary>🇮🇳 5. 印度據點：南亞在地化製造與成長基地（展開產能・擴產空間與認證進度）</summary>
+    <p>FOXLINK 自 2020 年起深耕印度市場，配合印度「Make in India」政策與高關稅保護壁壘，已從早期單純的 USB 線材組裝，演進為具備高階 SMT（筆電 SSD/DRAM）與完整測試實驗室的在地製造據點。</p>
+<h4>5.1 蒂魯帕蒂廠區（Tirupati — Foxlink India Electric Pvt. Ltd.）</h4>
+<p>位於安得拉邦（Andhra Pradesh）EMC-1 工業區的 Tirupati 廠區，廠房面積為 20,000 m²（包含 Building B5 的 11,804 m² 與 B4/C 棟的 9,692 m²），員工人數約 2,000 至 3,000 人。該廠區具備明確的既有產能與預留擴充空間：</p>
+<ul>
+<li><strong>PCBA / SMT 產線</strong> ：已建置  <strong>2 條 SMT 產線與 2 條 ATE 測試線</strong> ，貼片速度達  <strong>21,260 CPH</strong> ，目前專注於筆記型電腦 SSD 與 DRAM 模組生產，月產能達  <strong>230,000 顆（Units/Month）</strong> 。廠內另已預留  <strong>330 m²</strong>  空間（可立即增設  <strong>2 條 SMT 產線</strong> ）。</li>
+<li><strong>線材組裝產線（Cable Assembly）</strong> ：已建置  <strong>2 條 USB 線材組裝線</strong> （對應 2 種機型），每條線月產能達  <strong>787,000 件（787K pcs/月/線）</strong> ，並已導入自動繞線設備（Automated Coiling Equipment），產線效率從 1,000+ UPH 提升至  <strong>1,400 UPH</strong> 。線材車間旁另預留高達  <strong>1,600 m²</strong>  的擴充空間，可視訂單需求彈性安裝  <strong>3 條大型線材線或 5 條 SMT 產線</strong> 。</li>
+<li><strong>模具室、實驗室與認證狀態</strong> ：Tirupati 廠內設有獨立的  <strong>Tooling Room（模具與治具室）</strong> ，並建置完整的  <strong>IQC 進料檢驗、SI 訊號完整性測試與 ORT 可靠度實驗室</strong> （支援溫濕度、冷熱衝擊、震動與跌落等測試）。品質與安全體系已取得  <strong>ISO 9001:2015、ISO 14001:2015、ISO 45001:2018 與 ANSI/ESD S20.20-2021</strong>  認證；至於車載  <strong>IATF 16949:2016</strong>  認證，依據 2026 年 4 月簡報進度，正處於目標取得階段（文件記載涵蓋車載模組與 FATP 認證推進）。</li>
+<li><strong>產品藍圖與技術儲備</strong> ：除現有 USB 數據線、SSD/DRAM 與塑膠射出件（線材護套、讀卡機殼、充電器殼）外，印度廠簡報亦展示集團在車載電池包（如 ATV 4.1 kWh 16S1P LFP、L5e EV 1.3 kWh 12S10P NCA、1.8 kWh 21700 NMC 等多款電動載具電池組）與備援電池模組（BBU）、車載相機模組與控制單元（ECU）的產品導入藍圖。</li>
+</ul>
+<h4>5.2 清奈廠區（Chennai）與諾伊達據點（Noida）</h4>
+<p>依據《CEBG-CBU 核心能力介紹》，集團在印度清奈（Chennai）亦列有一座面積達  <strong>22,000 m²</strong>  的海外廠區（員工數未揭露）。從物流地理來看，Tirupati 廠距離清奈海港約 165 公里（車程 3.5–4 小時），距離清奈機場約 146 公里，且距離當地主要電子代工客戶  <strong>Flextronics（125 公里）與 Padget Electronics（139 公里）</strong>  僅約 3 至 3.5 小時陸運車程。此外，北印度的  <strong>諾伊達（Noida）</strong>  則列為集團的印度業務與客戶服務據點。</p>
+<h4>5.3 印度區在手專案與營運角色</h4>
+<p>印度廠區在《CEBG 年度行銷會議報告》中承擔關鍵的市場准入任務：由於  <strong>ZW8</strong>  原先的墨西哥廠無法重新取得印度  <strong>BIS 認證</strong> 以銷售進入印度市場（該客戶全球第三大市場），正崴規劃由 <strong>印度廠承接 ZW8 的 SMT、FATP 與 Packout 業務</strong> （目標 Gen 5 FATP 於  <strong>2027 年第 2 季</strong> 落地），同時導入資料蒐集、靈巧手 AI 訓練與智慧 AOI 檢測以突破產線自動化瓶頸。</p>
+</details>
+<details class="fx-details">
+    <summary>🇺🇸 6. 美國與其他海外據點：Made in USA 關稅避險與前線支援（展開北美據點與美國 SMA 排程）</summary>
+    <p>面對美國「Buy American, Build American」政策、國防部（DOD）原產地規範以及品牌客戶規避關稅的戰略需求，FOXLINK 在北美與其他海外地區佈局了前線製造與工程服務網點。</p>
+<h4>6.1 德州達拉斯／沃斯堡廠區（Dallas / Fort Worth, Texas）</h4>
+<p>達拉斯／沃斯堡廠區佔地  <strong>15,000 m²</strong> ，配置員工約  <strong>500 人</strong> ，專責提供美國本地的  <strong>SMA（SMT/PCBA）與電源供應器（PSU）</strong>  製造支援。根據《CEBG 年度行銷會議報告》，該廠區是執行「Made in USA」與美國原產地資格（COO USA）的核心基地。</p>
+<h4>6.2 北美其他據點與緬甸仰光（Yangon）</h4>
+<p>除了德州生產基地外，正崴在美國西岸與西南岸的  <strong>西雅圖（Seattle）、矽谷（Silicon Valley）、洛杉磯（Los Angeles）與鳳凰城（Phoenix）</strong>  設有全球服務與客戶支援據點，貼近科技大廠總部進行即時工程對接。此外，東南亞的  <strong>緬甸仰光（Yangon, Myanmar）</strong>  亦列為集團全球服務網點之一。</p>
+<h4>6.3 美國區在手專案</h4>
+<p>美國達拉斯廠區當前承接多項高單價且具戰略意義的在手專案：</p>
+<ul>
+<li><strong>Apple (A2) 與 Beats (YB6) SMA USA 專案</strong> ：作為 2026–2027 年啟動美國 SMA 營運以協助客戶減免關稅的關鍵計畫，藉此卡位後續 FATP 首選合作權。具體排程包含  <strong>B518（Beats，2026 年 9 月量產，預估年需求 70 萬台／年營收 2,100 萬美元）</strong> 、 <strong>B515d（Apple Cascade，2027 年 Q1 量產，預估年需求 270 萬台／年營收 2.43 億美元）</strong> 、 <strong>B610（Beats，2027 年 Q2 量產，預估年需求 80 萬台／年營收 2,400 萬美元）</strong> ，以及  <strong>Whirlwind B798（2027 年 Q4 量產，預估年需求 240 萬台／年營收 1.27 億美元）</strong> 。</li>
+<li><strong>ZW8 美國本地化專案</strong> ：由於 ZW8 關閉了原先透過 USMCA 取得美國原產地的墨西哥廠，正崴正以  <strong>達拉斯 SMA 產線</strong>  協助其滿足美國國防部（DOD）需求的 COO USA 規範。</li>
+</ul>
+</details>
+
+<div class="fx-section-divider">3. 全球客戶資源矩陣與 2026–2029 在手專案</div>
+
+<details class="fx-details" open>
+    <summary><i class="fas fa-chart-line mr-1.5"></i> 7. 全球客戶資源矩陣與 2026–2029 關鍵在手專案總表（點擊折疊／展開）</summary>
+    <p>綜合六份集團檔案，FOXLINK 累積的客戶資源橫跨四大高價值產業領域，並已建立跨國協同的量產與 NPI 專案梯隊。</p>
+<h4>7.1 四大領域核心客戶資源盤點</h4>
+<ol>
+<li><strong>消費性電子與科技品牌</strong> ：深度綁定  <strong>Apple（代號 A2）</strong>  與  <strong>Beats（代號 YB6）</strong> ，並涵蓋  <strong>Microsoft、Google、Amazon、HP、Lenovo、Samsung、Xiaomi（小米）、Huawei（華為）、OPPO、Logitech、Garmin、Seagate、Transcend（創見）、Mophie、Jawbone、Pebble、Verizon、Valve、Square、Whoop、Siemens</strong>  等全球品牌。</li>
+<li><strong>AI 資料中心與雲端基礎設施</strong> ：以高速互連領導廠商  <strong>Credo（代號 YC9）</strong>  為核心，並透過其高階主動式銅纜／光纜生態系間接服務  <strong>Oracle、Meta、xAI、AWS 與 M1</strong>  等超大規模資料中心客戶。</li>
+<li><strong>低軌衛星、人形機器人與高階醫療</strong> ：已打入  <strong>SpaceX（代號 ZSN）</strong>  Starlink 供應鏈，並於 2026 年成功進入人形機器人領導廠商  <strong>Figure AI</strong>  與手術機器人龍頭  <strong>Intuitive Medical</strong>  的合格供應商名單（New AVL）。</li>
+<li><strong>汽車電子與電動運具（EV / E-Mobility）</strong> ：具備服務全球一線車廠與 Tier 1 供應商的深厚實績，客戶名單包括  <strong>Tesla、Waymo、GM、Ford、Toyota、Nissan、Renault、Geely（吉利）、Continental、Valeo、Kostal、John Deere、Punch Powertrain、Romeo Power、Proterra</strong> ；二輪與微出行領域則涵蓋  <strong>Gogoro、Giant（捷安特）、Segway、Voi 與 Lyft</strong> 。產品實績已涵蓋車用 ECU（190PIN/70PIN）、EPS（16PIN）、雷達／藍牙模組蓋罩、門把手感應器、GPS 與緊急系統連接器，以及多規格電動載具電池包。</li>
+</ol>
+<h4>7.2 2026–2029 核心客戶營收預測與關鍵在手專案排程</h4>
+<p>根據《CEBG 年度行銷會議報告》，集團前八大客戶（Top 8 Customers，另含 2026 年預估貢獻新台幣 4.42 億元之 V1）於 2026 至 2029 年將帶動顯著的營收躍升，其中 A2、YC9（Credo）、YB6（Beats）、ZSN（SpaceX）與 ZW8 為主要成長引擎（單位：新台幣億元）：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>客戶代號 / 名稱</th><th>2026 年預估</th><th>2027 年預估</th><th>2028 年預估</th><th>2029 年預估</th><th>2026–2029 合計</th></tr></thead>
+<tbody>
+<tr><td>A2（Apple）</td><td>NT$201.36 億</td><td>NT$227.22 億</td><td>NT$520.55 億</td><td>NT$535.79 億</td><td>NT$1,484.92 億</td></tr>
+<tr><td>YC9（Credo）</td><td>NT$12.31 億</td><td>NT$22.94 億</td><td>NT$47.74 億</td><td>NT$67.11 億</td><td>NT$150.10 億</td></tr>
+<tr><td>YB6（Beats）</td><td>NT$4.24 億</td><td>NT$11.12 億</td><td>NT$49.24 億</td><td>NT$50.94 億</td><td>NT$115.54 億</td></tr>
+<tr><td>H1</td><td>NT$18.68 億</td><td>NT$14.76 億</td><td>NT$14.76 億</td><td>NT$14.76 億</td><td>NT$62.96 億</td></tr>
+<tr><td>ZSN（SpaceX）</td><td>NT$3.24 億</td><td>NT$16.39 億</td><td>NT$14.82 億</td><td>NT$14.73 億</td><td>NT$49.18 億</td></tr>
+<tr><td>ZW8（穿戴裝置）</td><td>NT$0.54 億</td><td>NT$11.58 億</td><td>NT$16.79 億</td><td>NT$12.07 億</td><td>NT$40.98 億</td></tr>
+<tr><td>YA9</td><td>NT$9.60 億</td><td>NT$7.29 億</td><td>NT$9.38 億</td><td>NT$8.84 億</td><td>NT$35.11 億</td></tr>
+</tbody></table></div>
+<p>除了上表之營收主軸外，電源產品線亦規劃了至 2029 年的世代演進（包含既有的 20W B40x、35W Dual B901、70W Beast、96W、140W B930，以及預計於 2028 年 3 月推出的 70–90W Greyhound、2028 年 10 月推出的 45W Dual 與 2029 年的 240W Hub / 100W Slim）。下表完整彙整當前所有已具名之主要在手專案（涵蓋量產 MP、新產品導入 NPI、報價 RFQ 與早期資訊徵詢 RFI），並標註其預估規模與對應執行據點：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>客戶 / 產品線</th><th>專案代號與產品內容</th><th>當前階段 / 量產時程</th><th>預估規模（EAU / 營收）</th><th>主要執行據點 / 區域策略</th></tr></thead>
+<tbody>
+<tr><td>Apple (A2)</td><td>B515d（Apple Cascade）SMA</td><td>2027 Q1 量產</td><td>EAU 2.7M pcs / 年營收 $243M</td><td>美國達拉斯 SMA</td></tr>
+<tr><td>Apple (A2)</td><td>Whirlwind（B798）SMA</td><td>2027 Q4 量產</td><td>EAU 2.4M pcs / 年營收 $127M</td><td>美國達拉斯 SMA</td></tr>
+<tr><td>Apple (A2)</td><td>B825 有線 USB-C 耳機（Combox &amp; FATP）</td><td>RFQ / 2027 Q1–Q3 量產目標</td><td>EAU 12M pcs / 年營收 $97M</td><td>越南產出 Combox（COO）＋ 擴增 FATP</td></tr>
+<tr><td>Apple (A2)</td><td>Cheetah（35W/40W Dyn 電源適配器）</td><td>2026 Q3 量產（Ramping）</td><td>EAU 7.2M pcs / 營收 $90M</td><td>電源事業群（中國富東 / 越南胡志明）</td></tr>
+<tr><td>Apple (A2)</td><td>Condor（Cheetah 降本版電源適配器）</td><td>RFQ 階段 / 2028 Q2–Q3 量產目標</td><td>EAU 22.5M pcs / 營收 $185M</td><td>電源事業群（中國 / 越南）</td></tr>
+<tr><td>Apple (A2)</td><td>B921（90W 電源適配器）</td><td>已獲 NPI / 2028 Q1 量產目標</td><td>EAU 1.2M pcs / 營收 $31.5M</td><td>電源事業群（中國 / 越南）</td></tr>
+<tr><td>Apple (A2)</td><td>X2404（54W HomePod PSU）、X2091（5.2W TV PSU）、X4268（Next Gen）</td><td>X2404/X2091 已 MP；X4268 2026 Q3 MP</td><td>X2404/X2091 累計出貨 1.79M（2026 預估 317K）；X4268 EAU 500K / $3.0M</td><td>電源事業群（中國 / 越南）</td></tr>
+<tr><td>Apple (A2)</td><td>Pluto（次世代 HomePod）與 Blueberry（Power Module）</td><td>RFI 早期開發階段</td><td>Blueberry 預計 2028 年底 MP</td><td>美國 / 亞洲跨區評估</td></tr>
+<tr><td>Beats (YB6)</td><td>B518 與 B610 SMA</td><td>B518 2026/09 MP；B610 2027 Q2 MP</td><td>B518：700K / $21M；B610：800K / $24M</td><td>美國達拉斯 SMA</td></tr>
+<tr><td>Beats (YB6)</td><td>Stardust（數位音樂播放器）與 Vista（3-in-1 充電器）</td><td>Stardust RFQ（2028 Q1–Q2 MP）；Vista RFI 原型製作</td><td>Stardust：EAU 175K pcs / 年營收 $13.2M</td><td>美國 SMA 切入轉往 FATP</td></tr>
+<tr><td>Credo (YC9)</td><td>Vermont AEC 100G 高速電纜</td><td>已量產（2025/12 MP）</td><td>2026 預估 907K pcs / 營收 $65M</td><td>越南廠（穩定量產出貨）</td></tr>
+<tr><td>Credo (YC9)</td><td>AEC 400G–800G（Oracle / Meta / xAI）</td><td>2026 Q3–Q4 量產</td><td>800G 2026 預估 300K pcs / $40M</td><td>越南廠</td></tr>
+<tr><td>Credo (YC9)</td><td>AEC 1.6T 與 ALC 1.6T 光纜</td><td>AEC 1.6T 2027 Q2 MP；ALC 1.6T 開發中（2027 Q4 MP）</td><td>ALC 潛在需求 100K pcs/月</td><td>越南廠為主</td></tr>
+<tr><td>SpaceX (ZSN)</td><td>Mini2 系列（USB-C 2.0/3.0、電池、Dish 連接器）</td><td>2026 Q4 量產</td><td>預估 2027 客戶營收跳升至 NT$16.39 億</td><td>中國 NPI 支援，跨區產能調度</td></tr>
+<tr><td>ZW8</td><td>Gen 5 L5 機構件與 Gen 5 / Gen 6 FATP</td><td>L5 CQ2 2026 MP；Gen 5 FATP CQ2 2027；Gen 6 CQ3 2028</td><td>2027 預估 NT$11.58 億；2028 預估 NT$16.79 億</td><td>美國（Dallas SMA）、印度（BIS/FATP）、中國（NPI/自動化）</td></tr>
+</tbody></table></div>
+</details>
+
+                </div>
+                <div data-lang="en" class="markdown-content">
+
+<div class="fx-hero">
+    <div>
+        <span class="fx-badge">GLOBAL MANUFACTURING INTEL</span>
+        <h1 class="fx-hero-title">FOXLINK Global Manufacturing Sites, Capacity &amp; Projects Report</h1>
+        <div class="fx-hero-meta">Data Baseline: 2025–2026 | Regions: Taiwan · China · Vietnam · India · USA · Myanmar</div>
+    </div>
+    <div class="fx-hero-stat">
+        <div class="fx-hero-stat-val">25,320–27,633</div>
+        <div class="fx-hero-stat-label">GLOBAL EMPLOYEES</div>
+    </div>
+</div>
+
+<div class="fx-section-divider">1. Global Manufacturing Footprint &amp; Operating Fundamentals</div>
+<div class="fx-kpi-grid">
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">Market Cap &amp; Growth</div>
+        <div class="fx-kpi-value is-green">USD 2.3–2.6B</div>
+        <div class="fx-kpi-sub">Historical CAGR 14.7% | Founded 1986 · Listed 1999</div>
+    </div>
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">CEBG Revenue Forecast (2026 → 2029)</div>
+        <div class="fx-kpi-value is-blue">NT$28.4B → 74.5B</div>
+        <div class="fx-kpi-sub">2027: 34.0B (+19.5%) | 2028: 70.1B (+106.2%)</div>
+    </div>
+    <div class="fx-kpi-card">
+        <div class="fx-kpi-label">Global Workforce Mix</div>
+        <div class="fx-kpi-value">56.2% Mfg</div>
+        <div class="fx-kpi-sub">Sales 17.2% | Admin 15.9% | R&amp;D 10.7%</div>
+    </div>
+</div>
+
+<div class="fx-callout">
+    <div class="fx-callout-title"><i class="fas fa-globe-asia"></i> Global Division of Labor</div>
+    <div class="fx-card-grid" style="margin-bottom:0;">
+        <div><strong>Taiwan &amp; Mainland China</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">R&amp;D, NPI, high-precision tooling &amp; core component mother plants</span></div>
+        <div><strong>Vietnam &amp; India</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">Non-China scale manufacturing, high-speed cables/FATP, SSD/DRAM &amp; BIS landing</span></div>
+        <div><strong>Dallas / Fort Worth, USA</strong><br><span style="color:var(--fx-text-body);font-size:0.86rem;">Made in USA local SMT/PCBA &amp; PSU support (COO USA)</span></div>
+    </div>
+</div>
+
+<details class="fx-details" open>
+    <summary><i class="fas fa-table mr-1.5"></i> Global 11 Major Manufacturing Sites Overview (Click to Collapse / Expand)</summary>
+    <div class="table-wrapper"><table>
+    <thead><tr><th>Country / Region</th><th>Site / Campus</th><th>Floor Area</th><th>Headcount</th><th>Core Positioning &amp; Capabilities</th></tr></thead>
+    <tbody>
+    <tr><td>Taiwan</td><td>Taipei HQ / Tucheng</td><td>N/A</td><td>Group HQ</td><td>HQ &amp; R&amp;D core; connector assembly, tooling/molding, stamping/plating/MIM (3C/Medical/Auto/DC)</td></tr>
+    <tr><td>Taiwan</td><td>Taichung</td><td>5,800 m²</td><td>280</td><td>NPI &amp; precision production site</td></tr>
+    <tr><td>Mainland China</td><td>Dongguan FuQiang</td><td>303,620 m²</td><td>10,000–20,000</td><td>Pencil, earphones, SMT &amp; FATP, connectors, tooling/molding, stamping/plating, cable assembly</td></tr>
+    <tr><td>Mainland China</td><td>Dongguan FuDong</td><td>102,300 m²</td><td>1,000–4,000</td><td>Power PSU &amp; Adapters</td></tr>
+    <tr><td>Mainland China</td><td>Kunshan Tech Park</td><td>212,700 m²</td><td>1,000–2,500</td><td>Connectors, FPC (front/back-end), SMT/SMA, PSU FATP, tooling/stamping/plating/molding</td></tr>
+    <tr><td>Mainland China</td><td>Xuzhou</td><td>85,800 m²</td><td>500–1,000</td><td>Tooling design &amp; fabrication, connector stamping, plating &amp; assembly</td></tr>
+    <tr><td>Vietnam</td><td>Da Nang (DN1–DN3)</td><td>639,645 m² (CBU 370K m²)</td><td>1,000–2,200</td><td>DN1 (SMT+FATP), DN2 (SMA/SMT+FATP+L5), DN3 (E-bike/parts/connectors), FPC back-end, PVD</td></tr>
+    <tr><td>Vietnam</td><td>Ho Chi Minh City</td><td>7,900 m²</td><td>500</td><td>Power Adapter, SMT &amp; FATP assembly</td></tr>
+    <tr><td>India</td><td>Tirupati</td><td>20,000 m²</td><td>2,000–3,000</td><td>Consumer/Auto SMT (SSD/DRAM), USB cable assembly, plastic molding, expansion space</td></tr>
+    <tr><td>India</td><td>Chennai</td><td>22,000 m²</td><td>N/A</td><td>CEBG-CBU overseas site near Chennai port &amp; major EMS cluster</td></tr>
+    <tr><td>USA</td><td>Dallas / Fort Worth, TX</td><td>15,000 m²</td><td>500</td><td>SMA (PCBA) &amp; PSU local support for Made in USA &amp; COO USA</td></tr>
+    </tbody></table></div>
+</details>
+
+<div class="fx-section-divider">2. Regional Sites, Equipment Capacity &amp; Active Projects</div>
+<div class="fx-card-grid">
+    <div class="fx-card"><h4>🇹🇼 Taiwan | Taipei HQ &amp; Taichung</h4><ul><li>Taipei/Tucheng: HQ, R&amp;D, connectors/tooling/MIM</li><li>Taichung: 5,800 m², 280 staff, NPI &amp; production</li></ul></div>
+    <div class="fx-card"><h4>🇨🇳 China | Kunshan · Dongguan · Xuzhou</h4><ul><li>Kunshan: 212,700 m², Conn + FPC 50,000 m²/mo</li><li>Dongguan FuQiang 303,620 m² / FuDong 102,300 m²</li><li>Xuzhou: 85,800 m², tooling/stamping/plating</li></ul></div>
+    <div class="fx-card"><h4>🇻🇳 Vietnam | Da Nang DN1–DN3 &amp; HCMC</h4><ul><li>Da Nang 639,645 m²: 9 SMT lines (16.8M chips/24H)</li><li>6 FATP lines (150K/mo, ~30% util.), 106 molding machines</li><li>Programs: Apple B825, Credo AEC/ALC, SpaceX Mini2</li></ul></div>
+    <div class="fx-card"><h4>🇮🇳 India | Tirupati &amp; Chennai</h4><ul><li>Tirupati 20,000 m², 2,000–3,000 staff</li><li>2 SMT lines (230K/mo SSD/DRAM) + 2 USB cable lines</li><li>Chennai 22,000 m²; pursuing IATF 16949 &amp; ZW8 BIS</li></ul></div>
+    <div class="fx-card"><h4>🇺🇸 USA | Dallas / Fort Worth, TX</h4><ul><li>15,000 m², 500 staff, Made in USA SMA &amp; PSU</li><li>Programs: Apple (B515d/B798), Beats (B518/B610), ZW8</li></ul></div>
+</div>
+
+<details class="fx-details">
+    <summary>🇹🇼 2. Taiwan Sites — HQ, R&amp;D &amp; Precision NPI (Expand Details)</summary>
+    <ul>
+        <li><strong>Taipei HQ / Tucheng</strong>: Corporate management, sales/marketing, core R&amp;D, connector assembly, tooling/injection molding, stamping, plating, and MIM across 3C, medical, automotive, and data center interconnect.</li>
+        <li><strong>Taichung Plant (5,800 m², 280 staff)</strong>: NPI &amp; small-batch validation before transferring mass production to China or Southeast Asia.</li>
+    </ul>
+</details>
+<details class="fx-details">
+    <summary>🇨🇳 3. Mainland China Sites — Kunshan Equipment, FPC &amp; Certifications (Expand Details)</summary>
+    <ul>
+        <li><strong>Tooling</strong>: 130+ tooling machines (100–9,000 mm, accuracy 0.001–0.01 mm), 100+ sets/month capacity.</li>
+        <li><strong>Stamping</strong>: 21 high-speed presses (30T–250T, Dobby/Kyori/Seyi), up to 1,350 SPM, min. thickness 0.04 mm.</li>
+        <li><strong>Molding &amp; MIM</strong>: 61 presses in connector shop (26 vertical 20T–220T, 35 horizontal 18T–80T); 139+ presses across CBU.</li>
+        <li><strong>Plating</strong>: 8 plating lines + one 39 m centrifugal line (Cu/Ni/Au/Pd/Pt/PtRu, NiW, ED coating, In).</li>
+        <li><strong>Assembly</strong>: 109 units (81 automated, 28 manual); 3 painting lines (1.5M sets/mo), 17 pad printers, 4 screen printers.</li>
+        <li><strong>FPC</strong>: 50,000 m²/mo total capacity (Rigid-Flex 55%, Multi-layer 35%), ~60% utilization; USD 65–68M revenue (2024–2025).</li>
+        <li><strong>Certifications</strong>: CNAL (ISO 17025) lab, IATF 16949, ISO 9001/14001/45001/14064/50001, IECQ QC080000, ESD 20.20, RBA.</li>
+    </ul>
+</details>
+<details class="fx-details">
+    <summary>🇻🇳 4. Vietnam Sites — Da Nang DN1–DN3 Capacity &amp; Programs (Expand Details)</summary>
+    <ul>
+        <li><strong>DN1 (7,048 m²)</strong>: SMT &amp; FATP. <strong>DN2 (37,000 m²)</strong>: SMA/SMT, FATP &amp; L5 mechanics. <strong>DN3 (35,360 m²)</strong>: E-bike, parts &amp; connectors.</li>
+        <li><strong>SMT (DN2)</strong>: 9 high-speed lines, <strong>16,808,160 chips/24H</strong> (DEK Horizon 8, TRI 3D SPI, FUJI NXTIII/II, JUTZE AOI, N2 reflow, X-Ray).</li>
+        <li><strong>FATP</strong>: 6 lines (3 automated), 600 operators, 150K sets/mo capacity (~30% utilization), quick-changeover pallets.</li>
+        <li><strong>Molding &amp; Finishing</strong>: 106 molding machines (30T–280T), 3 2C2B painting lines (3M sets/mo), 8 pad printers, PVD plating, MES full traceability.</li>
+        <li><strong>Key Programs</strong>: Apple B825 Combox/FATP (12M/yr, $97M), Credo AEC 100G/400G–800G/1.6T &amp; ALC 1.6T, SpaceX Starlink Mini2 connectors (2026 Q4 MP).</li>
+    </ul>
+</details>
+<details class="fx-details">
+    <summary>🇮🇳 5. India Sites — Tirupati Capacity, Expansion &amp; Certifications (Expand Details)</summary>
+    <ul>
+        <li><strong>Tirupati (20,000 m², 2,000–3,000 staff)</strong>: 2 SMT lines + 2 ATE lines (21,260 CPH, 230K SSD/DRAM/mo; 330 m² reserved for +2 SMT lines).</li>
+        <li><strong>Cable Assembly</strong>: 2 USB cable lines (787K pcs/mo/line, 1,400 UPH auto-coiling; 1,600 m² reserved for +3 cable lines or +5 SMT lines).</li>
+        <li><strong>Labs &amp; Certifications</strong>: Tooling room, IQC/SI/ORT labs; ISO 9001/14001/45001, ANSI/ESD S20.20-2021; targeting IATF 16949:2016.</li>
+        <li><strong>Chennai (22,000 m²)</strong> &amp; <strong>Noida</strong> sales office; supporting ZW8 BIS certification &amp; Gen 5 FATP (2027 Q2).</li>
+    </ul>
+</details>
+<details class="fx-details">
+    <summary>🇺🇸 6. USA &amp; Other Sites — Dallas SMA &amp; COO USA Programs (Expand Details)</summary>
+    <ul>
+        <li><strong>Dallas / Fort Worth, TX (15,000 m², 500 staff)</strong>: Local SMA (PCBA) &amp; PSU manufacturing for Made in USA &amp; COO USA.</li>
+        <li><strong>Other Support Hubs</strong>: Seattle, Silicon Valley, Los Angeles, Phoenix, and Yangon (Myanmar).</li>
+        <li><strong>Key Programs</strong>: Beats B518 (2026/09, 700K/$21M), Apple B515d (2027 Q1, 2.7M/$243M), Beats B610 (2027 Q2, 800K/$24M), Apple Whirlwind B798 (2027 Q4, 2.4M/$127M), and ZW8 DOD COO USA.</li>
+    </ul>
+</details>
+
+<div class="fx-section-divider">3. Global Customer Matrix &amp; 2026–2029 Active Projects</div>
+<details class="fx-details" open>
+    <summary><i class="fas fa-chart-line mr-1.5"></i> Top Customer Revenue Forecast &amp; 15 Named Programs Schedule (Click to Collapse / Expand)</summary>
+    <h4>7.1 Core Customer Sectors</h4>
+    <ul>
+        <li><strong>Consumer Electronics &amp; Tech</strong>: Apple (A2), Beats (YB6), Microsoft, Google, Amazon, HP, Lenovo, Samsung, Xiaomi, Huawei, OPPO, Logitech, Garmin, Seagate, Transcend, Whoop, Siemens.</li>
+        <li><strong>AI Data Center &amp; Cloud</strong>: Credo (YC9), serving Oracle, Meta, xAI, AWS, and M1.</li>
+        <li><strong>Space, Robotics &amp; Medical</strong>: SpaceX Starlink (ZSN), Figure AI (New AVL 2026), Intuitive Medical (New AVL 2026).</li>
+        <li><strong>Automotive &amp; E-Mobility</strong>: Tesla, Waymo, GM, Ford, Toyota, Nissan, Renault, Geely, Continental, Valeo, Kostal, Gogoro, Giant, Segway.</li>
+    </ul>
+    <h4>7.2 Top Customer Revenue Forecast (2026–2029, NT$100M)</h4>
+    <div class="table-wrapper"><table>
+    <thead><tr><th>Customer</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>Total</th></tr></thead>
+    <tbody>
+    <tr><td>A2 (Apple)</td><td>201.36</td><td>227.22</td><td>520.55</td><td>535.79</td><td>1,484.92</td></tr>
+    <tr><td>YC9 (Credo)</td><td>12.31</td><td>22.94</td><td>47.74</td><td>67.11</td><td>150.10</td></tr>
+    <tr><td>YB6 (Beats)</td><td>4.24</td><td>11.12</td><td>49.24</td><td>50.94</td><td>115.54</td></tr>
+    <tr><td>H1</td><td>18.68</td><td>14.76</td><td>14.76</td><td>14.76</td><td>62.96</td></tr>
+    <tr><td>ZSN (SpaceX)</td><td>3.24</td><td>16.39</td><td>14.82</td><td>14.73</td><td>49.18</td></tr>
+    <tr><td>ZW8 (Wearables)</td><td>0.54</td><td>11.58</td><td>16.79</td><td>12.07</td><td>40.98</td></tr>
+    <tr><td>YA9</td><td>9.60</td><td>7.29</td><td>9.38</td><td>8.84</td><td>35.11</td></tr>
+    </tbody></table></div>
+    <h4>7.3 Named Active Projects Schedule (MP / NPI / RFQ / RFI)</h4>
+    <div class="table-wrapper"><table>
+    <thead><tr><th>Customer</th><th>Program / Product</th><th>Stage / Timeline</th><th>Est. Scale (EAU / Rev.)</th><th>Execution Site</th></tr></thead>
+    <tbody>
+    <tr><td>Apple (A2)</td><td>B515d (Cascade) SMA</td><td>2027 Q1 MP</td><td>2.7M pcs / $243M</td><td>Dallas, USA</td></tr>
+    <tr><td>Apple (A2)</td><td>Whirlwind (B798) SMA</td><td>2027 Q4 MP</td><td>2.4M pcs / $127M</td><td>Dallas, USA</td></tr>
+    <tr><td>Apple (A2)</td><td>B825 USB-C Earphones (Combox &amp; FATP)</td><td>RFQ / 2027 Q1–Q3</td><td>12M pcs / $97M</td><td>Vietnam (COO)</td></tr>
+    <tr><td>Apple (A2)</td><td>Cheetah (35W/40W Adapter)</td><td>2026 Q3 Ramping</td><td>7.2M pcs / $90M</td><td>China / Vietnam</td></tr>
+    <tr><td>Apple (A2)</td><td>Condor (Cost-down Cheetah)</td><td>RFQ / 2028 Q2–Q3</td><td>22.5M pcs / $185M</td><td>China / Vietnam</td></tr>
+    <tr><td>Apple (A2)</td><td>B921 (90W Adapter)</td><td>NPI / 2028 Q1</td><td>1.2M pcs / $31.5M</td><td>China / Vietnam</td></tr>
+    <tr><td>Apple (A2)</td><td>X2404 / X2091 / X4268 PSU</td><td>MP / 2026 Q3 MP</td><td>1.79M cum.; X4268 $3.0M</td><td>China / Vietnam</td></tr>
+    <tr><td>Apple (A2)</td><td>Pluto (Next HomePod) &amp; Blueberry</td><td>RFI</td><td>Blueberry 2028 end MP</td><td>US / Asia TBD</td></tr>
+    <tr><td>Beats (YB6)</td><td>B518 &amp; B610 SMA</td><td>B518 2026/09; B610 2027 Q2</td><td>700K/$21M; 800K/$24M</td><td>Dallas, USA</td></tr>
+    <tr><td>Beats (YB6)</td><td>Stardust &amp; Vista (3-in-1 Charger)</td><td>Stardust RFQ; Vista RFI</td><td>Stardust 175K / $13.2M</td><td>US SMA → FATP</td></tr>
+    <tr><td>Credo (YC9)</td><td>Vermont AEC 100G</td><td>MP (2025/12)</td><td>907K pcs / $65M (2026)</td><td>Vietnam</td></tr>
+    <tr><td>Credo (YC9)</td><td>AEC 400G–800G (Oracle/Meta/xAI)</td><td>2026 Q3–Q4 MP</td><td>800G: 300K / $40M</td><td>Vietnam</td></tr>
+    <tr><td>Credo (YC9)</td><td>AEC 1.6T &amp; ALC 1.6T</td><td>2027 Q2 / Q4 MP</td><td>ALC 100K pcs/mo pot.</td><td>Vietnam</td></tr>
+    <tr><td>SpaceX (ZSN)</td><td>Starlink Mini2 Connectors</td><td>2026 Q4 MP</td><td>2027 rev. NT$16.39億</td><td>China NPI / Multi-site</td></tr>
+    <tr><td>ZW8</td><td>Gen 5 L5 / Gen 5 &amp; 6 FATP</td><td>2026 Q2 / 2027 Q2 / 2028 Q3</td><td>2027 NT$11.58億; 2028 NT$16.79億</td><td>USA / India / China</td></tr>
+    </tbody></table></div>
+</details>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 浮動 AI 問答助手 (雙語連動 + SenseVoice / Whisper-1 雙軌語音) -->
+    <button type="button" id="fx-ai-fab" class="fx-ai-fab no-print" aria-label="AI Assistant">
+        <i class="fas fa-comment-dots"></i>
+        <span id="fx-ai-fab-text">AI 問答助手</span>
+    </button>
+
+    <aside id="fx-ai-panel" class="fx-ai-panel no-print" aria-label="Foxlink Report AI Assistant">
+        <div class="fx-ai-head">
+            <div>
+                <div class="fx-ai-title" id="fx-ai-title">⚡ Foxlink 報告 AI 問答助手</div>
+                <div class="fx-ai-subtitle" id="fx-ai-subtitle">語音引擎：SenseVoice（繁體中文）</div>
+            </div>
+            <div class="flex gap-1.5">
+                <button type="button" id="fx-ai-clear" class="fx-ai-icon-btn" title="New Chat / 清空對話"><i class="fas fa-rotate-right"></i></button>
+                <button type="button" id="fx-ai-expand" class="fx-ai-icon-btn" title="Expand / Restore">⤢</button>
+                <button type="button" id="fx-ai-close" class="fx-ai-icon-btn" title="Close">✕</button>
+            </div>
+        </div>
+        <div id="fx-ai-status" class="fx-ai-status">⏳ 正在偵測 AI 服務連線狀態...</div>
+        <div class="fx-ai-quick" id="fx-ai-quick"></div>
+        <div id="fx-ai-messages" class="fx-ai-messages"></div>
+        <div class="fx-ai-input-bar">
+            <button type="button" id="fx-ai-mic" class="fx-ai-mic-btn">🎙️ 說話</button>
+            <textarea id="fx-ai-input" class="fx-ai-input" rows="1" placeholder="輸入問題，按 Enter 送出..."></textarea>
+            <button type="button" id="fx-ai-send" class="fx-ai-send-btn">送出</button>
+        </div>
+    </aside>
+
+    <script>
+        // 內嵌 Markdown 知識庫（同時供「導出 MD」與 AI 助手 0ms 讀取）
+        const RAW_MD_ZH = "### FOXLINK（正崴集團）全球生產基地、設備產能、客戶資源與在手專案盤點報告\n\n#### 1\\. 全球製造版圖與營運基本面總覽\n\n創立於 1986 年並於 1999 年在台灣證券交易所掛牌上市的 FOXLINK（正崴集團），總部設於台北，經過 39 年的營運累積，已發展為跨足台灣、中國大陸、越南、印度、美國與緬甸的跨國電子零組件與系統製造企業。根據《越南峴港廠簡介》與《FPC 事業處簡介》揭露之最新集團數據，正崴全球員工人數達 25,320 至 27,633 人（分別統計於 2025 年 1 月與 2025 年 7 月），其中製造人力佔 56.2%、銷售佔 17.2%、行政管理佔 15.9%、研發與技術人員佔 10.7%；集團市值約 23 億至 26 億美元，歷年營收複合成長率（CAGR）達 14.7%。  \n在集團組織架構下，消費電子產品事業群（CEBG）與蘋果業務（Apple Business）整合於同一領導體系，由董事長郭台強（T.C. Gou）、執行長 Freddy Kuo 與營運長 Eric Huang 統籌，並下轄行銷業務（Thomas Lin）、系統研發（Gordon Lin）、系統事業（System BU）、零組件事業（Component BU / CBU）、連接器事業（Connector BU）、線材組裝事業（Cable Assembly BU）、軟板事業（FPC BU）、微電源事業（Micro Power BU）以及擁有超過 341 名工程師的自動化事業（Automation BU）。依據《CEBG 年度行銷會議報告（2027H1 FCST）》之財務展望，CEBG 預估營收將從 2026 年的新台幣 284 億元（含 1–10 月實績與 11–12 月滾動預估），大幅攀升至 2027 年的 340 億元（年增 19.52%）、2028 年的 701 億元（年增 106.18%）與 2029 年的 745 億元（年增 6.28%）。  \n為支撐此高成長目標並應對地緣政治、關稅避險與各國原產地規定（COO），正崴建立了明確的跨國分工網：以 **台灣與中國大陸** 作為研發、新產品導入（NPI）、高階模具與精密零組件的技術母廠；以 **越南** 作為大規模非中製造（Non-China）、高速線材與終端系統組裝（FATP）的出海口；以 **印度** 承接南亞本地化製造、SSD/DRAM 與線材量產；並以 **美國德州** 落實「Made in USA」的在地 SMT 支援。下表彙整集團核心製造園區的地理分佈與規模輪廓，後續各節再依國家與地點深入拆解設備規格、產品線與在手專案。  \n國家 / 地區,廠區 / 據點,廠房面積,員工人數,核心定位與主力製造能力  \n台灣,台北總部 / 土城,未單獨揭露,集團總部,集團運籌與研發核心；連接器組裝、模具/注塑、沖壓/電鍍/MIM（3C/醫療/車載/資料中心）  \n台灣,台中廠（Taichung）,\"5,800 m²\",280 人,NPI 新產品導入與精密生產據點  \n中國大陸,東莞富強廠（FuQiang）,\"303,620 m²\",\"10,000–20,000 人\",Pencil、耳機、SMT & FATP、連接器、模具/注塑、沖壓/電鍍、線材組裝  \n中國大陸,東莞富東廠（FuDong）,\"102,300 m²\",\"1,000–4,000 人\",電源供應器（Power PSU）與電源適配器（Adapter）  \n中國大陸,昆山科技園（Kunshan）,\"212,700 m²\",\"1,000–2,500 人\",連接器、FPC（前後段）、SMT/SMA、Power Supply FATP、模具/沖壓/電鍍/注塑與二次加工  \n中國大陸,徐州廠（Xuzhou）,\"85,800 m²\",\"500–1,000 人\",模具設計與加工、連接器沖壓、電鍍與組裝  \n越南,峴港園區（Da Nang）,\"639,645 m²（CBU 使用 370,000 m²）\",\"1,000–2,200 人\",DN1（SMT+FATP）、DN2（SMA/SMT+FATP+Level 5 機構）、DN3（E-bike/零件/連接器）、FPC 後段、PVD 電鍍  \n越南,胡志明廠（Ho Chi Minh）,\"7,900 m²\",500 人,Power Adapter、SMT 與 FATP 組裝  \n印度,蒂魯帕蒂廠（Tirupati）,\"20,000 m²（B5 11,804 m² \\+ B4/C 9,692 m²）\",\"2,000–3,000 人\",消費性與車載前置 SMT（SSD/DRAM）、USB 線材組裝、塑膠射出與預留擴產空間  \n印度,清奈廠（Chennai）,\"22,000 m²\",未揭露,CEBG-CBU 海外生產廠區；鄰近清奈海港與主要客戶聚落  \n美國,\"達拉斯 / 沃斯堡（Dallas / Fort Worth, TX）\",\"15,000 m²\",500 人,SMA（PCBA）與 PSU 本地支援，滿足「Made in USA」與 COO USA 需求\n\n#### 2\\. 台灣據點：集團運籌、研發與精密製造核心\n\n台灣作為 FOXLINK 的發源地與全球營運大腦，在各事業群簡報中扮演集團技術策源地、高階產品工程驗證與客戶業務總部的角色，同時保有精密製造與 NPI 試產能量。\n\n##### 2.1 台北總部與土城廠區（Taipei HQ / Tucheng）\n\n台北總部及土城據點匯聚集團管理中心、業務行銷與核心研發團隊。依據《越南峴港廠簡介》與《印度廠簡介》之全球據點總表，台北據點具備完整的零組件研發與工程支援能力，涵蓋連接器組裝（Connector Assembly）、精密模具設計與注塑成型（Tooling / Injection Molding）、高速沖壓（Stamping）、電鍍（Plating）與金屬射出成型（MIM）。其產業應用焦點橫跨消費性電子（3C）、醫療電子、車載電子（Automotive）以及資料中心（Data Center）高速互連領域。\n\n##### 2.2 台中廠區（Taichung）\n\n依據《CEBG-CBU 核心能力介紹》，台中廠區定位為集團重要的「NPI 與量產據點（NPI & Production Site）」，廠房面積達 5,800 m²，配置員工約 280 人，協助集團在產品早期開發階段進行技術導入與小批量試產驗證，再視客戶需求將量產轉移至中國大陸或東南亞廠區。\n\n#### 3\\. 中國大陸與香港據點：垂直整合與 NPI 量產大本營\n\n中國大陸是 FOXLINK 規模最龐大、垂直整合度最高的核心製造基地。除了東莞、昆山與徐州四大主力生產園區外，集團亦在威海、鹽城、馬鞍山與香港設有全球服務與支援據點。在產能分工上，中國廠區負責全製程 NPI 開發、高精密模具製造、表面電鍍與複雜度極高的系統組裝。\n\n##### 3.1 昆山科技園（Kunshan，含富港電子與富士能電子）\n\n昆山廠區佔地 212,700 m²，員工人數依部門統計介於 1,000 至 2,500 人（其中 FPC 事業處獨立配置 220 名工程人員與 500 名作業人員），廠內劃分為 Building A（L3 連接器車間、L2 連接器＋FPC 車間與 L1 FPC 車間）與 Building K（一樓沖壓與成型車間、二三樓組裝車間、三樓電鍍車間），實現「連接器＋軟板（Conn \\+ FPC）」與機構件的 100% 廠內無縫垂直整合。該整合架構預計於  **2027 年 1 月** 量產 Type-C \\+ FPC 一體化產品（且連接器塑膠支援配色），同時連接器與線材事業部亦共同開發高速連接器  **MCIO（Mini Cool Edge IO）** ，由連接器端統籌六個零部件的累積公差匹配以確保訊號完整性。  \n在 **設備與產能規格** 方面，昆山廠具備極為詳盡的硬體配置：\n\n* **模具與加工能力** ：CEBG-CBU 擁有超過 130 台模具加工設備（模具尺寸涵蓋 100–9,000 mm，加工精度達 0.001–0.01 mm），中國區模具車間月產能超過 100 套，同時負責新產品模具設計與 NPI 試製。  \n* **沖壓設備（Stamping）** ：昆山連接器部門配置共  **21 台** 高速精密沖床（採用 Dobby、Kyori、Seyi 等品牌），噸位分佈為 30T（1 台）、40T（9 台）、60T（5 台）、80T（2 台）、110T（3 台）與 250T（1 台）。沖壓最高速度可達 1,350 SPM（C5240-SH 料帶精度 ±0.01 mm），並能支援最薄 0.04 mm 料厚與 ±0.007 mm 的極致公差控制。  \n* **塑膠與 MIM 射出成型（Molding）** ：連接器車間共配備  **61 台** 射出成型機（NISSEI、Sodick、Sumitomo 等品牌），包含  **26 台立式成型機** （20T 至 220T，其中 50T 佔 11 台）與  **35 台臥式成型機** （18T 至 80T，其中 50T 佔 17 台），支援單層/雙層自動插入成型（精度 0.03 mm）、雙射成型、塑膠件（精度 0.05 mm）與 MIM 金屬射出成型。CBU 體系另有超過 139 台 30T–280T 射出機支援單射、雙射與自動化嵌件成型（零件尺寸 0.5–550 mm）。  \n* **電鍍產線（Plating）** ：昆山擁有  **8 條** 電鍍線（4 條刷鍍、2 條點鍍、2 條浸鍍）以及一條全長  **39 公尺的離心電鍍線** （配置鍍銅 3 槽、鍍鎳 1 槽、鍍金 1 槽、鍍鈀 1 槽、鍍鉑 1 槽、鍍鉑釕 1 槽）。除一般鎳/錫/鈀鎳/金電鍍外，更掌握鍍鎳鎢（NiW）、珍珠鎳、黑鎳、鉑（Pt）、鉑釕（PtRu）、電著塗裝（ED Coating）與鍍銦（In）等特殊抗腐蝕工藝。  \n* **組裝與二次加工（Assembly & Secondary Process）** ：昆山連接器配備  **109 台** 組裝設備（81 台全自動自研機台、28 台人工線），具備自動插 Pin、鐳射點焊、在線 AOI 檢測與自動包裝換料盤能力。中國區 CBU 二次加工則配置 3 條水性/油性共用噴塗線（1C1B，月產能 150 萬套）、17 台移印機（月產 320 萬件）、4 台網印機（50 萬件/月）、4 台填墨機（240 萬件/月）與 4 台雷雕機（100 萬件/月）。  \n* **FPC 軟板製程** ：昆山廠負責 FPC 完整前後段製程（包含 DES 顯影蝕刻剝膜、乾膜壓合、AOI 光學檢測、O/S 與高壓測試、ICT 與 ALT 信賴性測試），FPC 事業處總月產能為 50,000 m²（含單面板 2%、雙面板 8%、多層板 35%、軟硬結合板 Rigid-Flex 55%），整體產能利用率約 60%，2024–2025 年營收約 6,500 萬至 6,800 萬美元。  \n* **實驗室與國際認證** ：昆山連接器測試實驗室通過  **CNAL（ISO 17025）**  認證，配備白光干涉儀、壓力鍋測試儀、切片研磨機、4 台高清顯微鏡（含 VHX7000）、SEM/EDX 掃描電子顯微鏡與模擬回流焊設備。廠區已取得  **IATF 16949** （車載）、ISO 9001、ISO 14001、ISO 45001、IECQ QC080000、ISO 14064、ISO 50001、ESD 20.20 與 RBA 等完整認證。同時，《連接器產品總覽》中的 SWOT 內部盤點也客觀指出，昆山廠部分設備較為老舊且數量有限、尚未取得 VDA 6.3 車廠稽核認證，且面對高階產品時設備精準度仍有提升空間。\n\n##### 3.2 東莞廠區：富強廠（FuQiang）與富東廠（FuDong）\n\n東莞園區是正崴集團人數最密集的系統組裝與電源製造心臟，分為兩大主力廠區：\n\n* **富強廠（FuQiang）** ：佔地 303,620 m²，員工規模達 10,000 至 20,000 人。該廠區為高度垂直整合的系統與機構組裝基地，主要負責觸控筆（Pencil）、耳機（Headphone / TWS Earbuds）、穿戴裝置、遊戲控制器等產品的  **SMT 與 FATP 組裝** ，同時涵蓋連接器、線材組裝、模具加工、射出成型與沖壓電鍍等製程。  \n* **富東廠（FuDong）** ：佔地 102,300 m²，員工規模約 1,000 至 4,000 人。該廠區專注於  **電源供應器（Power PSU）與電源適配器（Power Adapter）**  的研發製造與量產，支援全球消費電子品牌（如 20W 至 140W 乃至未來 240W 電源產品）的大規模出貨。\n\n##### 3.3 徐州廠區（Xuzhou）\n\n徐州廠佔地 85,800 m²，員工人數約 500 至 1,000 人，定位為集團重要的精密零組件與模具支援基地。主要業務為模具設計與加工製造、高速沖壓、金屬表面電鍍以及連接器組裝，與昆山廠區形成華東地區的製造縱深。\n\n##### 3.4 中國區在手專案與營運角色\n\n根據《CEBG 年度行銷會議報告》，中國廠區當前在  **ZW8（Whoop 等穿戴產品）**  專案中持續承擔  **NPI、SMT、FATP、包裝（Packout）與自動化改善**  的主力任務（Gen 5 FATP 預計於 2027 年第 2 季在印度與中國雙軌推進）。此外，中國區亦持續承接 Apple 既有 iPhone 連接器、各類電源適配器（B901、Cheetah 等）以及集團多項車載與工業連接器量產訂單。\n\n#### 4\\. 越南據點：高彈性非中製造與高速線材／FATP 重鎮\n\n為滿足全球品牌客戶「China+1」供應鏈分散與原產地證明（COO）需求，越南已成為 FOXLINK 成長最快、設備最新穎的海外核心基地，涵蓋峴港（Da Nang）三大廠區與胡志明市（Ho Chi Minh）廠區。\n\n##### 4.1 峴港園區（Da Nang：DN1、DN2、DN3）\n\n峴港園區總規劃面積高達 639,645 m²（其中 CEBG-CBU 當前啟用空間約 370,000 m²），現有員工約 1,000 至 2,200 人（含 FPC 後段製程工程師 10 人與作業員 35 人）。園區內三座主力廠房彼此車程僅 3 至 5 分鐘（DN1 距 DN2 為 2.4 公里、距 DN3 為 1.7 公里），分工如下：\n\n* **DN1 廠（7,048 m²）** ：專注於 SMT 表面貼裝與 FATP 終端系統組裝。  \n* **DN2 廠（37,000 m²）** ：定位為全能型製造廠，整合 SMA/SMT、FATP 以及 Level 5 機構件製程（射出成型、二次加工與模具維護）。  \n* **DN3 廠（35,360 m²）** ：負責電動自行車（E-bike）、零組件與連接器生產。\n\n在 **設備配置與製造產能** 上，峴港園區展現出極高的自動化與先進製程水準：\n\n* **高速 SMT 產能（DN2）** ：DN2 廠區共配置  **9 條高速 SMT 產線** ，24 小時總貼片產能高達  **16,808,160 點（Chips/24H）** 。單線代表性配置採用  **DEK Horizon 8**  錫膏印刷機（0.35 mm Fine Pitch、精度 ±0.015 mm）、 **TRI TR7007DF**  3D SPI 錫膏檢測（支援 01005 零件、2,400 萬畫素相機）、 **FUJI NXTIII M3×8 \\+ NXTII M6×2**  高速貼片機（支援 01005、精度 ±0.30 mm）、 **JUTZE LI-5000**  爐前/爐後 AOI（解析度 ≤12 μm）、 **FOLUNGWIN Hotflow VP1260N**  氮氣回焊爐（溫控精度 ±1°C）以及  **SCIENSCOPE Xspection X2000**  X-Ray 檢測設備（解析度 2 μm）。  \n* **FATP 終端組裝與自動化產線** ：園區配置  **6 條 FATP 產線** （含  **3 條全自動生產線** ），擁有 600 名熟練生產人員，月產能達  **150K 套** ，目前整體稼動率約  **30%** ，具備極充裕的擴產餘裕。廠內採用萬用主載盤搭配可互換子載具（Quick Changeover Design）以支援多樣化產品快速換線，並導入全自動雷射裁線與剝線機（單機每日可節省 30 名人力）。  \n* **模具、射出成型與二次加工** ：越南園區配置  **106 台**  30T–280T 射出成型機（其中 CBU 專用區配置 31 台 50T–280T 機台，支援單射、雙射與包覆成型 Over-molding），並設有模具加工中心（配備 CNC、放電加工 EDM、線切割 WE、銑床與鋸床）。模具車間規劃於  **2026 年上半年實現廠內模具自主維修，2026 年下半年進一步具備模具自主製造與 NPI 能力** 。二次加工方面，配置  **3 條** 水性/油性共用 2C2B 噴塗線（30 分鐘內快速換線，月產能高達  **300 萬套** ）、 **8 台** 移印機（月產 150 萬件）與  **1 台** 雷雕機（月產 25 萬件），並具備 PVD 真空電鍍能力。  \n* **FPC 後段與品保追溯系統** ：峴港負責 FPC 軟板的後段組裝與測試製程，全廠導入  **MES 完整生產追溯系統（Perfect Traceability System）**  與自主研發的 ATE 自動測試系統，並建置機械實驗室（插拔力、耐久度、震動、包裝跌落、滾筒衝擊測試）、材料實驗室（百格測試、鉛筆硬度計）與環境實驗室（冷熱衝擊、鹽霧試驗、氙燈老化測試）。\n\n##### 4.2 胡志明廠區（Ho Chi Minh City）\n\n胡志明廠區佔地 7,900 m²，員工約 500 人，定位為南越的電源與系統組裝據點，核心產能聚焦於  **電源適配器（Power Adapter）、SMT 與 FATP 組裝** 。\n\n##### 4.3 越南區在手專案與戰略角色\n\n越南目前是正崴執行「非中製造原產地（COO）」最關鍵的基地，主要在手與推進專案包括：\n\n* **Apple (A2) B825 有線 USB-C 耳機（Combox）** ：為滿足客戶原產地要求，正崴已於越南量產 B825 Combox，並利用全集團垂直整合優勢提供其餘關鍵零組件，爭取 Q3 2027 擴大至多條 FATP 產線（預估年需求 1,200 萬件、年營收 9,700 萬美元）。  \n* **Credo (YC9) AI 資料中心高速線材（AEC / ALC）** ：越南廠是承接 Credo 主動式電纜（AEC）與主動式光纜（ALC）的核心基地。目前已推進  **Vermont AEC 100G** （2025 年 12 月量產，2026 年預估出貨 90.7 萬條、營收 6,500 萬美元）、 **400G–800G** （供應 Oracle / Meta / xAI，2026 年 Q3–Q4 量產，其中 800G 2026 年預估 30 萬條、營收 4,000 萬美元），並正開發  **AEC 1.6T** （預計 2027 Q2 量產）與  **ALC 1.6T** （預計 2027 Q4 量產，潛在月需求達 10 萬條）。  \n* **SpaceX (ZSN) Starlink Mini2 系列連接器** ：承接 Mini2 USB-C 2.0/3.0、電池連接器與天線（Dish）連接器，預計於  **2026 年第 4 季量產** 。報告同時點出，強化越南廠在中國以外的 NPI 試產與非 OEM 專案快速反應能力，是提升 ZSN 與 YC9 獲利的關鍵課題。\n\n#### 5\\. 印度據點：南亞在地化製造與成長基地\n\nFOXLINK 自 2020 年起深耕印度市場，配合印度「Make in India」政策與高關稅保護壁壘，已從早期單純的 USB 線材組裝，演進為具備高階 SMT（筆電 SSD/DRAM）與完整測試實驗室的在地製造據點。\n\n##### 5.1 蒂魯帕蒂廠區（Tirupati — Foxlink India Electric Pvt. Ltd.）\n\n位於安得拉邦（Andhra Pradesh）EMC-1 工業區的 Tirupati 廠區，廠房面積為 20,000 m²（包含 Building B5 的 11,804 m² 與 B4/C 棟的 9,692 m²），員工人數約 2,000 至 3,000 人。該廠區具備明確的既有產能與預留擴充空間：\n\n* **PCBA / SMT 產線** ：已建置  **2 條 SMT 產線與 2 條 ATE 測試線** ，貼片速度達  **21,260 CPH** ，目前專注於筆記型電腦 SSD 與 DRAM 模組生產，月產能達  **230,000 顆（Units/Month）** 。廠內另已預留  **330 m²**  空間（可立即增設  **2 條 SMT 產線** ）。  \n* **線材組裝產線（Cable Assembly）** ：已建置  **2 條 USB 線材組裝線** （對應 2 種機型），每條線月產能達  **787,000 件（787K pcs/月/線）** ，並已導入自動繞線設備（Automated Coiling Equipment），產線效率從 1,000+ UPH 提升至  **1,400 UPH** 。線材車間旁另預留高達  **1,600 m²**  的擴充空間，可視訂單需求彈性安裝  **3 條大型線材線或 5 條 SMT 產線** 。  \n* **模具室、實驗室與認證狀態** ：Tirupati 廠內設有獨立的  **Tooling Room（模具與治具室）** ，並建置完整的  **IQC 進料檢驗、SI 訊號完整性測試與 ORT 可靠度實驗室** （支援溫濕度、冷熱衝擊、震動與跌落等測試）。品質與安全體系已取得  **ISO 9001:2015、ISO 14001:2015、ISO 45001:2018 與 ANSI/ESD S20.20-2021**  認證；至於車載  **IATF 16949:2016**  認證，依據 2026 年 4 月簡報進度，正處於目標取得階段（文件記載涵蓋車載模組與 FATP 認證推進）。  \n* **產品藍圖與技術儲備** ：除現有 USB 數據線、SSD/DRAM 與塑膠射出件（線材護套、讀卡機殼、充電器殼）外，印度廠簡報亦展示集團在車載電池包（如 ATV 4.1 kWh 16S1P LFP、L5e EV 1.3 kWh 12S10P NCA、1.8 kWh 21700 NMC 等多款電動載具電池組）與備援電池模組（BBU）、車載相機模組與控制單元（ECU）的產品導入藍圖。\n\n##### 5.2 清奈廠區（Chennai）與諾伊達據點（Noida）\n\n依據《CEBG-CBU 核心能力介紹》，集團在印度清奈（Chennai）亦列有一座面積達  **22,000 m²**  的海外廠區（員工數未揭露）。從物流地理來看，Tirupati 廠距離清奈海港約 165 公里（車程 3.5–4 小時），距離清奈機場約 146 公里，且距離當地主要電子代工客戶  **Flextronics（125 公里）與 Padget Electronics（139 公里）**  僅約 3 至 3.5 小時陸運車程。此外，北印度的  **諾伊達（Noida）**  則列為集團的印度業務與客戶服務據點。\n\n##### 5.3 印度區在手專案與營運角色\n\n印度廠區在《CEBG 年度行銷會議報告》中承擔關鍵的市場准入任務：由於  **ZW8**  原先的墨西哥廠無法重新取得印度  **BIS 認證** 以銷售進入印度市場（該客戶全球第三大市場），正崴規劃由 **印度廠承接 ZW8 的 SMT、FATP 與 Packout 業務** （目標 Gen 5 FATP 於  **2027 年第 2 季** 落地），同時導入資料蒐集、靈巧手 AI 訓練與智慧 AOI 檢測以突破產線自動化瓶頸。\n\n#### 6\\. 美國與其他海外據點：Made in USA 關稅避險與前線支援\n\n面對美國「Buy American, Build American」政策、國防部（DOD）原產地規範以及品牌客戶規避關稅的戰略需求，FOXLINK 在北美與其他海外地區佈局了前線製造與工程服務網點。\n\n##### 6.1 德州達拉斯／沃斯堡廠區（Dallas / Fort Worth, Texas）\n\n達拉斯／沃斯堡廠區佔地  **15,000 m²** ，配置員工約  **500 人** ，專責提供美國本地的  **SMA（SMT/PCBA）與電源供應器（PSU）**  製造支援。根據《CEBG 年度行銷會議報告》，該廠區是執行「Made in USA」與美國原產地資格（COO USA）的核心基地。\n\n##### 6.2 北美其他據點與緬甸仰光（Yangon）\n\n除了德州生產基地外，正崴在美國西岸與西南岸的  **西雅圖（Seattle）、矽谷（Silicon Valley）、洛杉磯（Los Angeles）與鳳凰城（Phoenix）**  設有全球服務與客戶支援據點，貼近科技大廠總部進行即時工程對接。此外，東南亞的  **緬甸仰光（Yangon, Myanmar）**  亦列為集團全球服務網點之一。\n\n##### 6.3 美國區在手專案\n\n美國達拉斯廠區當前承接多項高單價且具戰略意義的在手專案：\n\n* **Apple (A2) 與 Beats (YB6) SMA USA 專案** ：作為 2026–2027 年啟動美國 SMA 營運以協助客戶減免關稅的關鍵計畫，藉此卡位後續 FATP 首選合作權。具體排程包含  **B518（Beats，2026 年 9 月量產，預估年需求 70 萬台／年營收 2,100 萬美元）** 、 **B515d（Apple Cascade，2027 年 Q1 量產，預估年需求 270 萬台／年營收 2.43 億美元）** 、 **B610（Beats，2027 年 Q2 量產，預估年需求 80 萬台／年營收 2,400 萬美元）** ，以及  **Whirlwind B798（2027 年 Q4 量產，預估年需求 240 萬台／年營收 1.27 億美元）** 。  \n* **ZW8 美國本地化專案** ：由於 ZW8 關閉了原先透過 USMCA 取得美國原產地的墨西哥廠，正崴正以  **達拉斯 SMA 產線**  協助其滿足美國國防部（DOD）需求的 COO USA 規範。\n\n#### 7\\. 全球客戶資源矩陣與 2026–2029 關鍵在手專案總表\n\n綜合六份集團檔案，FOXLINK 累積的客戶資源橫跨四大高價值產業領域，並已建立跨國協同的量產與 NPI 專案梯隊。\n\n##### 7.1 四大領域核心客戶資源盤點\n\n1. **消費性電子與科技品牌** ：深度綁定  **Apple（代號 A2）**  與  **Beats（代號 YB6）** ，並涵蓋  **Microsoft、Google、Amazon、HP、Lenovo、Samsung、Xiaomi（小米）、Huawei（華為）、OPPO、Logitech、Garmin、Seagate、Transcend（創見）、Mophie、Jawbone、Pebble、Verizon、Valve、Square、Whoop、Siemens**  等全球品牌。  \n2. **AI 資料中心與雲端基礎設施** ：以高速互連領導廠商  **Credo（代號 YC9）**  為核心，並透過其高階主動式銅纜／光纜生態系間接服務  **Oracle、Meta、xAI、AWS 與 M1**  等超大規模資料中心客戶。  \n3. **低軌衛星、人形機器人與高階醫療** ：已打入  **SpaceX（代號 ZSN）**  Starlink 供應鏈，並於 2026 年成功進入人形機器人領導廠商  **Figure AI**  與手術機器人龍頭  **Intuitive Medical**  的合格供應商名單（New AVL）。  \n4. **汽車電子與電動運具（EV / E-Mobility）** ：具備服務全球一線車廠與 Tier 1 供應商的深厚實績，客戶名單包括  **Tesla、Waymo、GM、Ford、Toyota、Nissan、Renault、Geely（吉利）、Continental、Valeo、Kostal、John Deere、Punch Powertrain、Romeo Power、Proterra** ；二輪與微出行領域則涵蓋  **Gogoro、Giant（捷安特）、Segway、Voi 與 Lyft** 。產品實績已涵蓋車用 ECU（190PIN/70PIN）、EPS（16PIN）、雷達／藍牙模組蓋罩、門把手感應器、GPS 與緊急系統連接器，以及多規格電動載具電池包。\n\n##### 7.2 2026–2029 核心客戶營收預測與關鍵在手專案排程\n\n根據《CEBG 年度行銷會議報告》，集團前八大客戶（Top 8 Customers，另含 2026 年預估貢獻新台幣 4.42 億元之 V1）於 2026 至 2029 年將帶動顯著的營收躍升，其中 A2、YC9（Credo）、YB6（Beats）、ZSN（SpaceX）與 ZW8 為主要成長引擎（單位：新台幣億元）：  \n客戶代號 / 名稱,2026 年預估,2027 年預估,2028 年預估,2029 年預估,2026–2029 合計  \nA2（Apple）,NT\\$201.36 億,NT\\$227.22 億,NT\\$520.55 億,NT\\$535.79 億,\"NT\\$1,484.92 億\"  \nYC9（Credo）,NT\\$12.31 億,NT\\$22.94 億,NT\\$47.74 億,NT\\$67.11 億,NT\\$150.10 億  \nYB6（Beats）,NT\\$4.24 億,NT\\$11.12 億,NT\\$49.24 億,NT\\$50.94 億,NT\\$115.54 億  \nH1,NT\\$18.68 億,NT\\$14.76 億,NT\\$14.76 億,NT\\$14.76 億,NT\\$62.96 億  \nZSN（SpaceX）,NT\\$3.24 億,NT\\$16.39 億,NT\\$14.82 億,NT\\$14.73 億,NT\\$49.18 億  \nZW8（穿戴裝置）,NT\\$0.54 億,NT\\$11.58 億,NT\\$16.79 億,NT\\$12.07 億,NT\\$40.98 億  \nYA9,NT\\$9.60 億,NT\\$7.29 億,NT\\$9.38 億,NT\\$8.84 億,NT\\$35.11 億  \n除了上表之營收主軸外，電源產品線亦規劃了至 2029 年的世代演進（包含既有的 20W B40x、35W Dual B901、70W Beast、96W、140W B930，以及預計於 2028 年 3 月推出的 70–90W Greyhound、2028 年 10 月推出的 45W Dual 與 2029 年的 240W Hub / 100W Slim）。下表完整彙整當前所有已具名之主要在手專案（涵蓋量產 MP、新產品導入 NPI、報價 RFQ 與早期資訊徵詢 RFI），並標註其預估規模與對應執行據點：  \n客戶 / 產品線,專案代號與產品內容,當前階段 / 量產時程,預估規模（EAU / 營收）,主要執行據點 / 區域策略  \nApple (A2),B515d（Apple Cascade）SMA,2027 Q1 量產,EAU 2.7M pcs / 年營收 \\$243M,美國達拉斯 SMA  \nApple (A2),Whirlwind（B798）SMA,2027 Q4 量產,EAU 2.4M pcs / 年營收 \\$127M,美國達拉斯 SMA  \nApple (A2),B825 有線 USB-C 耳機（Combox & FATP）,RFQ / 2027 Q1–Q3 量產目標,EAU 12M pcs / 年營收 \\$97M,越南產出 Combox（COO）＋ 擴增 FATP  \nApple (A2),Cheetah（35W/40W Dyn 電源適配器）,2026 Q3 量產（Ramping）,EAU 7.2M pcs / 營收 \\$90M,電源事業群（中國富東 / 越南胡志明）  \nApple (A2),Condor（Cheetah 降本版電源適配器）,RFQ 階段 / 2028 Q2–Q3 量產目標,EAU 22.5M pcs / 營收 \\$185M,電源事業群（中國 / 越南）  \nApple (A2),B921（90W 電源適配器）,已獲 NPI / 2028 Q1 量產目標,EAU 1.2M pcs / 營收 \\$31.5M,電源事業群（中國 / 越南）  \nApple (A2),X2404（54W HomePod PSU）、X2091（5.2W TV PSU）、X4268（Next Gen）,X2404/X2091 已 MP；X4268 2026 Q3 MP,X2404/X2091 累計出貨 1.79M（2026 預估 317K）；X4268 EAU 500K / \\$3.0M,電源事業群（中國 / 越南）  \nApple (A2),Pluto（次世代 HomePod）與 Blueberry（Power Module）,RFI 早期開發階段,Blueberry 預計 2028 年底 MP,美國 / 亞洲跨區評估  \nBeats (YB6),B518 與 B610 SMA,B518 2026/09 MP；B610 2027 Q2 MP,B518：700K / \\$21M；B610：800K / \\$24M,美國達拉斯 SMA  \nBeats (YB6),Stardust（數位音樂播放器）與 Vista（3-in-1 充電器）,Stardust RFQ（2028 Q1–Q2 MP）；Vista RFI 原型製作,Stardust：EAU 175K pcs / 年營收 \\$13.2M,美國 SMA 切入轉往 FATP  \nCredo (YC9),Vermont AEC 100G 高速電纜,已量產（2025/12 MP）,2026 預估 907K pcs / 營收 \\$65M,越南廠（穩定量產出貨）  \nCredo (YC9),AEC 400G–800G（Oracle / Meta / xAI）,2026 Q3–Q4 量產,800G 2026 預估 300K pcs / \\$40M,越南廠  \nCredo (YC9),AEC 1.6T 與 ALC 1.6T 光纜,AEC 1.6T 2027 Q2 MP；ALC 1.6T 開發中（2027 Q4 MP）,ALC 潛在需求 100K pcs/月,越南廠為主  \nSpaceX (ZSN),Mini2 系列（USB-C 2.0/3.0、電池、Dish 連接器）,2026 Q4 量產,預估 2027 客戶營收跳升至 NT\\$16.39 億,中國 NPI 支援，跨區產能調度  \nZW8,Gen 5 L5 機構件與 Gen 5 / Gen 6 FATP,L5 CQ2 2026 MP；Gen 5 FATP CQ2 2027；Gen 6 CQ3 2028,2027 預估 NT\\$11.58 億；2028 預估 NT\\$16.79 億,美國（Dallas SMA）、印度（BIS/FATP）、中國（NPI/自動化）";
+        const RAW_MD_EN = "# FOXLINK Global Manufacturing Sites, Capacity, Customer Resources & Active Projects Report\n\n## 1. Global Manufacturing Footprint & Operating Fundamentals\nFounded in 1986 and listed on the Taiwan Stock Exchange in 1999, FOXLINK operates across Taiwan, Mainland China, Vietnam, India, the United States, and Myanmar, with 25,320–27,633 global employees (56.2% manufacturing, 17.2% sales, 15.9% admin, 10.7% R&D).\n\nCEBG Revenue Forecast:\n- 2026: NT$28.4B\n- 2027: NT$34.0B (+19.52%)\n- 2028: NT$70.1B (+106.18%)\n- 2029: NT$74.5B (+6.28%)\n\n## 2. Key Regional Sites\n- Taiwan (Taipei HQ / Tucheng & Taichung 5,800 m², 280 staff): R&D, NPI, tooling, stamping, plating, MIM.\n- Mainland China (Kunshan 212,700 m², Dongguan FuQiang 303,620 m² / FuDong 102,300 m², Xuzhou 85,800 m²): Connectors, FPC (50,000 m²/mo), SMT/FATP, PSU/Adapters.\n- Vietnam (Da Nang DN1–DN3 639,645 m², Ho Chi Minh 7,900 m²): 9 SMT lines (16.8M chips/24H), 6 FATP lines (150K/mo, ~30% util.), 106 molding machines. Projects: Apple B825, Credo AEC/ALC, SpaceX Mini2.\n- India (Tirupati 20,000 m², 2,000–3,000 staff; Chennai 22,000 m²): 2 SMT lines (230K SSD/DRAM/mo), 2 USB cable lines (787K/mo/line); pursuing IATF 16949 & ZW8 BIS.\n- USA (Dallas / Fort Worth, TX 15,000 m², 500 staff): Made in USA SMA & PSU for Apple (B515d, B798), Beats (B518, B610), and ZW8 COO USA.\n\n## 3. Top Customer Revenue Forecast (2026–2029, NT$100M)\n| Customer | 2026 | 2027 | 2028 | 2029 | Total |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| A2 (Apple) | 201.36 | 227.22 | 520.55 | 535.79 | 1,484.92 |\n| YC9 (Credo) | 12.31 | 22.94 | 47.74 | 67.11 | 150.10 |\n| YB6 (Beats) | 4.24 | 11.12 | 49.24 | 50.94 | 115.54 |\n| H1 | 18.68 | 14.76 | 14.76 | 14.76 | 62.96 |\n| ZSN (SpaceX) | 3.24 | 16.39 | 14.82 | 14.73 | 49.18 |\n| ZW8 (Wearables) | 0.54 | 11.58 | 16.79 | 12.07 | 40.98 |\n| YA9 | 9.60 | 7.29 | 9.38 | 8.84 | 35.11 |\n";
+        const MD_FILENAME_ZH = "FOXLINK_GLOBAL_INVENTORY_ZH.md";
+        const MD_FILENAME_EN = "FOXLINK_GLOBAL_INVENTORY_EN.md";
+
+        function detectInitialLang() {
+            const saved = localStorage.getItem('fx_report_lang');
+            if (saved === 'en' || saved === 'zh') return saved;
+            const nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            return nav.startsWith('zh') ? 'zh' : 'en';
+        }
+
+        let currentLang = detectInitialLang();
+        let currentTheme = localStorage.getItem('fx_report_theme') || 'dark';
+
+        function applyTheme(theme) {
+            currentTheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('fx_report_theme', currentTheme);
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon && label) {
+                if (currentTheme === 'light') {
+                    icon.className = 'fas fa-moon text-indigo-600';
+                    label.textContent = currentLang === 'en' ? 'Dark' : '暗模式';
+                } else {
+                    icon.className = 'fas fa-sun text-amber-400';
+                    label.textContent = currentLang === 'en' ? 'Light' : '亮模式';
+                }
+            }
+        }
+
+        window.extractFoxlinkReportMd = function (lang) {
+            const raw = lang === 'en' ? RAW_MD_EN : RAW_MD_ZH;
+            if (typeof raw === 'string' && raw.trim().length > 0) return raw;
+            const block = document.querySelector(`#report-root [data-lang="${lang}"]`);
+            return block ? block.innerText : '';
+        };
+
+        window.updateLanguage = function (lang, persist = false) {
+            currentLang = lang === 'en' ? 'en' : 'zh';
+            if (persist) {
+                localStorage.setItem('fx_report_lang', currentLang);
+            }
+            document.documentElement.setAttribute('data-active-lang', currentLang);
+            document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'zh-Hant');
+            applyTheme(currentTheme);
+            if (typeof window.onFoxlinkLangChange === 'function') {
+                window.onFoxlinkLangChange(currentLang);
+            }
+        };
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            window.updateLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
+        });
+        document.getElementById('export-pdf-btn').addEventListener('click', () => {
+            document.querySelectorAll('details.fx-details').forEach(d => { d.open = true; });
+            window.print();
+        });
+        document.getElementById('export-md-btn').addEventListener('click', () => {
+            const content = window.extractFoxlinkReportMd(currentLang);
+            const filename = currentLang === 'en' ? MD_FILENAME_EN : MD_FILENAME_ZH;
+            const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        applyTheme(currentTheme);
+        window.updateLanguage(currentLang, false);
+    </script>
+
+    <script type="module">
+        import { TeaforiaClient } from 'https://llm.teaforia.in/lib/teaforia/client.js';
+
+        const BASE_URL = 'https://llm.teaforia.in/v1';
+        const API_KEY = 'teaforia-live-trustcv-gateway-2026';
+        const client = new TeaforiaClient({ baseUrl: BASE_URL, apiKey: API_KEY });
+
+        const I18N = {
+            zh: {
+                fab: 'AI 問答助手',
+                title: '⚡ Foxlink 報告 AI 問答助手',
+                subtitle: '語音引擎：SenseVoice（繁體中文）',
+                checking: '⏳ 正在偵測 AI 服務連線狀態...',
+                online: '🟢 AI 助手在線（Qwen3.5 + SenseVoice）',
+                offline: '🔴 AI 助手目前離線，請直接查閱報告或導出 MD。',
+                welcome: '您好！我已載入本份報告的完整 Markdown 知識庫。您可以打字或按「說話」以中文提問。',
+                mic: '🎙️ 說話',
+                stop: '⏹ 停止',
+                recognizing: '辨識中...',
+                send: '送出',
+                placeholder: '輸入中文問題...',
+                thinking: '思考中...',
+                chips: [
+                    { label: '30 秒總結重點', q: '請用 30 秒重點總結這份報告的核心結論。' },
+                    { label: '關鍵數據指標？', q: '這份報告中最關鍵的數據與指標有哪些？' },
+                    { label: '行動計畫？', q: '後續有哪些關鍵專案時程與行動計畫？' }
+                ],
+                asrModel: 'sensevoice',
+                sysPrefix: '你是「Foxlink 正崴精密」報告的專屬繁體中文 AI 問答助手。請嚴格依據下方《報告 Markdown 全文》簡潔精準回答；若未載明請誠實回覆「報告中未載明此細節」。'
+            },
+            en: {
+                fab: 'AI Assistant',
+                title: '⚡ Foxlink Report AI Assistant',
+                subtitle: 'Voice Engine: Whisper-1 (English)',
+                checking: '⏳ Checking AI service status...',
+                online: '🟢 AI Online (Qwen3.5 + Whisper-1)',
+                offline: '🔴 AI service is offline. Please read the report or export MD.',
+                welcome: 'Hello! I have loaded the full Markdown knowledge base of this report. Type or click "Speak" to ask in English.',
+                mic: '🎙️ Speak',
+                stop: '⏹ Stop',
+                recognizing: 'Transcribing...',
+                send: 'Send',
+                placeholder: 'Ask a question...',
+                thinking: 'Thinking...',
+                chips: [
+                    { label: '30s Summary', q: 'Summarize the key conclusions of this report in 30 seconds.' },
+                    { label: 'Key Metrics?', q: 'What are the most important figures and metrics in this report?' },
+                    { label: 'Action Plan?', q: 'What are the key project timelines and next actions?' }
+                ],
+                asrModel: 'whisper-1',
+                sysPrefix: 'You are the dedicated English AI assistant for this Foxlink report. Answer concisely and strictly based on the Markdown report below. If a detail is not mentioned, state clearly that it is not specified in the report.'
+            }
+        };
+
+        const fab = document.getElementById('fx-ai-fab');
+        const panel = document.getElementById('fx-ai-panel');
+        const clearBtn = document.getElementById('fx-ai-clear');
+        const expandBtn = document.getElementById('fx-ai-expand');
+        const closeBtn = document.getElementById('fx-ai-close');
+        const statusEl = document.getElementById('fx-ai-status');
+        const quickBox = document.getElementById('fx-ai-quick');
+        const msgBox = document.getElementById('fx-ai-messages');
+        const inputEl = document.getElementById('fx-ai-input');
+        const sendBtn = document.getElementById('fx-ai-send');
+        const micBtn = document.getElementById('fx-ai-mic');
+
+        let activeLang = document.documentElement.getAttribute('data-active-lang') || 'zh';
+        let isOnline = false;
+        let isBusy = false;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let chatHistory = [];
+
+        function t() { return I18N[activeLang] || I18N.zh; }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderSafeMarkdown(text) {
+            const safe = escapeHtml(text || '');
+            return safe
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/^### (.+)$/gm, '<strong>$1</strong>')
+                .replace(/^\s*[-*] (.+)$/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+                .replace(/\n{2,}/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^/, '<p>').replace(/$/, '</p>');
+        }
+
+        function appendMsg(role, content, isHtml = false) {
+            const div = document.createElement('div');
+            div.className = `fx-ai-msg ${role}`;
+            if (isHtml) div.innerHTML = content;
+            else div.textContent = content;
+            msgBox.appendChild(div);
+            msgBox.scrollTop = msgBox.scrollHeight;
+            return div;
+        }
+
+        function setControlsEnabled(enabled) {
+            inputEl.disabled = !enabled || isBusy;
+            sendBtn.disabled = !enabled || isBusy;
+            micBtn.disabled = !enabled || isBusy;
+            quickBox.querySelectorAll('.fx-ai-chip').forEach(c => { c.disabled = !enabled || isBusy; });
+        }
+
+        function syncAiUi() {
+            const dict = t();
+            document.getElementById('fx-ai-fab-text').textContent = dict.fab;
+            document.getElementById('fx-ai-title').textContent = dict.title;
+            document.getElementById('fx-ai-subtitle').textContent = dict.subtitle;
+            statusEl.textContent = isOnline ? dict.online : dict.offline;
+            micBtn.textContent = isRecording ? dict.stop : dict.mic;
+            sendBtn.textContent = dict.send;
+            inputEl.placeholder = dict.placeholder;
+            quickBox.innerHTML = '';
+            dict.chips.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'fx-ai-chip';
+                btn.textContent = c.label;
+                btn.disabled = !isOnline || isBusy;
+                btn.addEventListener('click', () => sendQuestion(c.q));
+                quickBox.appendChild(btn);
+            });
+            if (msgBox.children.length === 0) {
+                appendMsg('bot', dict.welcome);
+            }
+        }
+
+        window.onFoxlinkLangChange = function (lang) {
+            const nextLang = lang === 'en' ? 'en' : 'zh';
+            const changed = nextLang !== activeLang;
+            activeLang = nextLang;
+            if (changed) {
+                chatHistory = [];
+                msgBox.innerHTML = '';
+            }
+            syncAiUi();
+        };
+
+        async function checkHealth() {
+            statusEl.textContent = t().checking;
+            if (!navigator.onLine) {
+                isOnline = false;
+                statusEl.className = 'fx-ai-status offline';
+                syncAiUi();
+                setControlsEnabled(false);
+                return;
+            }
+            try {
+                const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(4500) : undefined;
+                const res = await fetch(`${BASE_URL}/models`, {
+                    headers: { Authorization: `Bearer ${API_KEY}` },
+                    signal
+                });
+                isOnline = res.ok;
+            } catch {
+                isOnline = false;
+            }
+            statusEl.className = `fx-ai-status ${isOnline ? 'online' : 'offline'}`;
+            syncAiUi();
+            setControlsEnabled(isOnline);
+        }
+
+        async function sendQuestion(q) {
+            q = (q || '').trim();
+            if (!q || !isOnline || isBusy) return;
+            isBusy = true;
+            setControlsEnabled(false);
+            appendMsg('user', q);
+            inputEl.value = '';
+
+            const reportMd = window.extractFoxlinkReportMd(activeLang);
+            const messages = [
+                { role: 'system', content: `${t().sysPrefix}\n---\n${reportMd}` },
+                ...chatHistory.slice(-6),
+                { role: 'user', content: q }
+            ];
+            const botBubble = appendMsg('bot', t().thinking);
+            let full = '';
+            try {
+                await client.stream(messages, {
+                    model: 'qwen3.5-9b',
+                    temperature: 0.35,
+                    onChunk: (chunk) => {
+                        full += chunk;
+                        botBubble.innerHTML = renderSafeMarkdown(full);
+                        msgBox.scrollTop = msgBox.scrollHeight;
+                    }
+                });
+                if (full.trim()) {
+                    chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: full });
+                }
+            } catch {
+                botBubble.remove();
+                isOnline = false;
+                statusEl.className = 'fx-ai-status offline';
+                appendMsg('system-warn', t().offline);
+            } finally {
+                isBusy = false;
+                syncAiUi();
+                setControlsEnabled(isOnline);
+            }
+        }
+
+        async function toggleVoice() {
+            if (!isOnline || isBusy) return;
+            if (isRecording && mediaRecorder) {
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                appendMsg('system-warn', '⚠️ Microphone not available in this browser context.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => { if (e.data?.size > 0) audioChunks.push(e.data); };
+                mediaRecorder.onstop = async () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                    micBtn.textContent = t().mic;
+                    stream.getTracks().forEach(tr => tr.stop());
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    if (blob.size < 500) return;
+                    micBtn.disabled = true;
+                    micBtn.textContent = t().recognizing;
+                    try {
+                        const fd = new FormData();
+                        fd.append('file', blob, 'voice_query.webm');
+                        fd.append('model', t().asrModel);
+                        const res = await fetch(`${BASE_URL}/audio/transcriptions`, {
+                            method: 'POST',
+                            headers: { Authorization: `Bearer ${API_KEY}` },
+                            body: fd
+                        });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const data = await res.json();
+                        const text = (data.text || '').trim();
+                        if (text) sendQuestion(text);
+                    } catch {
+                        appendMsg('system-warn', '⚠️ Voice transcription failed.');
+                    } finally {
+                        micBtn.disabled = !isOnline;
+                        micBtn.textContent = t().mic;
+                    }
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                micBtn.classList.add('recording');
+                micBtn.textContent = t().stop;
+            } catch {
+                appendMsg('system-warn', '⚠️ Microphone permission denied.');
+            }
+        }
+
+        fab.addEventListener('click', () => {
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) checkHealth();
+        });
+        closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+        expandBtn.addEventListener('click', () => panel.classList.toggle('expanded'));
+        clearBtn.addEventListener('click', () => {
+            chatHistory = [];
+            msgBox.innerHTML = '';
+            appendMsg('bot', t().welcome);
+        });
+        sendBtn.addEventListener('click', () => sendQuestion(inputEl.value));
+        micBtn.addEventListener('click', toggleVoice);
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendQuestion(inputEl.value);
+            }
+        });
+
+        syncAiUi();
+        checkHealth();
+    </script>
+</body>
+</html>

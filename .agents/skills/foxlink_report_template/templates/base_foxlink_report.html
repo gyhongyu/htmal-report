@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-active-lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="zh">正崴精密工業｜Foxlink 報告模板</title>
+    <title data-lang="en">Foxlink Precision Industry | Report Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           Foxlink 官方雙模式色彩系統 (承襲 vzwhtdn 暗色系 + 新增企業亮模式)
+           ===================================================================== */
+        :root, html[data-theme="dark"] {
+            --fx-bg-body: #111827;
+            --fx-bg-card: #1f2937;
+            --fx-bg-header: rgba(31, 41, 55, 0.95);
+            --fx-bg-elevated: #273549;
+            --fx-border: #374151;
+            --fx-text: #f3f4f6;
+            --fx-text-strong: #ffffff;
+            --fx-text-body: #d1d5db;
+            --fx-text-muted: #9ca3af;
+            --fx-h1: #f8fafc;
+            --fx-h2: #93c5fd;
+            --fx-h3: #60a5fa;
+            --fx-accent: #3b82f6;
+            --fx-accent-soft: rgba(59, 130, 246, 0.16);
+            --fx-th-bg: #273549;
+            --fx-row-odd: #1a2332;
+            --fx-row-even: #1f2937;
+            --fx-row-hover: #2e3d54;
+            --fx-code-bg: #111827;
+            --fx-btn-bg: #374151;
+            --fx-btn-hover: #4b5563;
+            --fx-btn-text: #f9fafb;
+            --fx-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        html[data-theme="light"] {
+            --fx-bg-body: #f1f5f9;
+            --fx-bg-card: #ffffff;
+            --fx-bg-header: rgba(255, 255, 255, 0.96);
+            --fx-bg-elevated: #f8fafc;
+            --fx-border: #e2e8f0;
+            --fx-text: #0f172a;
+            --fx-text-strong: #0f172a;
+            --fx-text-body: #334155;
+            --fx-text-muted: #64748b;
+            --fx-h1: #0f172a;
+            --fx-h2: #1e40af;
+            --fx-h3: #1d4ed8;
+            --fx-accent: #2563eb;
+            --fx-accent-soft: rgba(37, 99, 235, 0.10);
+            --fx-th-bg: #e2e8f0;
+            --fx-row-odd: #ffffff;
+            --fx-row-even: #f8fafc;
+            --fx-row-hover: #eff6ff;
+            --fx-code-bg: #f1f5f9;
+            --fx-btn-bg: #f1f5f9;
+            --fx-btn-hover: #e2e8f0;
+            --fx-btn-text: #0f172a;
+            --fx-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--fx-bg-body);
+            color: var(--fx-text);
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        html[data-active-lang="zh"] [data-lang="en"] { display: none !important; }
+        html[data-active-lang="en"] [data-lang="zh"] { display: none !important; }
+
+        .fx-shell {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--fx-bg-body);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fx-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--fx-bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--fx-border);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .fx-btn {
+            background-color: var(--fx-btn-bg);
+            color: var(--fx-btn-text);
+            border: 1px solid var(--fx-border);
+            padding: 0.42rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .fx-btn:hover { background-color: var(--fx-btn-hover); }
+        .fx-btn-accent {
+            background-color: var(--fx-accent-soft);
+            color: var(--fx-h3);
+            border-color: var(--fx-accent);
+        }
+        .fx-btn-accent:hover { background-color: var(--fx-accent); color: #fff; }
+
+        .content-area {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 5rem;
+            animation: fadeIn 0.35s ease-out;
+        }
+        @media (min-width: 768px) {
+            .content-area { padding: 2.25rem 2rem 5.5rem; }
+        }
+        /* KYC 標準報告版型元件 (對齊 vy8ktTP) */
+        .fx-hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .fx-badge {
+            display: inline-block;
+            background: var(--fx-accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.65rem;
+        }
+        .fx-hero-title {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            color: var(--fx-h1);
+            margin: 0 0 0.45rem;
+            line-height: 1.25;
+        }
+        .fx-hero-meta {
+            font-size: 0.88rem;
+            color: var(--fx-text-muted);
+        }
+        .fx-hero-stat {
+            text-align: right;
+            min-width: 180px;
+        }
+        .fx-hero-stat-val {
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            color: var(--fx-h3);
+            line-height: 1.15;
+        }
+        .fx-hero-stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--fx-text-muted);
+            margin-top: 0.2rem;
+        }
+        .fx-section-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2.25rem 0 1.25rem;
+            color: var(--fx-h2);
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .fx-section-divider::before,
+        .fx-section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--fx-border);
+        }
+        .fx-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-kpi-card {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+        }
+        .fx-kpi-label { font-size: 0.78rem; color: var(--fx-text-muted); margin-bottom: 0.45rem; }
+        .fx-kpi-value { font-size: 1.4rem; font-weight: 800; color: var(--fx-h1); line-height: 1.2; }
+        .fx-kpi-value.is-green { color: #10b981; }
+        .fx-kpi-value.is-blue { color: var(--fx-h3); }
+        .fx-kpi-sub { font-size: 0.78rem; color: var(--fx-text-muted); margin-top: 0.4rem; line-height: 1.45; }
+        .fx-callout {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-left: 4px solid var(--fx-accent);
+            border-radius: 10px;
+            padding: 1.2rem 1.35rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-callout-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--fx-h2);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .fx-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .fx-card {
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+        }
+        .fx-card h4 { margin: 0 0 0.5rem; font-size: 0.96rem; font-weight: 700; color: var(--fx-h3); }
+        .fx-card p, .fx-card li { font-size: 0.87rem; color: var(--fx-text-body); line-height: 1.65; }
+        .fx-card ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Markdown 內容樣式 */
+        .markdown-content h1 { font-size: 1.75rem; font-weight: 800; color: var(--fx-h1); margin: 0.25rem 0 0.6rem; line-height: 1.3; }
+        .markdown-content h2 { font-size: 1.25rem; font-weight: 700; color: var(--fx-h2); margin: 0.5rem 0 1rem; }
+        .markdown-content h3 { font-size: 1.12rem; font-weight: 700; color: var(--fx-h3); margin: 1.75rem 0 0.75rem; border-left: 3px solid var(--fx-accent); padding-left: 0.6rem; }
+        .markdown-content h4 { font-size: 1rem; font-weight: 600; color: var(--fx-text-strong); margin: 1.25rem 0 0.5rem; }
+        .markdown-content p { color: var(--fx-text-body); line-height: 1.75; margin: 0.5rem 0 0.85rem; }
+        .markdown-content ul, .markdown-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .markdown-content li { margin-bottom: 0.38rem; color: var(--fx-text-body); line-height: 1.65; }
+        .markdown-content strong { color: var(--fx-text-strong); }
+        .markdown-content hr { border: 0; border-top: 1px solid var(--fx-border); margin: 1.5rem 0; }
+        .markdown-content code { background: var(--fx-code-bg); color: var(--fx-h3); padding: 0.12rem 0.38rem; border-radius: 4px; font-size: 0.88em; border: 1px solid var(--fx-border); }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+        }
+        .markdown-content table { width: 100%; border-collapse: collapse; min-width: 560px; margin: 0; }
+        .markdown-content th, .markdown-content td {
+            border-bottom: 1px solid var(--fx-border);
+            border-right: 1px solid var(--fx-border);
+            padding: 0.65rem 0.75rem;
+            text-align: left;
+            vertical-align: top;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+        .markdown-content th:last-child, .markdown-content td:last-child { border-right: none; }
+        .markdown-content th { background-color: var(--fx-th-bg); font-weight: 700; color: var(--fx-text-strong); }
+        .markdown-content tbody tr:nth-child(odd) { background-color: var(--fx-row-odd); }
+        .markdown-content tbody tr:nth-child(even) { background-color: var(--fx-row-even); }
+        .markdown-content tbody tr:hover { background-color: var(--fx-row-hover); }
+
+        details.fx-details {
+            background: var(--fx-bg-elevated);
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+            margin: 0.75rem 0;
+            padding: 0.25rem 0.9rem;
+        }
+        details.fx-details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--fx-h3);
+            padding: 0.55rem 0;
+            list-style: none;
+        }
+        details.fx-details[open] summary { border-bottom: 1px solid var(--fx-border); margin-bottom: 0.65rem; }
+
+        /* =====================================================================
+           浮動 AI 問答助手 (Teaforia LLM qwen3.5-9b + SenseVoice / Whisper-1)
+           ===================================================================== */
+        .fx-ai-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 60;
+            background: linear-gradient(135deg, #1d4ed8, #0284c7);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 0.72rem 1.15rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .fx-ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.5); }
+
+        .fx-ai-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 76px;
+            width: 390px;
+            max-width: calc(100vw - 24px);
+            height: 540px;
+            max-height: calc(100vh - 104px);
+            z-index: 60;
+            background: var(--fx-bg-card);
+            border: 1px solid var(--fx-border);
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .fx-ai-panel.open { display: flex; }
+        .fx-ai-panel.expanded {
+            width: min(760px, calc(100vw - 32px));
+            height: min(780px, calc(100vh - 48px));
+            bottom: 24px;
+            right: 16px;
+        }
+        .fx-ai-head {
+            background: linear-gradient(135deg, #1e3a8a, #0369a1);
+            color: #fff;
+            padding: 0.75rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .fx-ai-title { font-weight: 700; font-size: 0.92rem; }
+        .fx-ai-subtitle { font-size: 0.72rem; opacity: 0.85; }
+        .fx-ai-icon-btn {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .fx-ai-icon-btn:hover { background: rgba(255,255,255,0.28); }
+        .fx-ai-status {
+            font-size: 0.74rem;
+            padding: 0.35rem 0.85rem;
+            border-bottom: 1px solid var(--fx-border);
+            color: var(--fx-text-muted);
+            background: var(--fx-bg-elevated);
+        }
+        .fx-ai-status.online { color: #10b981; }
+        .fx-ai-status.offline { color: #f87171; }
+        .fx-ai-quick {
+            padding: 0.45rem 0.7rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            border-bottom: 1px solid var(--fx-border);
+            background: var(--fx-bg-card);
+        }
+        .fx-ai-chip {
+            font-size: 0.72rem;
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+            background: var(--fx-accent-soft);
+            color: var(--fx-h3);
+            border: 1px solid var(--fx-accent);
+            cursor: pointer;
+        }
+        .fx-ai-chip:hover:not(:disabled) { background: var(--fx-accent); color: #fff; }
+        .fx-ai-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+        .fx-ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.86rem;
+        }
+        .fx-ai-msg {
+            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            line-height: 1.55;
+            max-width: 92%;
+            word-break: break-word;
+        }
+        .fx-ai-msg.user {
+            align-self: flex-end;
+            background: var(--fx-accent);
+            color: #fff;
+        }
+        .fx-ai-msg.bot {
+            align-self: flex-start;
+            background: var(--fx-bg-elevated);
+            color: var(--fx-text);
+            border: 1px solid var(--fx-border);
+        }
+        .fx-ai-msg.bot p { margin: 0 0 0.4rem; color: var(--fx-text); }
+        .fx-ai-msg.bot p:last-child { margin-bottom: 0; }
+        .fx-ai-msg.bot ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+        .fx-ai-msg.system-warn {
+            align-self: center;
+            background: rgba(248, 113, 113, 0.14);
+            color: #f87171;
+            font-size: 0.78rem;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+        }
+        .fx-ai-input-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.7rem;
+            border-top: 1px solid var(--fx-border);
+            background: var(--fx-bg-elevated);
+        }
+        .fx-ai-input {
+            flex: 1;
+            resize: none;
+            overflow-y: hidden;
+            line-height: 1.4;
+            background: var(--fx-bg-card);
+            color: var(--fx-text);
+            border: 1px solid var(--fx-border);
+            border-radius: 8px;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .fx-ai-mic-btn, .fx-ai-send-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 0.48rem 0.68rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .fx-ai-mic-btn { background: var(--fx-btn-bg); color: var(--fx-btn-text); border: 1px solid var(--fx-border); }
+        .fx-ai-mic-btn.recording { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .fx-ai-send-btn { background: var(--fx-accent); color: #fff; }
+        .fx-ai-mic-btn:disabled, .fx-ai-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        @media print {
+            @page { margin: 16mm 14mm; }
+            .no-print, .fx-ai-fab, .fx-ai-panel { display: none !important; }
+            body, .fx-shell { background: #fff !important; color: #000 !important; box-shadow: none !important; border: none !important; margin: 0 !important; }
+            .content-area { padding: 0 !important; max-width: 100% !important; }
+            .markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4, .markdown-content strong { color: #000 !important; }
+            .markdown-content p, .markdown-content li, .markdown-content td { color: #222 !important; }
+            .markdown-content th { background: #e5e7eb !important; color: #000 !important; }
+            .table-wrapper { overflow: visible !important; border-color: #ccc !important; }
+            table, tr { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fx-shell">
+        <header class="fx-header no-print">
+            <div class="flex items-center space-x-3">
+                <img src="https://www.foxlink.com/web/wp-content/uploads/2017/02/wlogo_foxlink_b.png" alt="Foxlink Logo" class="h-8 w-auto">
+                <div>
+                    <span class="block text-base md:text-lg font-bold leading-tight" data-lang="zh">正崴精密工業股份有限公司</span>
+                    <span class="block text-base md:text-lg font-bold leading-tight" data-lang="en">Foxlink India Electric Pvt Ltd</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="theme-toggle" class="fx-btn" title="切換亮/暗模式">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400"></i>
+                    <span id="theme-label">亮模式</span>
+                </button>
+                <button type="button" id="export-pdf-btn" class="fx-btn">
+                    <i class="fas fa-file-pdf text-rose-400"></i>
+                    <span data-lang="zh">導出 PDF</span>
+                    <span data-lang="en">Export PDF</span>
+                </button>
+                <button type="button" id="export-md-btn" class="fx-btn">
+                    <i class="fa-brands fa-markdown text-sky-400"></i>
+                    <span data-lang="zh">導出 MD</span>
+                    <span data-lang="en">Export MD</span>
+                </button>
+                <button type="button" id="lang-toggle" class="fx-btn fx-btn-accent">
+                    <span data-lang="zh">Switch to English</span>
+                    <span data-lang="en">切換繁體中文</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            <div class="content-area" id="report-root">
+                <div data-lang="zh" class="markdown-content">
+                    <h1>Foxlink 報告標題</h1>
+                    <p>在此填入繁體中文報告內容。</p>
+                </div>
+                <div data-lang="en" class="markdown-content">
+                    <h1>Foxlink Report Title</h1>
+                    <p>Fill in English report content here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 浮動 AI 問答助手 (雙語連動 + SenseVoice / Whisper-1 雙軌語音) -->
+    <button type="button" id="fx-ai-fab" class="fx-ai-fab no-print" aria-label="AI Assistant">
+        <i class="fas fa-comment-dots"></i>
+        <span id="fx-ai-fab-text">AI 問答助手</span>
+    </button>
+
+    <aside id="fx-ai-panel" class="fx-ai-panel no-print" aria-label="Foxlink Report AI Assistant">
+        <div class="fx-ai-head">
+            <div>
+                <div class="fx-ai-title" id="fx-ai-title">⚡ Foxlink 報告 AI 問答助手</div>
+                <div class="fx-ai-subtitle" id="fx-ai-subtitle">語音引擎：SenseVoice（繁體中文）</div>
+            </div>
+            <div class="flex gap-1.5">
+                <button type="button" id="fx-ai-clear" class="fx-ai-icon-btn" title="New Chat / 清空對話"><i class="fas fa-rotate-right"></i></button>
+                <button type="button" id="fx-ai-expand" class="fx-ai-icon-btn" title="Expand / Restore">⤢</button>
+                <button type="button" id="fx-ai-close" class="fx-ai-icon-btn" title="Close">✕</button>
+            </div>
+        </div>
+        <div id="fx-ai-status" class="fx-ai-status">⏳ 正在偵測 AI 服務連線狀態...</div>
+        <div class="fx-ai-quick" id="fx-ai-quick"></div>
+        <div id="fx-ai-messages" class="fx-ai-messages"></div>
+        <div class="fx-ai-input-bar">
+            <button type="button" id="fx-ai-mic" class="fx-ai-mic-btn">🎙️ 說話</button>
+            <textarea id="fx-ai-input" class="fx-ai-input" rows="1" placeholder="輸入問題，按 Enter 送出..."></textarea>
+            <button type="button" id="fx-ai-send" class="fx-ai-send-btn">送出</button>
+        </div>
+    </aside>
+
+    <script>
+        // 內嵌 Markdown 知識庫（同時供「導出 MD」與 AI 助手 0ms 讀取）
+        const RAW_MD_ZH = "# Foxlink 報告標題\n\n在此填入繁體中文 Markdown 原文。";
+        const RAW_MD_EN = "# Foxlink Report Title\n\nFill in English Markdown source here.";
+        const MD_FILENAME_ZH = "FOXLINK_REPORT_ZH.md";
+        const MD_FILENAME_EN = "FOXLINK_REPORT_EN.md";
+
+        function detectInitialLang() {
+            const saved = localStorage.getItem('fx_report_lang');
+            if (saved === 'en' || saved === 'zh') return saved;
+            const nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            return nav.startsWith('zh') ? 'zh' : 'en';
+        }
+
+        let currentLang = detectInitialLang();
+        let currentTheme = localStorage.getItem('fx_report_theme') || 'dark';
+
+        function applyTheme(theme) {
+            currentTheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('fx_report_theme', currentTheme);
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon && label) {
+                if (currentTheme === 'light') {
+                    icon.className = 'fas fa-moon text-indigo-600';
+                    label.textContent = currentLang === 'en' ? 'Dark' : '暗模式';
+                } else {
+                    icon.className = 'fas fa-sun text-amber-400';
+                    label.textContent = currentLang === 'en' ? 'Light' : '亮模式';
+                }
+            }
+        }
+
+        window.extractFoxlinkReportMd = function (lang) {
+            const raw = lang === 'en' ? RAW_MD_EN : RAW_MD_ZH;
+            if (typeof raw === 'string' && raw.trim().length > 0) return raw;
+            const block = document.querySelector(`#report-root [data-lang="${lang}"]`);
+            return block ? block.innerText : '';
+        };
+
+        window.updateLanguage = function (lang, persist = false) {
+            currentLang = lang === 'en' ? 'en' : 'zh';
+            if (persist) {
+                localStorage.setItem('fx_report_lang', currentLang);
+            }
+            document.documentElement.setAttribute('data-active-lang', currentLang);
+            document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'zh-Hant');
+            applyTheme(currentTheme);
+            if (typeof window.onFoxlinkLangChange === 'function') {
+                window.onFoxlinkLangChange(currentLang);
+            }
+        };
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            window.updateLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
+        });
+        document.getElementById('export-pdf-btn').addEventListener('click', () => {
+            document.querySelectorAll('details.fx-details').forEach(d => { d.open = true; });
+            window.print();
+        });
+        document.getElementById('export-md-btn').addEventListener('click', () => {
+            const content = window.extractFoxlinkReportMd(currentLang);
+            const filename = currentLang === 'en' ? MD_FILENAME_EN : MD_FILENAME_ZH;
+            const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        applyTheme(currentTheme);
+        window.updateLanguage(currentLang, false);
+    </script>
+
+    <script type="module">
+        import { TeaforiaClient } from 'https://llm.teaforia.in/lib/teaforia/client.js';
+
+        const BASE_URL = 'https://llm.teaforia.in/v1';
+        const API_KEY = 'teaforia-live-trustcv-gateway-2026';
+        const client = new TeaforiaClient({ baseUrl: BASE_URL, apiKey: API_KEY });
+
+        const I18N = {
+            zh: {
+                fab: 'AI 問答助手',
+                title: '⚡ Foxlink 報告 AI 問答助手',
+                subtitle: '語音引擎：SenseVoice（繁體中文）',
+                checking: '⏳ 正在偵測 AI 服務連線狀態...',
+                online: '🟢 AI 助手在線（Qwen3.5 + SenseVoice）',
+                offline: '🔴 AI 助手目前離線，請直接查閱報告或導出 MD。',
+                welcome: '您好！我已載入本份報告的完整 Markdown 知識庫。您可以打字或按「說話」以中文提問。',
+                mic: '🎙️ 說話',
+                stop: '⏹ 停止',
+                recognizing: '辨識中...',
+                send: '送出',
+                placeholder: '輸入中文問題...',
+                thinking: '思考中...',
+                chips: [
+                    { label: '30 秒總結重點', q: '請用 30 秒重點總結這份報告的核心結論。' },
+                    { label: '關鍵數據指標？', q: '這份報告中最關鍵的數據與指標有哪些？' },
+                    { label: '行動計畫？', q: '後續有哪些關鍵專案時程與行動計畫？' }
+                ],
+                asrModel: 'sensevoice',
+                sysPrefix: '你是「Foxlink 正崴精密」報告的專屬繁體中文 AI 問答助手。請嚴格依據下方《報告 Markdown 全文》簡潔精準回答；若未載明請誠實回覆「報告中未載明此細節」。'
+            },
+            en: {
+                fab: 'AI Assistant',
+                title: '⚡ Foxlink Report AI Assistant',
+                subtitle: 'Voice Engine: Whisper-1 (English)',
+                checking: '⏳ Checking AI service status...',
+                online: '🟢 AI Online (Qwen3.5 + Whisper-1)',
+                offline: '🔴 AI service is offline. Please read the report or export MD.',
+                welcome: 'Hello! I have loaded the full Markdown knowledge base of this report. Type or click "Speak" to ask in English.',
+                mic: '🎙️ Speak',
+                stop: '⏹ Stop',
+                recognizing: 'Transcribing...',
+                send: 'Send',
+                placeholder: 'Ask a question...',
+                thinking: 'Thinking...',
+                chips: [
+                    { label: '30s Summary', q: 'Summarize the key conclusions of this report in 30 seconds.' },
+                    { label: 'Key Metrics?', q: 'What are the most important figures and metrics in this report?' },
+                    { label: 'Action Plan?', q: 'What are the key project timelines and next actions?' }
+                ],
+                asrModel: 'whisper-1',
+                sysPrefix: 'You are the dedicated English AI assistant for this Foxlink report. Answer concisely and strictly based on the Markdown report below. If a detail is not mentioned, state clearly that it is not specified in the report.'
+            }
+        };
+
+        const fab = document.getElementById('fx-ai-fab');
+        const panel = document.getElementById('fx-ai-panel');
+        const clearBtn = document.getElementById('fx-ai-clear');
+        const expandBtn = document.getElementById('fx-ai-expand');
+        const closeBtn = document.getElementById('fx-ai-close');
+        const statusEl = document.getElementById('fx-ai-status');
+        const quickBox = document.getElementById('fx-ai-quick');
+        const msgBox = document.getElementById('fx-ai-messages');
+        const inputEl = document.getElementById('fx-ai-input');
+        const sendBtn = document.getElementById('fx-ai-send');
+        const micBtn = document.getElementById('fx-ai-mic');
+
+        let activeLang = document.documentElement.getAttribute('data-active-lang') || 'zh';
+        let isOnline = false;
+        let isBusy = false;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let chatHistory = [];
+
+        function t() { return I18N[activeLang] || I18N.zh; }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderSafeMarkdown(text) {
+            const safe = escapeHtml(text || '');
+            return safe
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/^### (.+)$/gm, '<strong>$1</strong>')
+                .replace(/^\s*[-*] (.+)$/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+                .replace(/\n{2,}/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^/, '<p>').replace(/$/, '</p>');
+        }
+
+        function appendMsg(role, content, isHtml = false) {
+            const div = document.createElement('div');
+            div.className = `fx-ai-msg ${role}`;
+            if (isHtml) div.innerHTML = content;
+            else div.textContent = content;
+            msgBox.appendChild(div);
+            msgBox.scrollTop = msgBox.scrollHeight;
+            return div;
+        }
+
+        function setControlsEnabled(enabled) {
+            inputEl.disabled = !enabled || isBusy;
+            sendBtn.disabled = !enabled || isBusy;
+            micBtn.disabled = !enabled || isBusy;
+            quickBox.querySelectorAll('.fx-ai-chip').forEach(c => { c.disabled = !enabled || isBusy; });
+        }
+
+        function syncAiUi() {
+            const dict = t();
+            document.getElementById('fx-ai-fab-text').textContent = dict.fab;
+            document.getElementById('fx-ai-title').textContent = dict.title;
+            document.getElementById('fx-ai-subtitle').textContent = dict.subtitle;
+            statusEl.textContent = isOnline ? dict.online : dict.offline;
+            micBtn.textContent = isRecording ? dict.stop : dict.mic;
+            sendBtn.textContent = dict.send;
+            inputEl.placeholder = dict.placeholder;
+            quickBox.innerHTML = '';
+            dict.chips.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'fx-ai-chip';
+                btn.textContent = c.label;
+                btn.disabled = !isOnline || isBusy;
+                btn.addEventListener('click', () => sendQuestion(c.q));
+                quickBox.appendChild(btn);
+            });
+            if (msgBox.children.length === 0) {
+                appendMsg('bot', dict.welcome);
+            }
+        }
+
+        window.onFoxlinkLangChange = function (lang) {
+            const nextLang = lang === 'en' ? 'en' : 'zh';
+            const changed = nextLang !== activeLang;
+            activeLang = nextLang;
+            if (changed) {
+                chatHistory = [];
+                msgBox.innerHTML = '';
+            }
+            syncAiUi();
+        };
+
+        async function checkHealth() {
+            statusEl.textContent = t().checking;
+            if (!navigator.onLine) {
+                isOnline = false;
+                statusEl.className = 'fx-ai-status offline';
+                syncAiUi();
+                setControlsEnabled(false);
+                return;
+            }
+            try {
+                const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(4500) : undefined;
+                const res = await fetch(`${BASE_URL}/models`, {
+                    headers: { Authorization: `Bearer ${API_KEY}` },
+                    signal
+                });
+                isOnline = res.ok;
+            } catch {
+                isOnline = false;
+            }
+            statusEl.className = `fx-ai-status ${isOnline ? 'online' : 'offline'}`;
+            syncAiUi();
+            setControlsEnabled(isOnline);
+        }
+
+        async function sendQuestion(q) {
+            q = (q || '').trim();
+            if (!q || !isOnline || isBusy) return;
+            isBusy = true;
+            setControlsEnabled(false);
+            appendMsg('user', q);
+            inputEl.value = '';
+
+            const reportMd = window.extractFoxlinkReportMd(activeLang);
+            const messages = [
+                { role: 'system', content: `${t().sysPrefix}\n---\n${reportMd}` },
+                ...chatHistory.slice(-6),
+                { role: 'user', content: q }
+            ];
+            const botBubble = appendMsg('bot', t().thinking);
+            let full = '';
+            try {
+                await client.stream(messages, {
+                    model: 'qwen3.5-9b',
+                    temperature: 0.35,
+                    onChunk: (chunk) => {
+                        full += chunk;
+                        botBubble.innerHTML = renderSafeMarkdown(full);
+                        msgBox.scrollTop = msgBox.scrollHeight;
+                    }
+                });
+                if (full.trim()) {
+                    chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: full });
+                }
+            } catch {
+                botBubble.remove();
+                isOnline = false;
+                statusEl.className = 'fx-ai-status offline';
+                appendMsg('system-warn', t().offline);
+            } finally {
+                isBusy = false;
+                syncAiUi();
+                setControlsEnabled(isOnline);
+            }
+        }
+
+        async function toggleVoice() {
+            if (!isOnline || isBusy) return;
+            if (isRecording && mediaRecorder) {
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                appendMsg('system-warn', '⚠️ Microphone not available in this browser context.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => { if (e.data?.size > 0) audioChunks.push(e.data); };
+                mediaRecorder.onstop = async () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                    micBtn.textContent = t().mic;
+                    stream.getTracks().forEach(tr => tr.stop());
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    if (blob.size < 500) return;
+                    micBtn.disabled = true;
+                    micBtn.textContent = t().recognizing;
+                    try {
+                        const fd = new FormData();
+                        fd.append('file', blob, 'voice_query.webm');
+                        fd.append('model', t().asrModel);
+                        const res = await fetch(`${BASE_URL}/audio/transcriptions`, {
+                            method: 'POST',
+                            headers: { Authorization: `Bearer ${API_KEY}` },
+                            body: fd
+                        });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const data = await res.json();
+                        const text = (data.text || '').trim();
+                        if (text) sendQuestion(text);
+                    } catch {
+                        appendMsg('system-warn', '⚠️ Voice transcription failed.');
+                    } finally {
+                        micBtn.disabled = !isOnline;
+                        micBtn.textContent = t().mic;
+                    }
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                micBtn.classList.add('recording');
+                micBtn.textContent = t().stop;
+            } catch {
+                appendMsg('system-warn', '⚠️ Microphone permission denied.');
+            }
+        }
+
+        fab.addEventListener('click', () => {
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) checkHealth();
+        });
+        closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+        expandBtn.addEventListener('click', () => panel.classList.toggle('expanded'));
+        clearBtn.addEventListener('click', () => {
+            chatHistory = [];
+            msgBox.innerHTML = '';
+            appendMsg('bot', t().welcome);
+        });
+        sendBtn.addEventListener('click', () => sendQuestion(inputEl.value));
+        micBtn.addEventListener('click', toggleVoice);
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendQuestion(inputEl.value);
+            }
+        });
+
+        syncAiUi();
+        checkHealth();
+    </script>
+</body>
+</html>
