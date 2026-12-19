@@ -18,3 +18,6 @@ Thumbs.db
 # GAS Clasp 本地配置
 .clasp.json
 .claspignore
+
+# 本地報告草稿目錄
+drafts/

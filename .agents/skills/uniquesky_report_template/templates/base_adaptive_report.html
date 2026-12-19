@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-active-lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="zh">Uniquesky 天唯科技｜合作報告模板</title>
+    <title data-lang="en">Uniquesky | Partner Report Template</title>
+
+    <!-- Chart.js for data visualization (Mobile-First Responsive Charts) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <!-- Google Fonts: Inter + Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           Uniquesky (天唯) 官方設計系統變數 (Extracted from unique-sky.com.tw)
+           ===================================================================== */
+        :root {
+            --us-navy-deep: #061427;
+            --us-navy-mid: #031d3a;
+            --us-navy-light: #06264c;
+            --us-blue-brand: #003c96;
+            --us-blue-accent: #005ea8;
+            --us-blue-soft: #eff6ff;
+            --us-teal: #00a896;
+            --us-teal-dark: #037f9a;
+            --us-orange: #f97316;
+
+            --us-bg-page: #f8fafc;
+            --us-bg-card: #ffffff;
+            --us-text-main: #0f172a;
+            --us-text-muted: #475569;
+            --us-text-subtle: #64748b;
+            --us-border: #e2e8f0;
+            --us-shadow: 0 10px 30px -10px rgba(3, 29, 58, 0.10);
+            --us-shadow-hover: 0 18px 36px -12px rgba(0, 60, 150, 0.16);
+            --us-radius-lg: 16px;
+            --us-radius-md: 12px;
+            --us-radius-sm: 8px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--us-bg-page);
+            color: var(--us-text-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 雙語無刷新硬控制 (效能優於逐節點 inline style) */
+        html[data-active-lang="zh"] [data-lang="en"] { display: none !important; }
+        html[data-active-lang="en"] [data-lang="zh"] { display: none !important; }
+
+        /* =====================================================================
+           1. 頂部純白 Sticky 導航列 (官網 1:1 復刻 + 報告功能整合)
+           ===================================================================== */
+        .us-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--us-border);
+            box-shadow: 0 2px 12px rgba(6, 20, 39, 0.05);
+        }
+
+        .us-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.7rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .us-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .us-brand img {
+            height: 30px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .us-brand-fallback {
+            display: none;
+            font-weight: 800;
+            font-size: 1.25rem;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            color: var(--us-blue-brand);
+        }
+        .us-brand-fallback span { color: var(--us-orange); }
+
+        .us-nav {
+            display: none;
+            align-items: center;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .us-nav::-webkit-scrollbar { display: none; }
+        .us-nav a {
+            color: var(--us-text-main);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .us-nav a:hover {
+            color: var(--us-blue-accent);
+            border-bottom-color: var(--us-teal);
+        }
+
+        @media (min-width: 900px) {
+            .us-nav { display: flex; }
+        }
+
+        .us-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* 官網同款膠囊雙語切換器 */
+        .us-lang-pill {
+            display: inline-flex;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .us-lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--us-text-muted);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.42rem 0.65rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        html[data-active-lang="zh"] .us-lang-btn[data-set-lang="zh"],
+        html[data-active-lang="en"] .us-lang-btn[data-set-lang="en"] {
+            background: var(--us-blue-brand);
+            color: #ffffff;
+        }
+
+        .us-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.72rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--us-text-main);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .us-action-btn:hover {
+            border-color: var(--us-blue-accent);
+            color: var(--us-blue-brand);
+            background: var(--us-blue-soft);
+        }
+
+        .us-action-btn.primary {
+            background: linear-gradient(135deg, var(--us-teal), var(--us-teal-dark));
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .us-action-btn.primary:hover {
+            filter: brightness(1.06);
+            color: #ffffff;
+        }
+
+        /* 手機端次導航 (Sticky 錨點條，確保手機也能秒跳章節) */
+        .us-mobile-subnav {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.45rem 1.25rem 0.6rem;
+            border-top: 1px solid #f1f5f9;
+            scrollbar-width: none;
+        }
+        .us-mobile-subnav::-webkit-scrollbar { display: none; }
+        .us-mobile-subnav a {
+            flex-shrink: 0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--us-text-muted);
+            background: #f1f5f9;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+        .us-mobile-subnav a:active, .us-mobile-subnav a:hover {
+            background: var(--us-blue-soft);
+            color: var(--us-blue-brand);
+        }
+        @media (min-width: 900px) {
+            .us-mobile-subnav { display: none; }
+        }
+
+        /* =====================================================================
+           2. 深海午夜藍 Hero 封面橫幅 (官網 Hero 1:1 視覺)
+           ===================================================================== */
+        .us-hero {
+            position: relative;
+            background: radial-gradient(circle at 78% 35%, rgba(0, 168, 150, 0.22), transparent 45%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 94, 168, 0.28), transparent 50%),
+                        linear-gradient(135deg, var(--us-navy-deep) 0%, var(--us-navy-mid) 55%, var(--us-navy-light) 100%);
+            color: #ffffff;
+            padding: 3rem 1.25rem 3.25rem;
+            overflow: hidden;
+        }
+
+        .us-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+
+        .us-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .us-hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #5eead4;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.9rem;
+        }
+
+        .us-hero-kicker::before {
+            content: "";
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: var(--us-teal);
+            border-radius: 2px;
+        }
+
+        .us-hero h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.85rem, 4.2vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .us-hero-subtitle {
+            max-width: 760px;
+            font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+            color: #cbd5e1;
+            margin: 0 0 1.65rem;
+        }
+
+        .us-hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .us-btn-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.68rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--us-teal), var(--us-teal-dark));
+            box-shadow: 0 8px 24px rgba(0, 168, 150, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .us-btn-glow:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 168, 150, 0.45); }
+
+        .us-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.68rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .us-btn-outline:hover { background: rgba(255, 255, 255, 0.12); border-color: #94a3b8; }
+
+        .us-meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+        .us-meta-item strong { color: #f8fafc; font-weight: 600; }
+
+        /* =====================================================================
+           3. 主體報告容器與自適應章節區塊
+           ===================================================================== */
+        .us-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        .us-section {
+            margin-bottom: 3rem;
+        }
+
+        .us-section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.75rem 1.5rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .us-section-head h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+            font-weight: 800;
+            color: var(--us-navy-mid);
+            letter-spacing: -0.015em;
+        }
+
+        .us-section-desc {
+            margin: 0;
+            max-width: 600px;
+            font-size: 0.92rem;
+            color: var(--us-text-muted);
+        }
+
+        /* 官網風格卡片網格 */
+        .us-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+        @media (min-width: 680px) {
+            .us-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+            .us-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 980px) {
+            .us-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .us-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .us-card {
+            background: var(--us-bg-card);
+            border: 1px solid var(--us-border);
+            border-radius: var(--us-radius-lg);
+            padding: 1.4rem;
+            box-shadow: var(--us-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .us-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--us-shadow-hover);
+            border-color: #cbd5e1;
+        }
+
+        .us-card-head {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .us-icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--us-blue-soft);
+            border: 1px solid #dbeafe;
+            color: var(--us-blue-accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .us-card-title {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--us-navy-mid);
+            line-height: 1.3;
+        }
+
+        .us-card p {
+            margin: 0.4rem 0 0;
+            font-size: 0.92rem;
+            color: var(--us-text-muted);
+        }
+
+        /* KPI 指標卡 (手機端 2 欄緊湊呈現，避免文字堆砌) */
+        .us-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+        }
+        @media (min-width: 768px) {
+            .us-kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+        }
+
+        .us-kpi-card {
+            background: var(--us-bg-card);
+            border: 1px solid var(--us-border);
+            border-top: 3px solid var(--us-teal);
+            border-radius: var(--us-radius-md);
+            padding: 1.1rem 1rem;
+            box-shadow: var(--us-shadow);
+        }
+        .us-kpi-card.blue { border-top-color: var(--us-blue-brand); }
+        .us-kpi-card.orange { border-top-color: var(--us-orange); }
+
+        .us-kpi-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--us-text-subtle);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .us-kpi-value {
+            font-size: clamp(1.35rem, 3vw, 1.9rem);
+            font-weight: 800;
+            color: var(--us-navy-mid);
+            margin: 0.25rem 0;
+            line-height: 1.15;
+        }
+        .us-kpi-note {
+            font-size: 0.78rem;
+            color: var(--us-text-muted);
+        }
+
+        /* Callout 重點提示框 */
+        .us-callout {
+            background: linear-gradient(90deg, rgba(0, 168, 150, 0.08), rgba(0, 94, 168, 0.04));
+            border-left: 4px solid var(--us-teal);
+            border-radius: 0 var(--us-radius-md) var(--us-radius-md) 0;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            font-size: 0.93rem;
+            color: var(--us-navy-mid);
+        }
+
+        /* =====================================================================
+           4. 原生折疊面板 <details> (Modern Web Guidance 規範 + 手機防文字牆)
+           ===================================================================== */
+        .us-accordion-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 0.75rem;
+        }
+
+        .us-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .us-accordion details {
+            background: var(--us-bg-card);
+            border: 1px solid var(--us-border);
+            border-radius: var(--us-radius-md);
+            box-shadow: 0 4px 14px rgba(3, 29, 58, 0.05);
+            overflow: hidden;
+        }
+
+        .us-accordion details[open] {
+            border-color: #bfdbfe;
+            box-shadow: var(--us-shadow);
+        }
+
+        .us-accordion summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--us-navy-mid);
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .us-accordion summary::-webkit-details-marker { display: none; }
+        .us-accordion summary:hover { background-color: #f8fafc; }
+
+        .us-accordion summary::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-right: 2.2px solid var(--us-blue-accent);
+            border-bottom: 2.2px solid var(--us-blue-accent);
+            transform: rotate(-45deg);
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+            margin-top: -2px;
+        }
+
+        .us-accordion details[open] > summary::before {
+            transform: rotate(45deg);
+            margin-top: -4px;
+            border-color: var(--us-teal);
+        }
+
+        .us-accordion summary .us-tag {
+            margin-left: auto;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: var(--us-blue-soft);
+            color: var(--us-blue-brand);
+            flex-shrink: 0;
+        }
+
+        .us-accordion details::details-content {
+            interpolate-size: allow-keywords;
+            overflow: clip;
+            contain: layout;
+        }
+        .us-accordion details:not([open])::details-content {
+            block-size: 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .us-accordion details::details-content {
+                transition: block-size 0.28s ease, content-visibility 0.28s allow-discrete;
+            }
+        }
+
+        .us-details-body {
+            padding: 0 1.2rem 1.2rem;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+            font-size: 0.92rem;
+            color: var(--us-text-muted);
+        }
+
+        /* =====================================================================
+           5. 響應式數據表格 (Mobile Sticky + Scrollable Wrapper)
+           ===================================================================== */
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+            background: var(--us-bg-card);
+            border: 1px solid var(--us-border);
+            border-radius: var(--us-radius-md);
+            box-shadow: var(--us-shadow);
+            container-type: inline-size;
+        }
+
+        table.us-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.88rem;
+            text-align: left;
+            min-width: 520px;
+        }
+
+        table.us-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--us-navy-mid);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        table.us-table tbody td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--us-text-main);
+            vertical-align: top;
+        }
+
+        table.us-table tbody tr:last-child td { border-bottom: none; }
+        table.us-table tbody tr:nth-child(even) { background: #f8fafc; }
+        table.us-table tbody tr:hover { background: #eff6ff; }
+
+        /* 狀態徽章 */
+        .us-badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .us-badge.ok { background: #dcfce7; color: #166534; }
+        .us-badge.warn { background: #fef3c7; color: #92400e; }
+        .us-badge.info { background: #dbeafe; color: #1e40af; }
+
+        /* =====================================================================
+           6. 視覺化圖表卡片 (Chart.js 自適應高度)
+           ===================================================================== */
+        .us-chart-box {
+            position: relative;
+            width: 100%;
+            height: 290px;
+        }
+
+        /* =====================================================================
+           7. 頁尾與列印 PDF 專用樣式 (對齊 Foxlink @media print 機制)
+           ===================================================================== */
+        .us-footer {
+            background: var(--us-navy-deep);
+            color: #94a3b8;
+            padding: 1.5rem 1.25rem;
+            font-size: 0.82rem;
+        }
+        .us-footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .us-footer strong { color: #ffffff; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10pt;
+            }
+            .us-hero {
+                background: #031d3a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 1.5rem !important;
+                border-radius: 8px;
+                margin-bottom: 1.25rem;
+            }
+            .us-main { padding: 0 !important; max-width: 100% !important; }
+            .us-card, .us-kpi-card, .us-accordion details, .table-wrapper {
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            table.us-table thead th {
+                background: #031d3a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .us-kpi-card, .us-badge, .us-callout {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            h1, h2, h3 { page-break-after: avoid; }
+            canvas { max-height: 260px !important; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         頂部導航列 (固定殼層：Logo + 動態章節錨點 + 雙語切換 + MD/PDF 匯出)
+         ===================================================================== -->
+    <header class="us-header no-print">
+        <div class="us-header-inner">
+            <a href="#top" class="us-brand" aria-label="Uniquesky Home">
+                <img src="https://unique-sky.com.tw/wp-content/uploads/2026/05/us-svg-opt1.png"
+                     alt="Uniquesky Logo"
+                     referrerpolicy="no-referrer"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                <span class="us-brand-fallback"><span>U</span>niquesky</span>
+            </a>
+
+            <!-- 由 JS 根據 <section data-nav-*> 自動生成，無需手動維護 -->
+            <nav class="us-nav" id="us-desktop-nav" aria-label="Report Navigation"></nav>
+
+            <div class="us-actions">
+                <div class="us-lang-pill" role="group" aria-label="Language Switcher">
+                    <button type="button" class="us-lang-btn" data-set-lang="zh">繁體中文</button>
+                    <button type="button" class="us-lang-btn" data-set-lang="en">English</button>
+                </div>
+
+                <button type="button" id="export-md-btn" class="us-action-btn" title="Export Markdown">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span data-lang="zh">下載 MD</span>
+                    <span data-lang="en">MD</span>
+                </button>
+
+                <button type="button" id="export-pdf-btn" class="us-action-btn primary" title="Export PDF">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span data-lang="zh">輸出 PDF</span>
+                    <span data-lang="en">PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機端自動生成的膠囊快速導航條 -->
+        <nav class="us-mobile-subnav" id="us-mobile-nav" aria-label="Mobile Section Navigation"></nav>
+    </header>
+
+    <!-- =====================================================================
+         報告主內容區 (DOM-to-MD 萃取引擎只掃描此區塊)
+         ===================================================================== -->
+    <div id="report-root">
+
+        <!-- Hero 封面橫幅 -->
+        <section id="top" class="us-hero">
+            <div class="us-hero-inner">
+                <div class="us-hero-kicker">
+                    <span data-lang="zh">Uniquesky 天唯科技 × Foxlink 戰略合作報告</span>
+                    <span data-lang="en">Uniquesky × Foxlink Strategic Collaboration Report</span>
+                </div>
+
+                <h1 data-lang="zh">智慧車聯網端到雲整合專案評估報告</h1>
+                <h1 data-lang="en">End-to-Cloud Smart Mobility Integration Report</h1>
+
+                <p class="us-hero-subtitle" data-lang="zh">
+                    整合硬體研發製造、車載資通訊控制單元與雲端平台服務之協作藍圖，兼顧技術可行性、成本結構與交付節奏。
+                </p>
+                <p class="us-hero-subtitle" data-lang="en">
+                    A collaborative blueprint uniting hardware OEM/ODM manufacturing, telematics control units, and cloud platform services with aligned milestones and cost structure.
+                </p>
+
+                <div class="us-hero-cta no-print no-export">
+                    <a href="#sec-overview" class="us-btn-glow">
+                        <span data-lang="zh">檢視核心指標 →</span>
+                        <span data-lang="en">View Key Metrics →</span>
+                    </a>
+                    <a href="#sec-details" class="us-btn-outline">
+                        <span data-lang="zh">展開技術與執行細節 →</span>
+                        <span data-lang="en">Explore Technical Details →</span>
+                    </a>
+                </div>
+
+                <div class="us-meta-strip">
+                    <div class="us-meta-item">
+                        <span data-lang="zh"><strong>報告日期：</strong>2026-12-14</span>
+                        <span data-lang="en"><strong>Date:</strong> 2026-12-14</span>
+                    </div>
+                    <div class="us-meta-item">
+                        <span data-lang="zh"><strong>合作夥伴：</strong>天唯科技 (Uniquesky)</span>
+                        <span data-lang="en"><strong>Partner:</strong> Uniquesky Co., Ltd.</span>
+                    </div>
+                    <div class="us-meta-item">
+                        <span data-lang="zh"><strong>文件狀態：</strong>內部審閱版</span>
+                        <span data-lang="en"><strong>Status:</strong> Internal Review</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主內容區塊 -->
+        <main class="us-main" id="report-content">
+
+            <!-- 章節 1：關鍵指標與圖表 (手機優先：圖表＋KPI 取代文字堆砌) -->
+            <section id="sec-overview" class="us-section" data-nav-zh="核心總覽" data-nav-en="Overview">
+                <div class="us-section-head">
+                    <div>
+                        <h2 data-lang="zh">核心指標與專案總覽</h2>
+                        <h2 data-lang="en">Executive Summary & Key Metrics</h2>
+                    </div>
+                    <p class="us-section-desc" data-lang="zh">優先以量化指標與圖表呈現重點結論，避免手機端大段純文字閱讀疲勞。</p>
+                    <p class="us-section-desc" data-lang="en">Structured KPIs and visual charts highlight key conclusions cleanly across mobile and desktop screens.</p>
+                </div>
+
+                <div class="us-kpi-grid" style="margin-bottom: 1.5rem;">
+                    <div class="us-kpi-card">
+                        <div class="us-kpi-label" data-lang="zh">專案整合度</div>
+                        <div class="us-kpi-label" data-lang="en">Integration Scope</div>
+                        <div class="us-kpi-value">End-to-Cloud</div>
+                        <div class="us-kpi-note" data-lang="zh">硬體 + TCU + 雲端平台</div>
+                        <div class="us-kpi-note" data-lang="en">HW + TCU + Cloud App</div>
+                    </div>
+                    <div class="us-kpi-card blue">
+                        <div class="us-kpi-label" data-lang="zh">預期量產交期</div>
+                        <div class="us-kpi-label" data-lang="en">Target Lead Time</div>
+                        <div class="us-kpi-value">12 Weeks</div>
+                        <div class="us-kpi-note" data-lang="zh">EVT 至試產驗證</div>
+                        <div class="us-kpi-note" data-lang="en">EVT to Pilot Run</div>
+                    </div>
+                    <div class="us-kpi-card">
+                        <div class="us-kpi-label" data-lang="zh">預估成本優化</div>
+                        <div class="us-kpi-label" data-lang="en">Cost Optimization</div>
+                        <div class="us-kpi-value">-14.5%</div>
+                        <div class="us-kpi-note" data-lang="zh">相較既有外包架構</div>
+                        <div class="us-kpi-note" data-lang="en">vs. Legacy Baseline</div>
+                    </div>
+                    <div class="us-kpi-card orange">
+                        <div class="us-kpi-label" data-lang="zh">待決議事項</div>
+                        <div class="us-kpi-label" data-lang="en">Open Actions</div>
+                        <div class="us-kpi-value">3 Items</div>
+                        <div class="us-kpi-note" data-lang="zh">詳見下方行動計畫</div>
+                        <div class="us-kpi-note" data-lang="en">See Action Matrix below</div>
+                    </div>
+                </div>
+
+                <div class="us-grid cols-2">
+                    <div class="us-card">
+                        <div class="us-card-head">
+                            <span class="us-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </span>
+                            <h3 class="us-card-title" data-lang="zh">各階段成本與資源佔比</h3>
+                            <h3 class="us-card-title" data-lang="en">Cost & Resource Allocation</h3>
+                        </div>
+                        <div class="us-chart-box">
+                            <canvas id="us-sample-chart"
+                                data-md-summary-zh="圖表數據 — 硬體開發與製造: 45% | TCU/通訊模組: 25% | 雲端與App開發: 20% | 整車系統驗證: 10%"
+                                data-md-summary-en="Chart Data — Hardware OEM/ODM: 45% | TCU & Connectivity: 25% | Cloud & App: 20% | Vehicle Integration: 10%"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="us-card">
+                        <div class="us-card-head">
+                            <span class="us-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </span>
+                            <h3 class="us-card-title" data-lang="zh">核心協作模式定位</h3>
+                            <h3 class="us-card-title" data-lang="en">Collaboration Architecture</h3>
+                        </div>
+                        <div class="us-callout">
+                            <span data-lang="zh"><strong>關鍵決策：</strong>採取模組化分工，天唯負責車載連網規格與雲端平台，Foxlink 負責機構/PCBA 量產與全球交付。</span>
+                            <span data-lang="en"><strong>Key Alignment:</strong> Modular division—Uniquesky leads telematics & cloud platform specs while Foxlink drives PCBA/mechanical manufacturing and global delivery.</span>
+                        </div>
+                        <ul style="margin: 0.75rem 0 0; padding-left: 1.2rem; color: var(--us-text-muted); font-size: 0.9rem;">
+                            <li data-lang="zh"><strong>硬體製造：</strong>SMT/組裝直通良率目標 ≥ 99.2%</li>
+                            <li data-lang="en"><strong>Hardware Mfg:</strong> Target SMT/assembly FPY ≥ 99.2%</li>
+                            <li data-lang="zh"><strong>雲端串接：</strong>支援標準 MQTT / HTTPS OTA 韌體更新</li>
+                            <li data-lang="en"><strong>Cloud Link:</strong> Standard MQTT / HTTPS OTA firmware upgrades</li>
+                            <li data-lang="zh"><strong>系統整合：</strong>涵蓋智慧儀表板、BMS 電池與行車紀錄單元</li>
+                            <li data-lang="en"><strong>System Integration:</strong> Smart dashboard, BMS, and dashcam units</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 章節 2：官網同款三欄協作模組卡片 -->
+            <section id="sec-models" class="us-section" data-nav-zh="合作模式" data-nav-en="Models">
+                <div class="us-section-head">
+                    <div>
+                        <h2 data-lang="zh">三大協作維度</h2>
+                        <h2 data-lang="en">Three Collaboration Models</h2>
+                    </div>
+                    <p class="us-section-desc" data-lang="zh">依專案需求可單獨啟動，或串接為完整的端到雲一站式解決方案。</p>
+                    <p class="us-section-desc" data-lang="en">Engage in a single module or combine all three into a unified end-to-cloud program.</p>
+                </div>
+
+                <div class="us-grid cols-3">
+                    <article class="us-card">
+                        <div class="us-card-head">
+                            <span class="us-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg>
+                            </span>
+                            <h3 class="us-card-title" data-lang="zh">OEM / ODM 研發與製造</h3>
+                            <h3 class="us-card-title" data-lang="en">OEM / ODM Development to Manufacturing</h3>
+                        </div>
+                        <p data-lang="zh">從電路設計、DFM 可製造性評估到試產量產，確保車規級耐候與可靠性標準。</p>
+                        <p data-lang="en">From schematic engineering and DFM review to pilot and mass production under automotive reliability standards.</p>
+                    </article>
+
+                    <article class="us-card">
+                        <div class="us-card-head">
+                            <span class="us-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                            </span>
+                            <h3 class="us-card-title" data-lang="zh">服務平台：雲端 / App 開發</h3>
+                            <h3 class="us-card-title" data-lang="en">Service Platforms: Cloud / App Development</h3>
+                        </div>
+                        <p data-lang="zh">提供即時車隊監控、遠端診斷、使用者 App 介面與數據分析儀表板整合。</p>
+                        <p data-lang="en">Real-time fleet telemetry, remote diagnostics, rider mobile apps, and operational analytics dashboards.</p>
+                    </article>
+
+                    <article class="us-card">
+                        <div class="us-card-head">
+                            <span class="us-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                            </span>
+                            <h3 class="us-card-title" data-lang="zh">車廠夥伴 / 整車系統整合</h3>
+                            <h3 class="us-card-title" data-lang="en">Vehicle-Maker Partnership / System Integration</h3>
+                        </div>
+                        <p data-lang="zh">與整車廠協調 CAN-Bus 協定、線束定義及產線終端測試 (EOL) 流程。</p>
+                        <p data-lang="en">Aligning CAN-Bus protocols, harness definitions, and end-of-line (EOL) factory testing with OEMs.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 章節 3：手機優先折疊深度細節 (預設收合長內容，避免手機滑動疲勞) -->
+            <section id="sec-details" class="us-section" data-nav-zh="技術與細節" data-nav-en="Deep Dive">
+                <div class="us-section-head">
+                    <div>
+                        <h2 data-lang="zh">技術規格與風險審查（折疊明細）</h2>
+                        <h2 data-lang="en">Technical Specs & Risk Review (Collapsible)</h2>
+                    </div>
+                    <p class="us-section-desc" data-lang="zh">長篇技術規格、接口定義與細節說明收合於下方折疊面板，點擊即可展開；匯出 PDF 或 MD 時將自動完整包含。</p>
+                    <p class="us-section-desc" data-lang="en">Detailed specs are grouped into collapsible panels for clean mobile reading; all items are automatically included in PDF/MD exports.</p>
+                </div>
+
+                <div class="us-accordion-toolbar no-print no-export">
+                    <button type="button" id="toggle-all-details" class="us-action-btn" data-expanded="false">
+                        <span class="label-expand" data-lang="zh">全部展開</span>
+                        <span class="label-expand" data-lang="en">Expand All</span>
+                        <span class="label-collapse" data-lang="zh" style="display:none;">全部收合</span>
+                        <span class="label-collapse" data-lang="en" style="display:none;">Collapse All</span>
+                    </button>
+                </div>
+
+                <div class="us-accordion" id="main-accordion">
+                    <details open>
+                        <summary>
+                            <span data-lang="zh">1. 車載控制單元 (TCU) 與通訊介面規範</span>
+                            <span data-lang="en">1. Telematics Control Unit (TCU) & Interface Specs</span>
+                            <span class="us-tag" data-lang="zh">核心必讀</span>
+                            <span class="us-tag" data-lang="en">Core</span>
+                        </summary>
+                        <div class="us-details-body">
+                            <p data-lang="zh">支援 4G LTE Cat.1 / GNSS 雙頻定位與低功耗休眠喚醒（靜態電流 &lt; 2mA），預留雙路 CAN-FD 與藍牙 BLE 5.2 無線鑰匙擴充。</p>
+                            <p data-lang="en">Supports 4G LTE Cat.1, dual-band GNSS positioning, ultra-low sleep current (&lt; 2mA), dual CAN-FD channels, and BLE 5.2 smart key support.</p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            <span data-lang="zh">2. DFM 與車規耐候測試計畫（IP67 / 震動 / 溫衝）</span>
+                            <span data-lang="en">2. DFM & Automotive Reliability Test Plan</span>
+                            <span class="us-tag" data-lang="zh">點擊展開</span>
+                            <span class="us-tag" data-lang="en">Details</span>
+                        </summary>
+                        <div class="us-details-body">
+                            <p data-lang="zh">外殼採用超音波焊接搭配透氣防塵閥（IP67），運作溫度範圍 -30°C ~ +85°C，並於 EVT 階段完成 100G 衝擊與隨機震動驗證。</p>
+                            <p data-lang="en">Ultrasonic-welded IP67 enclosure with pressure-relief vent, -30°C to +85°C operating range, and 100G shock/vibration validation at EVT.</p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            <span data-lang="zh">3. 供應鏈備料風險與替代料策略</span>
+                            <span data-lang="en">3. Supply Chain Lead-Time Risks & Second Sources</span>
+                            <span class="us-tag" data-lang="zh">點擊展開</span>
+                            <span class="us-tag" data-lang="en">Risk</span>
+                        </summary>
+                        <div class="us-details-body">
+                            <p data-lang="zh">針對主控 MCU 與通訊模組已建立雙供應商 AVL 認證名單，提前鎖定 16 週安全庫存窗口，避免長交期料件衝擊量產節奏。</p>
+                            <p data-lang="en">Dual-source AVL qualified for primary MCU and LTE module with a 16-week buffer stock strategy to prevent lead-time bottlenecks.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- 章節 4：行動計畫與責任矩陣 (響應式表格) -->
+            <section id="sec-actions" class="us-section" data-nav-zh="行動計畫" data-nav-en="Action Plan">
+                <div class="us-section-head">
+                    <div>
+                        <h2 data-lang="zh">下一步行動計畫</h2>
+                        <h2 data-lang="en">Next-Step Action Matrix</h2>
+                    </div>
+                </div>
+
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Action Items Table">
+                    <table class="us-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>
+                                    <span data-lang="zh">行動項目</span>
+                                    <span data-lang="en">Action Item</span>
+                                </th>
+                                <th>
+                                    <span data-lang="zh">負責團隊</span>
+                                    <span data-lang="en">Owner</span>
+                                </th>
+                                <th>
+                                    <span data-lang="zh">目標日期</span>
+                                    <span data-lang="en">Target Date</span>
+                                </th>
+                                <th>
+                                    <span data-lang="zh">狀態</span>
+                                    <span data-lang="en">Status</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>01</strong></td>
+                                <td>
+                                    <span data-lang="zh">完成 TCU 原理圖聯合審查與 BOM 核價</span>
+                                    <span data-lang="en">Joint TCU schematic review & BOM cost sign-off</span>
+                                </td>
+                                <td>Uniquesky HW / Foxlink</td>
+                                <td>2026-12-22</td>
+                                <td>
+                                    <span class="us-badge info" data-lang="zh">進行中</span>
+                                    <span class="us-badge info" data-lang="en">In Progress</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>02</strong></td>
+                                <td>
+                                    <span data-lang="zh">確認 CAN-Bus 訊號矩陣與雲端 API 文件</span>
+                                    <span data-lang="en">Finalize CAN-Bus matrix & Cloud API spec</span>
+                                </td>
+                                <td>Uniquesky Cloud Team</td>
+                                <td>2026-12-28</td>
+                                <td>
+                                    <span class="us-badge warn" data-lang="zh">待確認</span>
+                                    <span class="us-badge warn" data-lang="en">Pending</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>03</strong></td>
+                                <td>
+                                    <span data-lang="zh">啟動 EVT 樣機打樣與產線治具評估</span>
+                                    <span data-lang="en">Kick off EVT prototype build & test fixture planning</span>
+                                </td>
+                                <td>Foxlink NPI Team</td>
+                                <td>2027-01-10</td>
+                                <td>
+                                    <span class="us-badge ok" data-lang="zh">已排程</span>
+                                    <span class="us-badge ok" data-lang="en">Scheduled</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="us-footer no-print">
+        <div class="us-footer-inner">
+            <div>
+                <strong data-lang="zh">Uniquesky 天唯科技 × Foxlink 協作報告系統</strong>
+                <strong data-lang="en">Uniquesky × Foxlink Collaborative Reporting</strong>
+            </div>
+            <div>
+                <span data-lang="zh">機密等級：僅供合作雙方內部審閱</span>
+                <span data-lang="en">Confidential: For Partner Internal Review Only</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         核心共用腳本：
+         1. 客戶端語言自動偵測 + 手動切換
+         2. 動態章節導航自動生成
+         3. 通用跨場景 DOM-to-Markdown 萃取下載引擎
+         4. 列印 PDF 前自動展開所有折疊面板
+         ===================================================================== -->
+    <script>
+        (function () {
+            const STORAGE_KEY = 'us_report_lang';
+
+            function detectInitialLang() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved === 'zh' || saved === 'en') return saved;
+                } catch (_) {}
+                const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                return navLang.startsWith('zh') ? 'zh' : 'en';
+            }
+
+            let activeLang = detectInitialLang();
+
+            function applyLanguage(lang, persist = false) {
+                activeLang = lang === 'zh' ? 'zh' : 'en';
+                document.documentElement.setAttribute('data-active-lang', activeLang);
+                document.documentElement.setAttribute('lang', activeLang === 'zh' ? 'zh-Hant' : 'en');
+
+                if (persist) {
+                    try { localStorage.setItem(STORAGE_KEY, activeLang); } catch (_) {}
+                }
+
+                // 同步 <title>
+                const titleEl = document.querySelector(`head title[data-lang="${activeLang}"]`);
+                if (titleEl) document.title = titleEl.textContent.trim();
+
+                // 同步全部展開/收合按鈕文字
+                syncToggleAllButton();
+
+                // 通知業務圖表進行雙語重繪
+                if (typeof window.onUniqueskyLangChange === 'function') {
+                    window.onUniqueskyLangChange(activeLang);
+                }
+            }
+
+            // 自動掃描 <section data-nav-zh / data-nav-en> 生成桌面與手機導航
+            function buildNavigation() {
+                const desktopNav = document.getElementById('us-desktop-nav');
+                const mobileNav = document.getElementById('us-mobile-nav');
+                if (!desktopNav || !mobileNav) return;
+
+                const sections = document.querySelectorAll('section[id][data-nav-zh], section[id][data-nav-en]');
+                desktopNav.innerHTML = '';
+                mobileNav.innerHTML = '';
+
+                sections.forEach(sec => {
+                    const id = sec.id;
+                    const zhText = sec.getAttribute('data-nav-zh') || sec.getAttribute('data-nav-en') || id;
+                    const enText = sec.getAttribute('data-nav-en') || zhText;
+
+                    const createLink = () => {
+                        const a = document.createElement('a');
+                        a.href = `#${id}`;
+                        a.innerHTML = `<span data-lang="zh">${zhText}</span><span data-lang="en">${enText}</span>`;
+                        return a;
+                    };
+
+                    desktopNav.appendChild(createLink());
+                    mobileNav.appendChild(createLink());
+                });
+            }
+
+            // 全部展開/收合控制
+            function syncToggleAllButton() {
+                const btn = document.getElementById('toggle-all-details');
+                if (!btn) return;
+                const detailsList = document.querySelectorAll('.us-accordion details');
+                const allOpen = detailsList.length > 0 && Array.from(detailsList).every(d => d.open);
+                btn.setAttribute('data-expanded', String(allOpen));
+                btn.querySelectorAll('.label-expand').forEach(el => {
+                    el.style.display = allOpen ? 'none' : '';
+                });
+                btn.querySelectorAll('.label-collapse').forEach(el => {
+                    el.style.display = allOpen ? '' : 'none';
+                });
+            }
+
+            // =================================================================
+            // 通用跨場景 DOM-to-Markdown 萃取引擎
+            // 只萃取當前語言可見節點 + 展開狀態與隱藏折疊面板皆完整匯出
+            // =================================================================
+            let mdTargetLang = null;
+
+            function currentMdLang() {
+                return mdTargetLang || activeLang;
+            }
+
+            function isNodeVisibleForLang(el) {
+                if (!el || el.nodeType !== 1) return true;
+                if (el.classList.contains('no-export')) return false;
+                const langAttr = el.getAttribute('data-lang');
+                if (langAttr && langAttr !== currentMdLang()) return false;
+                return true;
+            }
+
+            function inlineToMd(node) {
+                if (!node) return '';
+                if (node.nodeType === 3) {
+                    return node.textContent.replace(/\s+/g, ' ');
+                }
+                if (node.nodeType !== 1 || !isNodeVisibleForLang(node)) return '';
+
+                const tag = node.tagName.toLowerCase();
+                if (tag === 'br') return '  \n';
+                if (tag === 'svg' || tag === 'style' || tag === 'script') return '';
+
+                let inner = Array.from(node.childNodes).map(inlineToMd).join('');
+                if (tag === 'strong' || tag === 'b') {
+                    const t = inner.trim();
+                    return t ? `**${t}**` : '';
+                }
+                if (tag === 'em' || tag === 'i') {
+                    const t = inner.trim();
+                    return t ? `*${t}*` : '';
+                }
+                if (tag === 'code') {
+                    const t = inner.trim();
+                    return t ? `\`${t}\`` : '';
+                }
+                if (tag === 'a') {
+                    const t = inner.trim();
+                    const href = node.getAttribute('href') || '';
+                    return href && !href.startsWith('#') ? `[${t}](${href})` : t;
+                }
+                return inner;
+            }
+
+            function tableToMd(tableEl) {
+                const rows = Array.from(tableEl.querySelectorAll('tr')).filter(isNodeVisibleForLang);
+                if (!rows.length) return '';
+
+                const matrix = rows.map(tr =>
+                    Array.from(tr.children)
+                        .filter(cell => (cell.tagName === 'TH' || cell.tagName === 'TD') && isNodeVisibleForLang(cell))
+                        .map(cell => inlineToMd(cell).trim().replace(/\|/g, '\\|').replace(/\n+/g, ' '))
+                ).filter(r => r.length > 0);
+
+                if (!matrix.length) return '';
+                const colCount = Math.max(...matrix.map(r => r.length));
+                const normalizeRow = r => `| ${Array.from({ length: colCount }, (_, i) => r[i] || '').join(' | ')} |`;
+
+                const lines = [
+                    normalizeRow(matrix[0]),
+                    `| ${Array(colCount).fill('---').join(' | ')} |`,
+                    ...matrix.slice(1).map(normalizeRow)
+                ];
+                return lines.join('\n') + '\n\n';
+            }
+
+            function listToMd(listEl, ordered = false, depth = 0) {
+                let out = '';
+                let index = 1;
+                const indent = '  '.repeat(depth);
+                Array.from(listEl.children).forEach(li => {
+                    if (li.tagName.toLowerCase() !== 'li' || !isNodeVisibleForLang(li)) return;
+                    const prefix = ordered ? `${index++}. ` : '- ';
+                    let textParts = [];
+                    let subLists = '';
+                    Array.from(li.childNodes).forEach(child => {
+                        if (child.nodeType === 1 && (child.tagName === 'UL' || child.tagName === 'OL')) {
+                            subLists += listToMd(child, child.tagName === 'OL', depth + 1);
+                        } else {
+                            textParts.push(inlineToMd(child));
+                        }
+                    });
+                    const line = textParts.join('').replace(/\s+/g, ' ').trim();
+                    if (line) out += `${indent}${prefix}${line}\n`;
+                    if (subLists) out += subLists;
+                });
+                return out + (depth === 0 ? '\n' : '');
+            }
+
+            function blockToMd(node) {
+                if (!node || node.nodeType !== 1 || !isNodeVisibleForLang(node)) return '';
+                const tag = node.tagName.toLowerCase();
+
+                if (tag === 'script' || tag === 'style' || tag === 'svg' || tag === 'button' || tag === 'nav') return '';
+
+                if (tag === 'h1') return `# ${inlineToMd(node).trim()}\n\n`;
+                if (tag === 'h2') return `## ${inlineToMd(node).trim()}\n\n`;
+                if (tag === 'h3') return `### ${inlineToMd(node).trim()}\n\n`;
+                if (tag === 'h4') return `#### ${inlineToMd(node).trim()}\n\n`;
+
+                if (tag === 'p') {
+                    const t = inlineToMd(node).replace(/\s+/g, ' ').trim();
+                    return t ? `${t}\n\n` : '';
+                }
+
+                if (tag === 'ul') return listToMd(node, false, 0);
+                if (tag === 'ol') return listToMd(node, true, 0);
+                if (tag === 'table') return tableToMd(node);
+
+                if (tag === 'canvas') {
+                    const summary = node.getAttribute(`data-md-summary-${currentMdLang()}`)
+                        || node.getAttribute('data-md-summary')
+                        || node.getAttribute('aria-label');
+                    return summary ? `> **[Chart]** ${summary}\n\n` : '';
+                }
+
+                if (node.classList.contains('us-kpi-card')) {
+                    const label = inlineToMd(node.querySelector('.us-kpi-label')).trim();
+                    const val = inlineToMd(node.querySelector('.us-kpi-value')).trim();
+                    const note = inlineToMd(node.querySelector('.us-kpi-note')).trim();
+                    return `- **${label}**: \`${val}\`${note ? ` (${note})` : ''}\n`;
+                }
+
+                if (node.classList.contains('us-callout') || tag === 'blockquote') {
+                    const t = inlineToMd(node).replace(/\s+/g, ' ').trim();
+                    return t ? `> ${t}\n\n` : '';
+                }
+
+                if (tag === 'details') {
+                    const summaryEl = node.querySelector(':scope > summary');
+                    const summaryText = summaryEl ? inlineToMd(summaryEl).replace(/\s+/g, ' ').trim() : '';
+                    let bodyMd = '';
+                    Array.from(node.children).forEach(ch => {
+                        if (ch !== summaryEl) bodyMd += blockToMd(ch);
+                    });
+                    return (summaryText ? `### ▸ ${summaryText}\n\n` : '') + bodyMd;
+                }
+
+                if (node.classList.contains('us-meta-strip')) {
+                    const items = Array.from(node.querySelectorAll('.us-meta-item'))
+                        .filter(isNodeVisibleForLang)
+                        .map(el => `- ${inlineToMd(el).replace(/\s+/g, ' ').trim()}`)
+                        .filter(s => s.length > 2);
+                    return items.length ? items.join('\n') + '\n\n---\n\n' : '';
+                }
+
+                if (node.classList.contains('us-kpi-grid')) {
+                    const kpis = Array.from(node.children).map(blockToMd).join('');
+                    return kpis ? `${kpis}\n` : '';
+                }
+
+                // 預設容器遞迴處理（兼容純文字/行內節點混排）
+                const BLOCK_TAGS = new Set(['div', 'section', 'article', 'main', 'header', 'footer', 'h1', 'h2', 'h3', 'h4', 'p', 'ul', 'ol', 'table', 'details', 'blockquote', 'canvas']);
+                let result = '';
+                let inlineBuf = '';
+                const flushInline = () => {
+                    const cleaned = inlineBuf.replace(/\s+/g, ' ').trim();
+                    if (cleaned) result += `${cleaned}\n\n`;
+                    inlineBuf = '';
+                };
+
+                Array.from(node.childNodes).forEach(child => {
+                    if (child.nodeType === 3) {
+                        inlineBuf += child.textContent;
+                    } else if (child.nodeType === 1) {
+                        if (!isNodeVisibleForLang(child)) return;
+                        const cTag = child.tagName.toLowerCase();
+                        const isBlock = BLOCK_TAGS.has(cTag)
+                            || child.classList.contains('us-kpi-card')
+                            || child.classList.contains('us-kpi-grid')
+                            || child.classList.contains('us-callout')
+                            || child.classList.contains('us-meta-strip');
+                        if (isBlock) {
+                            flushInline();
+                            result += blockToMd(child);
+                        } else {
+                            inlineBuf += inlineToMd(child);
+                        }
+                    }
+                });
+                flushInline();
+                return result;
+            }
+
+            window.extractUniqueskyReportMd = function (forceLang) {
+                const root = document.getElementById('report-root');
+                if (!root) return '';
+                mdTargetLang = forceLang || null;
+                try {
+                    return blockToMd(root).replace(/\n{3,}/g, '\n\n').trim() + '\n';
+                } finally {
+                    mdTargetLang = null;
+                }
+            };
+
+            function exportMarkdown() {
+                let md = window.extractUniqueskyReportMd(activeLang);
+                if (!md) return;
+
+                const h1 = Array.from(document.querySelectorAll('h1')).find(isNodeVisibleForLang);
+                const rawTitle = (h1 ? h1.textContent : document.title || 'Uniquesky_Report').trim();
+                const safeName = rawTitle.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').slice(0, 60);
+                const dateStr = new Date().toISOString().slice(0, 10);
+                const filename = `${safeName}_${dateStr}_${activeLang}.md`;
+
+                const blob = new Blob(['\uFEFF' + md], { type: 'text/markdown;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // =================================================================
+            // 列印 PDF 前自動展開折疊面板，列印後恢復
+            // =================================================================
+            let closedBeforePrint = [];
+            window.addEventListener('beforeprint', () => {
+                closedBeforePrint = [];
+                document.querySelectorAll('.us-accordion details').forEach(d => {
+                    if (!d.open) {
+                        closedBeforePrint.push(d);
+                        d.open = true;
+                    }
+                });
+            });
+            window.addEventListener('afterprint', () => {
+                closedBeforePrint.forEach(d => { d.open = false; });
+                closedBeforePrint = [];
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                buildNavigation();
+                applyLanguage(activeLang, false);
+
+                document.querySelectorAll('.us-lang-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        applyLanguage(btn.getAttribute('data-set-lang'), true);
+                    });
+                });
+
+                const mdBtn = document.getElementById('export-md-btn');
+                if (mdBtn) mdBtn.addEventListener('click', exportMarkdown);
+
+                const pdfBtn = document.getElementById('export-pdf-btn');
+                if (pdfBtn) pdfBtn.addEventListener('click', () => window.print());
+
+                const toggleAllBtn = document.getElementById('toggle-all-details');
+                if (toggleAllBtn) {
+                    toggleAllBtn.addEventListener('click', () => {
+                        const expand = toggleAllBtn.getAttribute('data-expanded') !== 'true';
+                        document.querySelectorAll('.us-accordion details').forEach(d => { d.open = expand; });
+                        syncToggleAllButton();
+                    });
+                }
+
+                document.addEventListener('toggle', (e) => {
+                    if (e.target && e.target.matches('.us-accordion details')) {
+                        syncToggleAllButton();
+                    }
+                }, { capture: true });
+            });
+        })();
+    </script>
+
+    <!-- =====================================================================
+         業務圖表腳本 (示範如何對接 window.onUniqueskyLangChange 雙語同步)
+         ===================================================================== -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('us-sample-chart');
+            if (!canvas || typeof Chart === 'undefined') return;
+
+            const labelsMap = {
+                zh: ['硬體研發製造', 'TCU 通訊模組', '雲端 / App', '整車驗證'],
+                en: ['Hardware Mfg', 'TCU Module', 'Cloud / App', 'Vehicle Test']
+            };
+            const datasetLabelMap = {
+                zh: '資源投入佔比 (%)',
+                en: 'Resource Allocation (%)'
+            };
+
+            const initialLang = document.documentElement.getAttribute('data-active-lang') || 'zh';
+
+            const chart = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labelsMap[initialLang],
+                    datasets: [{
+                        label: datasetLabelMap[initialLang],
+                        data: [45, 25, 20, 10],
+                        backgroundColor: ['#003c96', '#00a896', '#005ea8', '#f97316'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, padding: 14, font: { family: "'Inter', 'Noto Sans TC', sans-serif", size: 12 } }
+                        }
+                    }
+                }
+            });
+
+            window.onUniqueskyLangChange = function (lang) {
+                chart.data.labels = labelsMap[lang] || labelsMap.en;
+                chart.data.datasets[0].label = datasetLabelMap[lang] || datasetLabelMap.en;
+                chart.update();
+            };
+        })();
+    </script>
+<!-- =====================================================================
+         浮動 AI 問答助手 (Teaforia LLM Qwen3.5 + SenseVoice 中文語音/文字問答)
+         ===================================================================== -->
+    <style>
+        .us-ai-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 90;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.72rem 1.05rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: linear-gradient(135deg, #003c96 0%, #00a896 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(3, 29, 58, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .us-ai-fab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(0, 168, 150, 0.45);
+        }
+        .us-ai-fab.hidden { display: none; }
+
+        .us-ai-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 95;
+            width: 390px;
+            height: 540px;
+            max-width: calc(100vw - 16px);
+            max-height: calc(100vh - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            box-shadow: 0 24px 48px rgba(3, 29, 58, 0.28);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: width 0.22s ease, height 0.22s ease;
+        }
+        .us-ai-panel.open { display: flex; }
+        .us-ai-panel.expanded {
+            width: min(780px, calc(100vw - 24px));
+            height: min(82vh, 760px);
+        }
+
+        @media (max-width: 640px) {
+            .us-ai-fab { right: 14px; bottom: 14px; padding: 0.65rem 0.92rem; font-size: 0.82rem; }
+            .us-ai-panel {
+                right: 8px;
+                bottom: 8px;
+                width: calc(100vw - 16px);
+                height: 64vh;
+            }
+            .us-ai-panel.expanded {
+                width: calc(100vw - 12px);
+                height: 88vh;
+                right: 6px;
+                bottom: 6px;
+            }
+        }
+
+        .us-ai-head {
+            background: linear-gradient(135deg, #061427 0%, #031d3a 100%);
+            color: #ffffff;
+            padding: 0.78rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }
+        .us-ai-title-wrap { min-width: 0; }
+        .us-ai-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .us-ai-subtitle {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            margin-top: 0.12rem;
+        }
+        .us-ai-head-btns {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+        .us-ai-icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        .us-ai-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .us-ai-status {
+            padding: 0.42rem 0.9rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .us-ai-status.online { background: #f0fdf4; color: #166534; }
+        .us-ai-status.offline { background: #fef2f2; color: #991b1b; }
+
+        .us-ai-quick {
+            padding: 0.55rem 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+        }
+        .us-ai-chip {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #031d3a;
+            border-radius: 999px;
+            padding: 0.24rem 0.62rem;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .us-ai-chip:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #005ea8;
+            color: #003c96;
+        }
+        .us-ai-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .us-ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            background: #f8fafc;
+        }
+        .us-ai-msg {
+            max-width: 88%;
+            padding: 0.62rem 0.82rem;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .us-ai-msg.user {
+            align-self: flex-end;
+            background: #003c96;
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+        .us-ai-msg.bot {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+            white-space: normal;
+        }
+        .us-ai-msg.bot p { margin: 0 0 0.45rem; }
+        .us-ai-msg.bot p:last-child { margin-bottom: 0; }
+        .us-ai-msg.bot h3, .us-ai-msg.bot h4 {
+            margin: 0.55rem 0 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #031d3a;
+        }
+        .us-ai-msg.bot h3:first-child, .us-ai-msg.bot h4:first-child { margin-top: 0; }
+        .us-ai-msg.bot ul, .us-ai-msg.bot ol {
+            margin: 0.25rem 0 0.45rem;
+            padding-left: 1.25rem;
+        }
+        .us-ai-msg.bot li { margin: 0.18rem 0; }
+        .us-ai-msg.bot strong { color: #003c96; font-weight: 700; }
+        .us-ai-msg.bot code {
+            background: #eff6ff;
+            color: #003c96;
+            padding: 0.1rem 0.32rem;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+        .us-ai-msg.bot pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.78rem;
+            margin: 0.35rem 0;
+        }
+        .us-ai-msg.bot blockquote {
+            margin: 0.35rem 0;
+            padding: 0.35rem 0.65rem;
+            border-left: 3px solid #00a896;
+            background: #f0fdfa;
+            color: #0f172a;
+            border-radius: 0 6px 6px 0;
+        }
+        .us-ai-msg.bot hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        .us-ai-msg.bot table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            margin: 0.4rem 0;
+        }
+        .us-ai-msg.bot th, .us-ai-msg.bot td {
+            border: 1px solid #cbd5e1;
+            padding: 0.28rem 0.45rem;
+            text-align: left;
+        }
+        .us-ai-msg.bot th { background: #eff6ff; color: #031d3a; font-weight: 700; }
+        .us-ai-msg.system-warn {
+            align-self: center;
+            max-width: 96%;
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .us-ai-input-bar {
+            padding: 0.65rem 0.75rem;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.45rem;
+        }
+        .us-ai-input {
+            flex: 1;
+            min-height: 38px;
+            max-height: 96px;
+            resize: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0.48rem 0.7rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: #0f172a;
+            outline: none;
+        }
+        .us-ai-input:focus { border-color: #005ea8; }
+        .us-ai-input:disabled { background: #f1f5f9; cursor: not-allowed; }
+
+        .us-ai-mic-btn, .us-ai-send-btn {
+            height: 38px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.75rem;
+            flex-shrink: 0;
+        }
+        .us-ai-mic-btn {
+            background: #eff6ff;
+            color: #003c96;
+            border: 1px solid #bfdbfe;
+        }
+        .us-ai-mic-btn.recording {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+            animation: usPulse 1.1s infinite;
+        }
+        .us-ai-send-btn {
+            background: linear-gradient(135deg, #00a896, #037f9a);
+            color: #ffffff;
+        }
+        .us-ai-mic-btn:disabled, .us-ai-send-btn:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+            animation: none;
+        }
+
+        @keyframes usPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+        }
+    </style>
+
+    <button type="button" id="us-ai-fab" class="us-ai-fab no-print no-export" aria-label="開啟報告 AI 問答助手">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>AI 問答助手</span>
+    </button>
+
+    <aside id="us-ai-panel" class="us-ai-panel no-print no-export" aria-label="天唯報告 AI 問答助手">
+        <div class="us-ai-head">
+            <div class="us-ai-title-wrap">
+                <div class="us-ai-title">
+                    <span>⚡ 天唯報告 AI 問答助手</span>
+                </div>
+                <div class="us-ai-subtitle">目前僅開放繁體中文語音／文字互動問答</div>
+            </div>
+            <div class="us-ai-head-btns">
+                <button type="button" id="us-ai-expand" class="us-ai-icon-btn" title="放大 / 還原視窗" aria-label="放大或還原視窗">⤢</button>
+                <button type="button" id="us-ai-close" class="us-ai-icon-btn" title="縮小關閉" aria-label="縮小視窗">✕</button>
+            </div>
+        </div>
+
+        <div id="us-ai-status" class="us-ai-status">⏳ 正在偵測 AI 推論服務連線狀態...</div>
+
+                <div class="us-ai-quick">
+            <button type="button" class="us-ai-chip" data-q="請用 30 秒重點總結這份報告的核心結論。">30 秒總結重點</button>
+            <button type="button" class="us-ai-chip" data-q="這份報告中最關鍵的數據與指標有哪些？">關鍵數據指標？</button>
+            <button type="button" class="us-ai-chip" data-q="後續有哪些具體行動計畫與負責人？">下一步行動計畫？</button>
+        </div>
+
+        <div id="us-ai-messages" class="us-ai-messages">
+            <div class="us-ai-msg bot">您好！我已讀取本份提案報告的完整內容。您可以直接打字或點擊右下角麥克風用中文提問（目前僅支援中文互動）。</div>
+        </div>
+
+        <div class="us-ai-input-bar">
+            <button type="button" id="us-ai-mic" class="us-ai-mic-btn" title="中文語音輸入">🎙️ 說話</button>
+            <textarea id="us-ai-input" class="us-ai-input" rows="1" placeholder="輸入中文問題，按 Enter 送出..."></textarea>
+            <button type="button" id="us-ai-send" class="us-ai-send-btn">送出</button>
+        </div>
+    </aside>
+
+    <script type="module">
+        import { TeaforiaClient } from 'https://llm.teaforia.in/lib/teaforia/client.js';
+
+        const BASE_URL = 'https://llm.teaforia.in/v1';
+        const API_KEY = 'teaforia-live-trustcv-gateway-2026';
+
+        const client = new TeaforiaClient({
+            baseUrl: BASE_URL,
+            apiKey: API_KEY
+        });
+
+        const fab = document.getElementById('us-ai-fab');
+        const panel = document.getElementById('us-ai-panel');
+        const expandBtn = document.getElementById('us-ai-expand');
+        const closeBtn = document.getElementById('us-ai-close');
+        const statusEl = document.getElementById('us-ai-status');
+        const msgBox = document.getElementById('us-ai-messages');
+        const inputEl = document.getElementById('us-ai-input');
+        const sendBtn = document.getElementById('us-ai-send');
+        const micBtn = document.getElementById('us-ai-mic');
+        const chips = document.querySelectorAll('.us-ai-chip');
+
+        let isOnline = false;
+        let isBusy = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let chatHistory = [];
+
+        function setControlsEnabled(enabled) {
+            inputEl.disabled = !enabled || isBusy;
+            sendBtn.disabled = !enabled || isBusy;
+            micBtn.disabled = !enabled || isBusy;
+            chips.forEach(c => { c.disabled = !enabled || isBusy; });
+        }
+
+        function setOfflineState(reasonText) {
+            isOnline = false;
+            statusEl.className = 'us-ai-status offline';
+            statusEl.textContent = reasonText || '🔴 AI 助手目前離線無法使用，請直接參閱報告內容或下載 MD。';
+            setControlsEnabled(false);
+        }
+
+        function setOnlineState() {
+            isOnline = true;
+            statusEl.className = 'us-ai-status online';
+            statusEl.textContent = '🟢 AI 助手在線就緒（Qwen3.5 + SenseVoice 中文問答）';
+            setControlsEnabled(true);
+        }
+
+        async function checkServiceHealth() {
+            if (!navigator.onLine) {
+                setOfflineState('🔴 您的網路目前離線，AI 助手無法使用。');
+                return false;
+            }
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 4500);
+            try {
+                const res = await fetch(`${BASE_URL}/models`, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${API_KEY}` },
+                    signal: ctrl.signal
+                });
+                clearTimeout(timer);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                setOnlineState();
+                return true;
+            } catch (_) {
+                clearTimeout(timer);
+                setOfflineState('🔴 AI 推論主機目前離線或無法連線，問答功能暫時無法使用。');
+                return false;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatInlineMd(escapedText) {
+            return escapedText
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+        }
+
+        function renderSafeMarkdown(md) {
+            const safe = escapeHtml(md || '').replace(/\r\n/g, '\n');
+            const lines = safe.split('\n');
+            const out = [];
+            let inCode = false;
+            let codeBuf = [];
+            let listType = null;
+
+            const closeList = () => {
+                if (listType) {
+                    out.push(`</${listType}>`);
+                    listType = null;
+                }
+            };
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                if (trimmed.startsWith('```')) {
+                    closeList();
+                    if (!inCode) {
+                        inCode = true;
+                        codeBuf = [];
+                    } else {
+                        out.push(`<pre><code>${codeBuf.join('\n')}</code></pre>`);
+                        inCode = false;
+                    }
+                    continue;
+                }
+                if (inCode) {
+                    codeBuf.push(line);
+                    continue;
+                }
+
+                if (!trimmed) {
+                    closeList();
+                    continue;
+                }
+
+                if (/^---+$/.test(trimmed)) {
+                    closeList();
+                    out.push('<hr>');
+                    continue;
+                }
+
+                const hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
+                if (hMatch) {
+                    closeList();
+                    const tag = hMatch[1].length <= 2 ? 'h3' : 'h4';
+                    out.push(`<${tag}>${formatInlineMd(hMatch[2])}</${tag}>`);
+                    continue;
+                }
+
+                if (trimmed.startsWith('&gt; ')) {
+                    closeList();
+                    out.push(`<blockquote>${formatInlineMd(trimmed.slice(5))}</blockquote>`);
+                    continue;
+                }
+
+                // Markdown Table
+                if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1].trim())) {
+                    closeList();
+                    const parseRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => formatInlineMd(c.trim()));
+                    const headers = parseRow(line);
+                    i += 1; // skip separator
+                    let tbl = '<table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
+                    while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) {
+                        i += 1;
+                        const cells = parseRow(lines[i]);
+                        tbl += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+                    }
+                    tbl += '</tbody></table>';
+                    out.push(tbl);
+                    continue;
+                }
+
+                const ulMatch = line.match(/^\s*[-*•]\s+(.*)$/);
+                if (ulMatch) {
+                    if (listType !== 'ul') {
+                        closeList();
+                        listType = 'ul';
+                        out.push('<ul>');
+                    }
+                    out.push(`<li>${formatInlineMd(ulMatch[1])}</li>`);
+                    continue;
+                }
+
+                const olMatch = line.match(/^\s*\d+\.\s+(.*)$/);
+                if (olMatch) {
+                    if (listType !== 'ol') {
+                        closeList();
+                        listType = 'ol';
+                        out.push('<ol>');
+                    }
+                    out.push(`<li>${formatInlineMd(olMatch[1])}</li>`);
+                    continue;
+                }
+
+                closeList();
+                out.push(`<p>${formatInlineMd(trimmed)}</p>`);
+            }
+
+            if (inCode) out.push(`<pre><code>${codeBuf.join('\n')}</code></pre>`);
+            closeList();
+            return out.join('');
+        }
+
+        function appendMsg(role, text) {
+            const div = document.createElement('div');
+            div.className = `us-ai-msg ${role}`;
+            if (role === 'bot') div.innerHTML = renderSafeMarkdown(text);
+            else div.textContent = text;
+            msgBox.appendChild(div);
+            msgBox.scrollTop = msgBox.scrollHeight;
+            return div;
+        }
+
+        async function askQuestion(questionText) {
+            const q = (questionText || '').trim();
+            if (!q || isBusy) return;
+            if (!isOnline) {
+                const ok = await checkServiceHealth();
+                if (!ok) {
+                    appendMsg('system-warn', '⚠️ AI 助手目前離線無法使用，請確認推論服務在線後再試。');
+                    return;
+                }
+            }
+
+            isBusy = true;
+            setControlsEnabled(true);
+            appendMsg('user', q);
+            inputEl.value = '';
+
+            const reportMd = typeof window.extractUniqueskyReportMd === 'function'
+                ? window.extractUniqueskyReportMd('zh')
+                : document.getElementById('report-root')?.innerText || '';
+
+            const systemPrompt = [
+                '你是「Uniquesky 天唯科技」報告的專屬繁體中文 AI 問答助手。',
+                '請嚴格依據下方提供的《報告 Markdown 全文》回答使用者的問題，回答需簡潔、精準、條理分明。',
+                '若報告中沒有提到該資訊，請誠實回答「報告中未載明此細節」，嚴禁自行猜測或編造數據。',
+                '---',
+                reportMd
+            ].join('\n');
+
+            const messages = [
+                { role: 'system', content: systemPrompt },
+                ...chatHistory.slice(-6),
+                { role: 'user', content: q }
+            ];
+
+            const botBubble = appendMsg('bot', '思考中...');
+            let fullAnswer = '';
+
+            try {
+                await client.stream(messages, {
+                    model: 'qwen3.5-9b',
+                    temperature: 0.4,
+                    onChunk: (chunk) => {
+                        fullAnswer += chunk;
+                        botBubble.innerHTML = renderSafeMarkdown(fullAnswer);
+                        msgBox.scrollTop = msgBox.scrollHeight;
+                    }
+                });
+                if (!fullAnswer.trim()) {
+                    botBubble.innerHTML = '<p>（未收到回覆內容，請再試一次）</p>';
+                } else {
+                    botBubble.innerHTML = renderSafeMarkdown(fullAnswer);
+                    chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: fullAnswer });
+                }
+            } catch (err) {
+                botBubble.remove();
+                setOfflineState('🔴 連線中斷：AI 服務暫時離線無法使用。');
+                appendMsg('system-warn', '⚠️ 推論服務連線異常，目前無法回答，請稍後再試或直接下載 MD 檢視。');
+            } finally {
+                isBusy = false;
+                setControlsEnabled(isOnline);
+            }
+        }
+
+        async function toggleVoiceInput() {
+            if (!isOnline || isBusy) return;
+
+            if (isRecording && mediaRecorder) {
+                mediaRecorder.stop();
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                appendMsg('system-warn', '⚠️ 目前瀏覽器環境不支援麥克風錄音（請使用 HTTPS 連線並允許麥克風權限）。');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                    micBtn.textContent = '🎙️ 說話';
+                    stream.getTracks().forEach(t => t.stop());
+
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    if (blob.size < 500) return;
+
+                    micBtn.disabled = true;
+                    micBtn.textContent = '辨識中...';
+                    try {
+                        const fd = new FormData();
+                        fd.append('file', blob, 'voice_query.webm');
+                        fd.append('model', 'sensevoice');
+
+                        const res = await fetch(`${BASE_URL}/audio/transcriptions`, {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${API_KEY}` },
+                            body: fd
+                        });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const data = await res.json();
+                        const text = (data.text || '').trim();
+                        if (text) {
+                            await askQuestion(text);
+                        } else {
+                            appendMsg('system-warn', '⚠️ 未辨識到語音文字，請靠近麥克風再說一次。');
+                        }
+                    } catch (_) {
+                        setOfflineState('🔴 語音轉寫服務離線或無法連線，目前無法使用。');
+                        appendMsg('system-warn', '⚠️ 語音辨識失敗，請確認 AI 服務在線或改用文字輸入。');
+                    } finally {
+                        micBtn.textContent = '🎙️ 說話';
+                        micBtn.disabled = !isOnline || isBusy;
+                    }
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                micBtn.classList.add('recording');
+                micBtn.textContent = '⏹️ 停止';
+            } catch (_) {
+                appendMsg('system-warn', '⚠️ 無法開啟麥克風，請檢查瀏覽器權限設定。');
+            }
+        }
+
+        fab.addEventListener('click', () => {
+            fab.classList.add('hidden');
+            panel.classList.add('open');
+            checkServiceHealth();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            panel.classList.remove('open');
+            fab.classList.remove('hidden');
+        });
+
+        expandBtn.addEventListener('click', () => {
+            const expanded = panel.classList.toggle('expanded');
+            expandBtn.textContent = expanded ? '⤡' : '⤢';
+        });
+
+        sendBtn.addEventListener('click', () => askQuestion(inputEl.value));
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                askQuestion(inputEl.value);
+            }
+        });
+        micBtn.addEventListener('click', toggleVoiceInput);
+        chips.forEach(c => {
+            c.addEventListener('click', () => askQuestion(c.getAttribute('data-q')));
+        });
+
+        window.addEventListener('online', () => { if (panel.classList.contains('open')) checkServiceHealth(); });
+        window.addEventListener('offline', () => setOfflineState('🔴 您的網路已離線，AI 助手無法使用。'));
+    </script>
+</body>
+</html>
