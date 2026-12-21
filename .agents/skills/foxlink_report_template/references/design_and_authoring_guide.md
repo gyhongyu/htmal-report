@@ -16,3 +16,10 @@
   - `lang === 'zh'` → `sensevoice`
   - `lang === 'en'` → `whisper-1`
 - 每次呼叫 `window.updateLanguage(lang)` 時，自動同步切換 AI 助手介面文字、快捷問題 Chips、placeholder 與 `systemPrompt`。
+
+## 4. 亮／暗雙模式 Foxlink 官方 Logo 規範
+- **暗模式 (`data-theme="dark"`)**：使用白字版 Logo（`.fx-logo-dark`）：
+  - `https://www.foxlink.com/web/wp-content/uploads/2017/02/wlogo_foxlink_b.png`
+- **亮模式 (`data-theme="light"`)**：**嚴禁**使用白字版 `wlogo_foxlink_b.png`（白底會完全隱形），須使用高解析深藍版 Logo（`.fx-logo-light`，已託管於 R2）：
+  - `https://pic.teaforia.in/sites/foxlink/202612/media_1797870523820_c2e6e7f6_418bd0d3.png`
+- 待 [Issue #31](https://github.com/gyhongyu/antigravity-config-sync/issues/31)（`r2_embedder` `_meta/sites.json` 分類白名單與 `--name` 規範）修復後，再將亮／暗兩版 Logo 統一搬遷至 `sites/WEB_FOXLINK/` 並更新此處 URL。
