@@ -95,8 +95,9 @@
         }
 
         .us-brand img {
-            height: 30px;
+            height: 44px;
             width: auto;
+            margin: -7px 0;
             display: block;
             object-fit: contain;
         }
@@ -104,7 +105,8 @@
         .us-brand-fallback {
             display: none;
             font-weight: 800;
-            font-size: 1.25rem;
+            font-size: 1.5rem;
+            line-height: 1;
             font-style: italic;
             letter-spacing: -0.02em;
             color: var(--us-blue-brand);
@@ -1536,9 +1538,19 @@
             box-shadow: 0 12px 28px rgba(3, 29, 58, 0.35);
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .us-ai-fab:hover {
+        .us-ai-fab:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 16px 34px rgba(0, 168, 150, 0.45);
+        }
+        .us-ai-fab.checking,
+        .us-ai-fab.offline,
+        .us-ai-fab:disabled {
+            background: #94a3b8;
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+            cursor: not-allowed;
+            opacity: 0.78;
+            transform: none;
         }
         .us-ai-fab.hidden { display: none; }
 
@@ -1634,8 +1646,28 @@
             color: #475569;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.45rem;
         }
+        .us-ai-status-text {
+            flex: 1;
+            min-width: 0;
+        }
+        .us-ai-retry-btn {
+            border: 1px solid currentColor;
+            background: transparent;
+            color: inherit;
+            border-radius: 999px;
+            padding: 0.14rem 0.5rem;
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: none;
+        }
+        .us-ai-retry-btn:hover { background: rgba(0, 0, 0, 0.06); }
+        .us-ai-status.offline .us-ai-retry-btn { display: inline-flex; align-items: center; }
         .us-ai-status.online { background: #f0fdf4; color: #166534; }
         .us-ai-status.offline { background: #fef2f2; color: #991b1b; }
 
@@ -1828,9 +1860,9 @@
         }
     </style>
 
-    <button type="button" id="us-ai-fab" class="us-ai-fab no-print no-export" aria-label="開啟報告 AI 問答助手">
+    <button type="button" id="us-ai-fab" class="us-ai-fab checking no-print no-export" disabled aria-label="開啟報告 AI 問答助手" title="正在偵測 AI 推論服務連線狀態...">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>AI 問答助手</span>
+        <span id="us-ai-fab-label">偵測 AI 中...</span>
     </button>
 
     <aside id="us-ai-panel" class="us-ai-panel no-print no-export" aria-label="天唯報告 AI 問答助手">
@@ -1847,7 +1879,10 @@
             </div>
         </div>
 
-        <div id="us-ai-status" class="us-ai-status">⏳ 正在偵測 AI 推論服務連線狀態...</div>
+        <div id="us-ai-status" class="us-ai-status">
+            <span id="us-ai-status-text" class="us-ai-status-text">⏳ 正在偵測 AI 推論服務連線狀態...</span>
+            <button type="button" id="us-ai-retry-btn" class="us-ai-retry-btn" title="立即重新偵測連線">🔄 重試</button>
+        </div>
 
                 <div class="us-ai-quick">
             <button type="button" class="us-ai-chip" data-q="請用 30 秒重點總結這份報告的核心結論。">30 秒總結重點</button>
@@ -1878,10 +1913,13 @@
         });
 
         const fab = document.getElementById('us-ai-fab');
+        const fabLabel = document.getElementById('us-ai-fab-label');
         const panel = document.getElementById('us-ai-panel');
         const expandBtn = document.getElementById('us-ai-expand');
         const closeBtn = document.getElementById('us-ai-close');
         const statusEl = document.getElementById('us-ai-status');
+        const statusTextEl = document.getElementById('us-ai-status-text');
+        const retryBtn = document.getElementById('us-ai-retry-btn');
         const msgBox = document.getElementById('us-ai-messages');
         const inputEl = document.getElementById('us-ai-input');
         const sendBtn = document.getElementById('us-ai-send');
@@ -1890,10 +1928,53 @@
 
         let isOnline = false;
         let isBusy = false;
+        let isCheckingHealth = false;
+        let heartbeatTimer = null;
         let mediaRecorder = null;
         let audioChunks = [];
         let isRecording = false;
         let chatHistory = [];
+
+        const HEALTH_TIMEOUT_MS = 10000;
+        const HEALTH_RETRY_DELAY_MS = 1200;
+        const HEARTBEAT_ONLINE_MS = 60000;
+        const HEARTBEAT_OFFLINE_MS = 15000;
+
+        function setStatusText(text) {
+            if (statusTextEl) statusTextEl.textContent = text;
+            else statusEl.textContent = text;
+        }
+
+        function setFabState(state, label, title) {
+            fab.classList.remove('checking', 'offline');
+            if (state === 'online') {
+                fab.disabled = false;
+                fab.setAttribute('aria-disabled', 'false');
+            } else {
+                fab.classList.add(state);
+                fab.disabled = true;
+                fab.setAttribute('aria-disabled', 'true');
+            }
+            if (fabLabel && label) fabLabel.textContent = label;
+            if (title) fab.title = title;
+        }
+
+        function scheduleHeartbeat() {
+            if (heartbeatTimer) {
+                clearTimeout(heartbeatTimer);
+                heartbeatTimer = null;
+            }
+            if (document.hidden) return;
+            const interval = isOnline ? HEARTBEAT_ONLINE_MS : HEARTBEAT_OFFLINE_MS;
+            // @timer-approved: 用戶明確要求開頁即偵測且離線時背景持續心跳自動重連
+            heartbeatTimer = setTimeout(() => {
+                if (!document.hidden && !isBusy) {
+                    checkServiceHealth({ silent: true });
+                } else {
+                    scheduleHeartbeat();
+                }
+            }, interval);
+        }
 
         function setControlsEnabled(enabled) {
             inputEl.disabled = !enabled || isBusy;
@@ -1905,38 +1986,71 @@
         function setOfflineState(reasonText) {
             isOnline = false;
             statusEl.className = 'us-ai-status offline';
-            statusEl.textContent = reasonText || '🔴 AI 助手目前離線無法使用，請直接參閱報告內容或下載 MD。';
+            const msg = reasonText || '🔴 AI 助手目前離線（每 15 秒自動重連），請稍候或按重試。';
+            setStatusText(msg);
+            setFabState('offline', 'AI 助手離線中', 'AI 推論服務目前離線，背景每 15 秒自動重連中...');
             setControlsEnabled(false);
+            scheduleHeartbeat();
         }
 
         function setOnlineState() {
             isOnline = true;
             statusEl.className = 'us-ai-status online';
-            statusEl.textContent = '🟢 AI 助手在線就緒（Qwen3.5 + SenseVoice 中文問答）';
+            setStatusText('🟢 AI 助手在線就緒（Qwen3.5 + SenseVoice 中文問答）');
+            setFabState('online', 'AI 問答助手', '開啟報告 AI 問答助手');
             setControlsEnabled(true);
+            scheduleHeartbeat();
         }
 
-        async function checkServiceHealth() {
-            if (!navigator.onLine) {
-                setOfflineState('🔴 您的網路目前離線，AI 助手無法使用。');
-                return false;
-            }
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 4500);
+        async function fetchModelsOnce(timeoutMs) {
+            const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+                ? AbortSignal.timeout(timeoutMs)
+                : undefined;
             try {
                 const res = await fetch(`${BASE_URL}/models`, {
                     method: 'GET',
                     headers: { 'Authorization': `Bearer ${API_KEY}` },
-                    signal: ctrl.signal
+                    signal
                 });
-                clearTimeout(timer);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                setOnlineState();
-                return true;
-            } catch (_) {
-                clearTimeout(timer);
-                setOfflineState('🔴 AI 推論主機目前離線或無法連線，問答功能暫時無法使用。');
+                return { ok: true };
+            } catch (err) {
+                return { ok: false, err };
+            }
+        }
+
+        async function checkServiceHealth(opts = {}) {
+            if (isCheckingHealth) return isOnline;
+            if (!navigator.onLine) {
+                setOfflineState('🔴 您的網路目前離線（恢復連線後自動重連）。');
                 return false;
+            }
+            isCheckingHealth = true;
+            if (!opts.silent && !isOnline) {
+                statusEl.className = 'us-ai-status';
+                setStatusText('⏳ 正在偵測 AI 推論服務連線狀態...');
+            }
+            try {
+                let result = await fetchModelsOnce(HEALTH_TIMEOUT_MS);
+                if (!result.ok) {
+                    // @timer-approved: 用戶明確要求抗網路抖動，健康檢查失敗後延遲重試 1 次
+                    await new Promise(r => setTimeout(r, HEALTH_RETRY_DELAY_MS));
+                    result = await fetchModelsOnce(HEALTH_TIMEOUT_MS);
+                }
+                if (result.ok) {
+                    setOnlineState();
+                    return true;
+                }
+                const isTimeout = result.err && (result.err.name === 'AbortError' || result.err.name === 'TimeoutError');
+                console.warn('[Uniquesky AI] Health check failed:', result.err);
+                setOfflineState(
+                    isTimeout
+                        ? '🔴 AI 主機回應逾時（每 15 秒自動心跳重連）。'
+                        : '🔴 AI 推論主機暫時無法連線（每 15 秒自動心跳重連）。'
+                );
+                return false;
+            } finally {
+                isCheckingHealth = false;
             }
         }
 
@@ -2207,15 +2321,33 @@
         }
 
         fab.addEventListener('click', () => {
+            if (!isOnline) return;
             fab.classList.add('hidden');
             panel.classList.add('open');
-            checkServiceHealth();
         });
 
         closeBtn.addEventListener('click', () => {
             panel.classList.remove('open');
             fab.classList.remove('hidden');
         });
+
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => checkServiceHealth({ silent: false }));
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (heartbeatTimer) {
+                    clearTimeout(heartbeatTimer);
+                    heartbeatTimer = null;
+                }
+            } else {
+                checkServiceHealth({ silent: true });
+            }
+        });
+
+        // 網頁載入後立即在背景偵測（不等使用者點擊 FAB）
+        checkServiceHealth({ silent: true });
 
         expandBtn.addEventListener('click', () => {
             const expanded = panel.classList.toggle('expanded');

@@ -327,7 +327,16 @@
             box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .fx-ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.5); }
+        .fx-ai-fab:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.5); }
+        .fx-ai-fab.checking,
+        .fx-ai-fab.offline,
+        .fx-ai-fab:disabled {
+            background: #64748b;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+            cursor: not-allowed;
+            opacity: 0.72;
+            transform: none;
+        }
 
         .fx-ai-panel {
             position: fixed;
@@ -381,7 +390,26 @@
             border-bottom: 1px solid var(--fx-border);
             color: var(--fx-text-muted);
             background: var(--fx-bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
         }
+        .fx-ai-status-text { flex: 1; min-width: 0; }
+        .fx-ai-retry-btn {
+            border: 1px solid currentColor;
+            background: transparent;
+            color: inherit;
+            border-radius: 999px;
+            padding: 0.12rem 0.48rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: none;
+        }
+        .fx-ai-retry-btn:hover { background: rgba(255, 255, 255, 0.08); }
+        .fx-ai-status.offline .fx-ai-retry-btn { display: inline-flex; align-items: center; }
         .fx-ai-status.online { color: #10b981; }
         .fx-ai-status.offline { color: #f87171; }
         .fx-ai-quick {
@@ -536,9 +564,9 @@
     </div>
 
     <!-- 浮動 AI 問答助手 (雙語連動 + SenseVoice / Whisper-1 雙軌語音) -->
-    <button type="button" id="fx-ai-fab" class="fx-ai-fab no-print" aria-label="AI Assistant">
+    <button type="button" id="fx-ai-fab" class="fx-ai-fab checking no-print" disabled aria-label="AI Assistant" aria-disabled="true" title="正在偵測 AI 推論服務連線狀態...">
         <i class="fas fa-comment-dots"></i>
-        <span id="fx-ai-fab-text">AI 問答助手</span>
+        <span id="fx-ai-fab-text">偵測 AI 中...</span>
     </button>
 
     <aside id="fx-ai-panel" class="fx-ai-panel no-print" aria-label="Foxlink Report AI Assistant">
@@ -553,7 +581,10 @@
                 <button type="button" id="fx-ai-close" class="fx-ai-icon-btn" title="Close">✕</button>
             </div>
         </div>
-        <div id="fx-ai-status" class="fx-ai-status">⏳ 正在偵測 AI 服務連線狀態...</div>
+        <div id="fx-ai-status" class="fx-ai-status">
+            <span id="fx-ai-status-text" class="fx-ai-status-text">⏳ 正在偵測 AI 服務連線狀態...</span>
+            <button type="button" id="fx-ai-retry-btn" class="fx-ai-retry-btn">🔄 重試</button>
+        </div>
         <div class="fx-ai-quick" id="fx-ai-quick"></div>
         <div id="fx-ai-messages" class="fx-ai-messages"></div>
         <div class="fx-ai-input-bar">
@@ -655,11 +686,16 @@
         const I18N = {
             zh: {
                 fab: 'AI 問答助手',
+                fabChecking: '偵測 AI 中...',
+                fabOffline: 'AI 助手離線中',
+                fabOfflineTip: 'AI 推論服務離線，背景每 15 秒自動重連中...',
+                retry: '🔄 重試',
                 title: '⚡ Foxlink 報告 AI 問答助手',
                 subtitle: '語音引擎：SenseVoice（繁體中文）',
                 checking: '⏳ 正在偵測 AI 服務連線狀態...',
                 online: '🟢 AI 助手在線（Qwen3.5 + SenseVoice）',
-                offline: '🔴 AI 助手目前離線，請直接查閱報告或導出 MD。',
+                offline: '🔴 AI 助手目前離線（每 15 秒自動心跳重連），請稍候或按重試。',
+                timeout: '🔴 AI 主機回應逾時（每 15 秒自動心跳重連），請稍候或按重試。',
                 welcome: '您好！我已載入本份報告的完整 Markdown 知識庫。您可以打字或按「說話」以中文提問。',
                 mic: '🎙️ 說話',
                 stop: '⏹ 停止',
@@ -677,11 +713,16 @@
             },
             en: {
                 fab: 'AI Assistant',
+                fabChecking: 'Checking AI...',
+                fabOffline: 'AI Offline',
+                fabOfflineTip: 'AI service offline. Auto-reconnecting every 15s...',
+                retry: '🔄 Retry',
                 title: '⚡ Foxlink Report AI Assistant',
                 subtitle: 'Voice Engine: Whisper-1 (English)',
                 checking: '⏳ Checking AI service status...',
                 online: '🟢 AI Online (Qwen3.5 + Whisper-1)',
-                offline: '🔴 AI service is offline. Please read the report or export MD.',
+                offline: '🔴 AI offline (auto-retrying every 15s). Please wait or click Retry.',
+                timeout: '🔴 AI timeout (auto-retrying every 15s). Please wait or click Retry.',
                 welcome: 'Hello! I have loaded the full Markdown knowledge base of this report. Type or click "Speak" to ask in English.',
                 mic: '🎙️ Speak',
                 stop: '⏹ Stop',
@@ -705,6 +746,8 @@
         const expandBtn = document.getElementById('fx-ai-expand');
         const closeBtn = document.getElementById('fx-ai-close');
         const statusEl = document.getElementById('fx-ai-status');
+        const statusTextEl = document.getElementById('fx-ai-status-text');
+        const retryBtn = document.getElementById('fx-ai-retry-btn');
         const quickBox = document.getElementById('fx-ai-quick');
         const msgBox = document.getElementById('fx-ai-messages');
         const inputEl = document.getElementById('fx-ai-input');
@@ -713,11 +756,20 @@
 
         let activeLang = document.documentElement.getAttribute('data-active-lang') || 'zh';
         let isOnline = false;
+        let isCheckingHealth = false;
+        let heartbeatTimer = null;
+        let hasCheckedOnce = false;
+        let lastOfflineReason = 'offline';
         let isBusy = false;
         let isRecording = false;
         let mediaRecorder = null;
         let audioChunks = [];
         let chatHistory = [];
+
+        const HEALTH_TIMEOUT_MS = 10000;
+        const HEALTH_RETRY_DELAY_MS = 1200;
+        const HEARTBEAT_ONLINE_MS = 60000;
+        const HEARTBEAT_OFFLINE_MS = 15000;
 
         function t() { return I18N[activeLang] || I18N.zh; }
 
@@ -755,12 +807,66 @@
             quickBox.querySelectorAll('.fx-ai-chip').forEach(c => { c.disabled = !enabled || isBusy; });
         }
 
+        function setStatusText(text) {
+            if (statusTextEl) statusTextEl.textContent = text;
+            else statusEl.textContent = text;
+        }
+
+        function setFabState(state) {
+            const dict = t();
+            fab.classList.remove('checking', 'offline');
+            if (state === 'online') {
+                fab.disabled = false;
+                fab.setAttribute('aria-disabled', 'false');
+                document.getElementById('fx-ai-fab-text').textContent = dict.fab;
+                fab.title = dict.fab;
+            } else if (state === 'checking') {
+                fab.classList.add('checking');
+                fab.disabled = true;
+                fab.setAttribute('aria-disabled', 'true');
+                document.getElementById('fx-ai-fab-text').textContent = dict.fabChecking;
+                fab.title = dict.checking;
+            } else {
+                fab.classList.add('offline');
+                fab.disabled = true;
+                fab.setAttribute('aria-disabled', 'true');
+                document.getElementById('fx-ai-fab-text').textContent = dict.fabOffline;
+                fab.title = dict.fabOfflineTip;
+            }
+        }
+
+        function scheduleHeartbeat() {
+            if (heartbeatTimer) {
+                clearTimeout(heartbeatTimer);
+                heartbeatTimer = null;
+            }
+            if (document.hidden) return;
+            const interval = isOnline ? HEARTBEAT_ONLINE_MS : HEARTBEAT_OFFLINE_MS;
+            // @timer-approved: 用戶明確要求與天唯模板一致之開頁偵測與背景心跳自動重連
+            heartbeatTimer = setTimeout(() => {
+                if (!document.hidden && !isBusy) {
+                    checkHealth({ silent: true });
+                } else {
+                    scheduleHeartbeat();
+                }
+            }, interval);
+        }
+
         function syncAiUi() {
             const dict = t();
-            document.getElementById('fx-ai-fab-text').textContent = dict.fab;
             document.getElementById('fx-ai-title').textContent = dict.title;
             document.getElementById('fx-ai-subtitle').textContent = dict.subtitle;
-            statusEl.textContent = isOnline ? dict.online : dict.offline;
+            if (retryBtn) retryBtn.textContent = dict.retry;
+            if (!hasCheckedOnce) {
+                setFabState('checking');
+                setStatusText(dict.checking);
+            } else if (isOnline) {
+                setFabState('online');
+                setStatusText(dict.online);
+            } else {
+                setFabState('offline');
+                setStatusText(lastOfflineReason === 'timeout' ? dict.timeout : dict.offline);
+            }
             micBtn.textContent = isRecording ? dict.stop : dict.mic;
             sendBtn.textContent = dict.send;
             inputEl.placeholder = dict.placeholder;
@@ -790,28 +896,64 @@
             syncAiUi();
         };
 
-        async function checkHealth() {
-            statusEl.textContent = t().checking;
-            if (!navigator.onLine) {
-                isOnline = false;
-                statusEl.className = 'fx-ai-status offline';
-                syncAiUi();
-                setControlsEnabled(false);
-                return;
-            }
+        async function fetchModelsOnce(timeoutMs) {
+            const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+                ? AbortSignal.timeout(timeoutMs)
+                : undefined;
             try {
-                const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(4500) : undefined;
                 const res = await fetch(`${BASE_URL}/models`, {
                     headers: { Authorization: `Bearer ${API_KEY}` },
                     signal
                 });
-                isOnline = res.ok;
-            } catch {
-                isOnline = false;
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return { ok: true };
+            } catch (err) {
+                return { ok: false, err };
             }
-            statusEl.className = `fx-ai-status ${isOnline ? 'online' : 'offline'}`;
-            syncAiUi();
-            setControlsEnabled(isOnline);
+        }
+
+        async function checkHealth(opts = {}) {
+            if (isCheckingHealth) return isOnline;
+            if (!navigator.onLine) {
+                hasCheckedOnce = true;
+                isOnline = false;
+                lastOfflineReason = 'offline';
+                statusEl.className = 'fx-ai-status offline';
+                syncAiUi();
+                setControlsEnabled(false);
+                scheduleHeartbeat();
+                return false;
+            }
+            isCheckingHealth = true;
+            if (!opts.silent && !isOnline) {
+                statusEl.className = 'fx-ai-status';
+                setStatusText(t().checking);
+            }
+            try {
+                let result = await fetchModelsOnce(HEALTH_TIMEOUT_MS);
+                if (!result.ok) {
+                    // @timer-approved: 用戶明確要求抗網路抖動，健康檢查失敗後延遲重試 1 次
+                    await new Promise(r => setTimeout(r, HEALTH_RETRY_DELAY_MS));
+                    result = await fetchModelsOnce(HEALTH_TIMEOUT_MS);
+                }
+                hasCheckedOnce = true;
+                if (result.ok) {
+                    isOnline = true;
+                    statusEl.className = 'fx-ai-status online';
+                } else {
+                    isOnline = false;
+                    const isTimeout = result.err && (result.err.name === 'AbortError' || result.err.name === 'TimeoutError');
+                    lastOfflineReason = isTimeout ? 'timeout' : 'offline';
+                    console.warn('[Foxlink AI] Health check failed:', result.err);
+                    statusEl.className = 'fx-ai-status offline';
+                }
+                syncAiUi();
+                setControlsEnabled(isOnline);
+                scheduleHeartbeat();
+                return isOnline;
+            } finally {
+                isCheckingHealth = false;
+            }
         }
 
         async function sendQuestion(q) {
@@ -909,8 +1051,31 @@
         }
 
         fab.addEventListener('click', () => {
+            if (!isOnline) return;
             panel.classList.toggle('open');
-            if (panel.classList.contains('open')) checkHealth();
+        });
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => checkHealth({ silent: false }));
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (heartbeatTimer) {
+                    clearTimeout(heartbeatTimer);
+                    heartbeatTimer = null;
+                }
+            } else {
+                checkHealth({ silent: true });
+            }
+        });
+        window.addEventListener('online', () => checkHealth({ silent: true }));
+        window.addEventListener('offline', () => {
+            hasCheckedOnce = true;
+            isOnline = false;
+            lastOfflineReason = 'offline';
+            statusEl.className = 'fx-ai-status offline';
+            syncAiUi();
+            setControlsEnabled(false);
+            scheduleHeartbeat();
         });
         closeBtn.addEventListener('click', () => panel.classList.remove('open'));
         expandBtn.addEventListener('click', () => panel.classList.toggle('expanded'));
@@ -929,7 +1094,7 @@
         });
 
         syncAiUi();
-        checkHealth();
+        checkHealth({ silent: true });
     </script>
 </body>
 </html>
